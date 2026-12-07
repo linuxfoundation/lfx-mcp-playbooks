@@ -93,7 +93,10 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
   Projects new in a period are counted by the project's start date in
   the directory (its formation date), filtered explicitly, never by the
   date the directory record was created, which answers "added to the
-  directory". It is the one count for projects. The layer's other
+  directory"; that count is for the whole Linux Foundation, with no
+  project or foundation filter, because the foundation of a recently
+  created project can be missing and a scoped count would come out low.
+  It is the one count for projects. The layer's other
   project count, `project_count`, is the same projects on another model
   — not a different population and not a count of segments — so no
   question goes to it. Nothing on the layer counts tracked
