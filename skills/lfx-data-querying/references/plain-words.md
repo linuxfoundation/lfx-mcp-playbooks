@@ -87,10 +87,8 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
   catalogue people mean by "projects". A foundation's tree is the
   foundation dimension; direct children are a grouping by the parent
   project slug; the project depth and path dimensions give level and
-  path. The layer's other count, `project_count`, counts
-  community-analytics segments — a different population, for questions
-  explicitly about tracked segments, and a different number for the same
-  X is population, not error. The project search tool and any count built
+  path. It is the one count for projects: no question goes to the
+  layer's other project count. The project search tool and any count built
   on it cover only the projects onboarded into LFX v2 and visible to the
   caller — they can be lower, so a service-tool project count is never
   "all projects of X" and is never reconciled against the directory; the
