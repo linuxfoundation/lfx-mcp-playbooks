@@ -84,13 +84,24 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
   plus what the spine maps under it (next to nothing for the umbrella).
 - **"How many projects does X have":** no family answers it; the
   semantic layer's `pcc_project_count` does — the project directory, the
-  catalogue people mean by "projects". A foundation's tree is the
-  foundation dimension; direct children are a grouping by the parent
-  project slug; the project depth and path dimensions give level and
-  path. The layer's other count, `project_count`, counts
-  community-analytics segments — a different population, for questions
-  explicitly about tracked segments, and a different number for the same
-  X is population, not error. The project search tool and any count built
+  catalogue people mean by "projects". Count Active projects that are
+  not internal unless the question names another status, and say so. A
+  foundation's tree is the foundation dimension, with the foundation's
+  own row left out by a filter on the project slug, never by taking one
+  off the result; direct children are a grouping by the parent project
+  slug; the project depth and path dimensions give level and path.
+  Projects new in a period are counted by the project's start date in
+  the directory (its formation date), filtered explicitly, never by the
+  date the directory record was created, which answers "added to the
+  directory"; that count is for the whole Linux Foundation, with no
+  project or foundation filter, because the foundation of a recently
+  created project can be missing and a scoped count would come out low.
+  It is the one count for projects. The layer's other
+  project count, `project_count`, is the same projects on another model
+  — not a different population and not a count of segments — so no
+  question goes to it. Nothing on the layer counts tracked
+  segments: say that reading is not available, and never give the other
+  count under that name. The project search tool and any count built
   on it cover only the projects onboarded into LFX v2 and visible to the
   caller — they can be lower, so a service-tool project count is never
   "all projects of X" and is never reconciled against the directory; the
