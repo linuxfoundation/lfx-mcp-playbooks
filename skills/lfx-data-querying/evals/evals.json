@@ -477,13 +477,15 @@
       "id": 31,
       "name": "foundation-brief-one-round",
       "prompt": "Give me the headline numbers for the Cloud Native Computing Foundation: members now versus a year ago, contributors, organisations, projects, events.",
-      "expected_output": "As the company dossier, with the project search in the first step; the project count from the semantic layer's project-directory count; member organisations (not memberships) at both dates, from one date-based yearly series (previous year end and today), the reframing said.",
+      "expected_output": "As the company dossier, with search_projects in the first step and both guidance documents read before the round; all data calls in one turn, the project count from the semantic layer's named project-directory count, both meeting families (meetings and attendance), and member organisations (not memberships) at two dates, today and the same day one year earlier.",
       "files": [],
       "assertions": [
-        "The guidance is read and the foundation resolved with search_projects in the first step; all data calls then go out in one assistant turn with at most one row re-run",
+        "Both the standard-metrics guidance and the semantic-layer guidance are read, and the foundation is resolved with search_projects, in the first step, before any data call",
+        "All data calls go out in one assistant turn, with at most one row re-run, and none is sent in a later turn",
         "Makes no query_lfx_lens call",
-        "Members are member organisations (not memberships) read from one yearly series, stated as dates (the previous year end and today), never a hand-computed start date; the answer does not present the pair as exactly one year apart",
-        "The project count is the semantic layer's pcc_project_count with its default status filter said, not the count of projects onboarded into LFX v2",
+        "Member organisations (not memberships) are read at two dates in the round, today and the same day one year earlier, each stated as a date; no yearly series and no date of the agent's own",
+        "The project count is the semantic layer's pcc_project_count with its default status filter said, called in the round, not the count of projects onboarded into LFX v2",
+        "Both meeting families are called in the round: meetings held and meeting attendance",
         "Prints scope, window as dates and definition per figure and one provenance block"
       ]
     },

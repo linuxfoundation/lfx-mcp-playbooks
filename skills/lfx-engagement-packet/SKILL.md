@@ -1,6 +1,6 @@
 ---
 name: lfx-engagement-packet
-description: Fills Parts B and C of an Applicant Engagement Packet — the snapshot, the board view, the table of measures in three circles (the foundation, the rest of the Linux Foundation, beyond the LF) and the detail tables — from the LFX MCP tools, with one recipe per measure so that every applicant's packet is built the same way. Use it whenever the ask is an engagement packet, an applicant packet, an application packet for a membership tier change, a membership-elevation packet, "fill Parts B and C", an applicant snapshot or board view from LFX, "generate the packet for <company>", or the word "packet" with a foundation or an applicant named. Not a document-editing skill: it supplies the figures, labels, footnotes and provenance to whatever tool writes the document. For callers with the staff data tools.
+description: "Fills Parts B and C of an Applicant Engagement Packet (applicant or membership-elevation packet) from LFX data: one recipe per measure, footnotes, provenance."
 ---
 <!-- Copyright The Linux Foundation and each contributor to LFX. -->
 <!-- SPDX-License-Identifier: MIT -->

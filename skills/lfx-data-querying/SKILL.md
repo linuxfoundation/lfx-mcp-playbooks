@@ -1,6 +1,6 @@
 ---
 name: lfx-data-querying
-description: Answers questions about Linux Foundation projects, members, contributors, events, training, maintainers, health, social listening, rosters, meetings or mailing lists through the LFX MCP tools, with its provenance. Use for any count, share, ranking, series, roster or record from LFX data, and for a profile, dossier, brief or summary of a company or a foundation (one-round briefs).
+description: "Answers LFX data questions: counts, shares, rankings, series, rosters, meetings, social listening, and a profile, dossier, brief or summary of a company or a foundation, with provenance."
 ---
 <!-- Copyright The Linux Foundation and each contributor to LFX. -->
 <!-- SPDX-License-Identifier: MIT -->

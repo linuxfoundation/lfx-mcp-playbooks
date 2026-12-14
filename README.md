@@ -103,10 +103,8 @@ setting must allow members to upload; on Enterprise with
 custom roles, the member's role needs **Create skills**. An upload that
 fails usually names a ZIP that is too large, a folder name that differs
 from the skill name, a missing `SKILL.md` or invalid characters in the name
-or description. One help page gives 200 characters as the maximum for a
-skill's description, and the descriptions here are longer: if an upload is
-refused over it, the description in the uploaded copy has to be shortened,
-which changes when the skill triggers.
+or description. The skill descriptions are kept within the 200-character
+limit the upload page states.
 
 To pick up a changed playbook, rebuild the ZIPs from the current `main` and
 upload them again, removing the old copy first if the page offers to.

@@ -244,7 +244,7 @@ summary's spelling of it is the one copied.
 |---|---|---|
 | Lane | standard metric: the attendance family (unique attendees and attendances), governed | semantic layer: the unique-attendees metric and the attendances metric on the attendance model (recipe 12) with the exclusion, because no family excludes a subtree |
 | Scope | the foundation and its projects, the applicant group | the exclusion on the conformed project path; the applicant group through the account entity (recipe 12: organisations on the attendance model) |
-| Window | the packet window as day bounds on the model's time axis, the meeting date | the same |
+| Window | the packet window (UTC days) | the packet window as day bounds on the model's time axis, the meeting date |
 | One is | people: a distinct identified attendee; attendances: one person at one occurrence | the same |
 | Route | direct | direct, with the exclusion, for both; attendances are then checked: circle 1 plus rest equals the same applicant-group reading with no project scope |
 | Label | governed, a floor | ad hoc, a floor |

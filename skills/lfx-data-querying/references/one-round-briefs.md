@@ -23,8 +23,11 @@ result).
 
 Everything not yet done this session, together, before any data call:
 
-- the guidance reads, for a caller with staff tools: the standard-metrics
-  guidance first, the semantic-layer guidance only if a row will use it;
+- the guidance reads, for a caller with staff tools: for the company
+  dossier, the standard-metrics guidance alone (no row uses the layer); for
+  the foundation brief, both the standard-metrics and the semantic-layer
+  guidance, because the project row is a layer call and the layer's guidance
+  has to be read before the round, never inside it;
 - the name: `search_b2b_orgs` for a company (legal name and parent), or
   `search_projects` for a foundation (its slug, never the umbrella: the
   Linux Foundation as a whole is no project). Where the organisation
@@ -82,7 +85,7 @@ today, or as of today for a state family.
 
 | The question | Lane and family or tool | Reading | Printed definition |
 |---|---|---|---|
-| Member organisations now and a year ago | standard metrics: member organisations as one yearly series, no hand-computed date: the last row is today's state (flagged as to date) and the row before it is the previous year end | distinct organisations, not memberships; the answer says "at the end of last year and today", not "a year ago", and says it chose that reading | the definition sentence the series returns, which says it is date-based; the comparison is between two rows of one series |
+| Member organisations now and a year ago | standard metrics: member organisations, two at-date reads in the round, today and the same day one year earlier (the reader named that date, so it is not a hand-computed window; the deck skill's org-briefing reference, Section 0, "Window", says the same-point-last-year rule) | distinct organisations, not memberships; both dates stated | each read's own definition sentence (a past date is date-based, today's is status-based), so the change is not presented as like-for-like |
 | New and lost member organisations over the year | standard metrics: new member organisations; lost member organisations, each as a yearly series | the whole series, every row reported, the current year flagged as to date | each definition sentence, with what an arrival or a loss means there |
 | Membership value today | standard metrics: memberships, total | list price, not dues billed | its definition sentence |
 | Contributors, contributing organisations, contributions | three families: contributors; contributing organisations; contributions | trailing twelve months, bots excluded | each definition sentence; distinct counts never summed |
@@ -90,7 +93,8 @@ today, or as of today for a state family.
 | How many projects | the semantic layer's `pcc_project_count`, the project-directory count the plain-words entry "How many projects does X have" names, scoped to the foundation's own projects, its default status filter said | as of today | the guidance's wording of what it counts (Active projects that are not internal) |
 | Project health | standard metrics: project health | latest snapshot on or before today | its definition sentence and its coverage |
 | Event registrations over the year | standard metrics: event registrations | events starting in the trailing twelve months | its definition sentence |
-| Meetings held and attendance | standard metrics: meetings; the attendance family | trailing twelve months | each definition sentence; people a floor |
+| Meetings held | standard metrics: the meetings family | trailing twelve months | its definition sentence |
+| Meeting attendance | standard metrics: the attendance family | trailing twelve months | its definition sentence; people a floor |
 
 About a dozen calls in all. A foundation that is a consortium (a joint
 development series and its fund) is read the way the guidance's consortium

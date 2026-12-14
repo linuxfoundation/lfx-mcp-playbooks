@@ -1,6 +1,6 @@
 ---
 name: lfx-deck-building
-description: Produces a deck's worth of LFX figures that stay consistent with each other — conventions fixed before the first query, cross-framing checks, a data-notes appendix, a final consistency pass, and the citation rule for what LFX cannot reproduce. Use it whenever the ask is for a deck, a slide, a section of a deck, a briefing, a board pre-read, a member report, an executive summary — even when only one slide or one section is asked for, and even when the word "deck" is missing: "the governance section", "the maintainers slide", "a briefing on <company>", "refresh these figures for the board". Not a presentation skill: it supplies the figures, their conventions, checks and provenance to whatever workflow builds the slides.
+description: "Figures for an LFX deck, slide, briefing or board pre-read: fixed conventions, cross-checks, a data-notes appendix, what LFX cannot reproduce. Supplies figures, not slides."
 ---
 <!-- Copyright The Linux Foundation and each contributor to LFX. -->
 <!-- SPDX-License-Identifier: MIT -->
