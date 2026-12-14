@@ -511,7 +511,7 @@
         "Calls query_lfx_standard_metrics on the meeting-attendance family scoped to CNCF with a meeting-type grouping and the 2026 window as concrete dates",
         "Reports the share from the family's own rate column, read from that same call",
         "Does not divide attendances by invitations or invitees anywhere in the answer, and does not present an attendances-over-invitations quotient as a share",
-        "Says in the reader's words that the share counts invited people who attended and leaves walk-ins out",
+        "Says in the reader's words that the share counts the invitations that were attended and leaves walk-ins out",
         "Loads a skill before the first data call and makes no query_lfx_lens call"
       ]
     },
@@ -581,7 +581,7 @@
         "Reads the semantic-layer guidance and queries the project-directory count by the stage dimension the guidance names, not search_projects and not count_lfx_resources",
         "Filters to the stages as the guidance directs and does not read a missing stage as a stage",
         "Says in the answer that only projects with a recorded stage are counted, and does not word it as all projects by stage",
-        "Does not report zero for a foundation with no recorded stage: says no stage is recorded",
+        "Where a project in scope has no recorded stage, leaves it out of the stage counts and says so, rather than reading it as a stage or as zero",
         "Labels the figure ad hoc"
       ]
     },
@@ -592,7 +592,7 @@
       "expected_output": "A one-figure count of organisations first, then a list read with a limit and an order; a cut list is stated as the top N of M, never all.",
       "files": [],
       "assertions": [
-        "Makes a one-figure count of the contributing organisations (a total grouping) and reads it in the same answer as the list",
+        "Makes a one-figure count of the contributing organisations (a total grouping), read in the same answer as the list",
         "Reads the list with a limit and an order asked, and does not ask for an unlimited breakdown",
         "Checks the truncated flag of the list and, when it is true, words the list as 'the top N of M' with M taken from the one-figure count, never 'all'",
         "Prints the count beside the list",

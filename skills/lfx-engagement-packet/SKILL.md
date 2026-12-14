@@ -293,10 +293,9 @@ the packet, outside the document, for whoever re-runs it.
   never dropped from LF-wide; the applicant's figure is a floor where the
   family says attribution is partial (events, training, meetings).
 - The `applied` block's truncated flag is false on every breakdown whose
-  row count is a figure. Each such breakdown is counted first and then
-  listed with a limit and an order, as the guidance says; truncated false
-  proves the list complete, and a true flag makes the count a floor, said
-  so.
+  row count is a figure, or the figure is a floor and says so. Each such
+  breakdown is listed with a limit and an order, as the guidance says;
+  truncated false proves the list complete.
 - Every figure was read this session; nothing is carried from an earlier
   run or another packet, because the data moves and the appendix must
   reproduce.

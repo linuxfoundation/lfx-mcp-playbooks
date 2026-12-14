@@ -96,8 +96,8 @@ dates, said so). Label: governed.
 
 **Contributions by project over twelve months.** Standard metrics,
 contributions for the company by project (alone; combined for the group
-view), listed with a limit and an order beside the one-figure count of
-projects (a cut list is "the top N of M"), bots excluded, the window as
+view), listed with a limit and an order (a cut list is stated as cut, as the
+querying skill's section 4.2 words it), bots excluded, the window as
 dates. The project rows are the
 company's footprint; the folded figure is the headline. Trap M13 / D1:
 organisation attribution is a floor (the employer is resolved for a
@@ -109,7 +109,8 @@ organisation for the project (and with no project for LF-wide), parent or
 account grain held to the company's own grain; the unattributed row is not
 an organisation and is set aside before the position is read and
 reported as the unattributed share; the rank is "among organisations
-with a resolved employer". Label: governed.
+with a resolved employer". A company that falls past the cut of the
+list is "not in the top N", never given a rank. Label: governed.
 
 **Contributors and participants from the company.** Standard metrics,
 contributors (code) and participants (any non-bot activity, meetings and
@@ -240,8 +241,9 @@ alone by default, the company with its subsidiaries when that is the
 reading — with the grain named and the unattributed share stated (attendance
 with no matched account sits in the unattributed row, so the company's
 figure is a floor). Worded "attendances" and "people"; label governed, with
-the floor said. A share of those invited who came is the family's own attendance rate,
-which leaves walk-ins out, never attendances divided by invitations. A
+the floor said. A share of the invitations that were attended is the family's own
+attendance rate, which leaves walk-ins out, never attendances divided by
+invitations. A
 slice the family does not group by (committee, meeting
 name, invitee role) is the semantic layer, label ad hoc. Distinct meetings
 the company's people attended, and the scheduled minutes those meetings ran:

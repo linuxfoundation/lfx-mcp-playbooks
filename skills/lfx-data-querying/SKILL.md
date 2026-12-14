@@ -103,7 +103,7 @@ posts themselves. Their own lane, not a service-tool count: nothing here is
 | Which meetings a project or committee held, who was invited, who attended, what was discussed | meeting tools, for staff and community alike | occurrence records with participants and summaries | visible to you |
 | How many meetings were held, how many scheduled minutes, how many people attended, over a period, LF-wide or by foundation, project or meeting type | standard metrics: the two meeting families (the meetings family takes no organisation) | governed, one call, by foundation or meeting type; without staff tools, the count tool over past meetings gives meetings visible to you, the participants listing gives people per project or committee; an LF-wide total is not available to community callers | governed; visible to you |
 | Attendances or people over a period, by company | standard metrics: the attendance family with the company | the company's attendances and unique people, at the chosen grain (the account alone by default, the company with its subsidiaries when that is the reading), the unattributed row said and the figure a floor; the attendance share is the family's own rate column, never a division of two columns; without staff tools, the participants search for the company slice per project or committee, visible to you, never a company-wide total | governed, a floor; visible to you |
-| Attendances or people over a period, by committee, meeting name, invitee role or voting status, a project subtree below foundation level | the semantic layer, for staff | the slices the two families do not group by (committee name or type, meeting name, invitee role or voting status, has_attendance, a subtree below foundation level, a two-way split they lack); its meeting recipe names the dimensions, and carries its own rate for these slices, so a share on them is that rate, not a division; without staff tools, the participants listing per project or committee, visible to you, and no LF-wide slice | ad hoc; visible to you |
+| Attendances or people over a period, by committee, meeting name, invitee role or voting status, a project subtree below foundation level | the semantic layer, for staff | the slices the two families do not group by (committee name or type, meeting name, invitee role or voting status, has_attendance, a subtree below foundation level, a two-way split they lack); its meeting recipe names the dimensions; a share on these slices is the layer's own rate for them if the recipe has one, never a division of two columns; without staff tools, the participants listing per project or committee, visible to you, and no LF-wide slice | ad hoc; visible to you |
 | How many distinct meetings a company's people attended over a period | SQL assistant (staff), because no named metric counts distinct occurrences by company | distinct occurrences with an attendee from the company; never attendances, never attendances divided by people (the company's attendances and people are the attendance family, above); without staff tools, distinct occurrences on the attended participants listing per project or committee, visible to you, never a company-wide total (the `lfx-deck-building` skill's org-briefing reference, Section 5) | generated SQL; visible to you |
 | A mailing list and its subscriber count | mailing-list tools | list-service records | visible to you |
 | Mailing lists across a foundation or project over a period (subscribers, new subscribers, messages, active lists) | the semantic layer, for staff: recipe 19, MAILING LISTS | the warehouse's Groups.io snapshot, a different source from the list service's record above; the answer names which one it uses and never reconciles one against the other; subscribers do not add across lists or projects (the guidance says so); a project with no Groups.io lists is said so, and the list tools give its live lists, visible to you | ad hoc |
@@ -292,10 +292,13 @@ The habits the reader never sees but the figure depends on:
   metrics' guidance, "Reading results", says a breakdown by event,
   organisation, project, contributor, maintainer or course "returns every
   row, which can pass the client's result size": it is counted in one
-  figure first, then listed with a limit and an order. The count is read
-  in the same answer and printed beside the list, and the cut is stated
-  with it ("the top N shown of M"; the `applied` block's truncated flag
-  says when the list is partial).
+  figure first, then listed with a limit and an order. Where a family
+  counts the listed thing (organisations, people), M is that one-figure
+  read, taken in the same answer and printed beside the list: "the top N
+  shown of M". Where no family counts it (projects, events, courses,
+  subsidiaries), the count has no M: the cut is stated ("the top N shown;
+  the list was cut") and a row count taken from the list is a floor. The
+  `applied` block's truncated flag says when the list is partial.
 - **The view is named, and so is the parent.** When the resolved account
   has a parent the record shows it, and the answer says so; every company
   figure says which view it is — the account alone, which is the tool's
@@ -352,8 +355,7 @@ the run date stands for freshness.
 ### 4.4 When the tool pushes back
 
 - **`truncated` is true**: the answer is "the top N", never "all". Say so,
-  and give the count from the one-figure grouping beside it ("the top N
-  of M").
+  with M beside it where section 4.2 gives one ("the top N of M").
 - **An unknown slug is rejected** (with candidates — "Errors" in the
   standard-metrics guidance): pick one or go back to `search_projects`.
   Never present a candidate as the asker's choice; never retry the everyday
@@ -514,8 +516,9 @@ Symptom, cause, check and guidance section for each: the
   think you sent.
 - A second figure for the same question was reconciled by mechanism, not
   averaged (the `lfx-figure-checking` skill when the mechanism is not
-  obvious); every check sum was computed from all the rows and quoted
-  exactly, and a cut breakdown gave a floor and said so.
+  obvious); every check sum was computed from all the rows and quoted exactly (on a
+  truncated list it is stated as not run), and a cut breakdown gave a
+  floor and said so.
 - Every comparative aside ("would rank just behind", "the next two would
   be") was checked against the rows it describes, or left out.
 - A dimension chosen because its name matched the question had its own

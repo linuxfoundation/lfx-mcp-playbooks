@@ -189,7 +189,8 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
   attendance with no matched account sits in the unattributed row. An
   "attendance rate" or "share of invitees who came" is the attendance
   family's own rate column: invited records that attended over invited
-  records, walk-ins left out, so it never passes one.
+  records (a share of invitations, not of people), walk-ins left out, so
+  it never passes one.
 - **Other readings:** distinct people across meetings; invitees; "reach"
   in the annual reports (published); social reach (the social listening
   tool's potential reach, see "Social mentions, reach"); attendances per
@@ -199,7 +200,7 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
   (people) and event attendees (people) — name which.
 - **Offer it as:** "N registrations from M people; check-in exists only
   for some sources, so attendance is a floor" / "N attendances, not N
-  people" / "X% of those invited attended, walk-ins not counted".
+  people" / "X% of meeting invitations were attended, walk-ins not counted".
 
 ## Mailing lists, subscribers
 
@@ -227,7 +228,8 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
 - **Other readings:** "votes" can be poll votes or board votes: a seat's
   vote on a committee is the committee tools' voting status, a different
   thing. Voters are people and do not add.
-- **Offer it as:** "N votes cast in polls, X of those invited"; name
+- **Offer it as:** "N votes cast in polls; X% of those invited voted (the
+  participation rate)"; name
   poll votes when the word could mean a board vote.
 
 ## Webinars
@@ -252,7 +254,8 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
   signatures.
 - **Other readings:** a project's agreements are scoped as the recipe
   defines (by CLA group or by project); the answer names the scope it
-  used, because a project can sign through a group that is not its own.
+  used, because a CLA group can cover several projects, so a group's count
+  is not one project's, and signing companies do not add across groups.
 - **Offer it as:** "N companies have signed a corporate agreement under
   <the CLA group or project>"; signatures are a separate count.
 

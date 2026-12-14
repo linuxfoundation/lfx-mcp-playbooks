@@ -274,8 +274,8 @@ tools is the `lfx-data-querying` skill's service-tools reference.
   layer's user-or-email identity alone. The listing's meeting count is meetings
   expanded, not meetings attended; count-only gives index records, neither
   people nor attendances.
-- **Second symptom.** A share of invitees who attended worked out by
-  dividing attendances by invitations.
+- **Second symptom.** A share of the invitations that were attended worked
+  out by dividing attendances by invitations.
 - **Cause.** Walk-ins are attendances with no invitation, so the quotient
   can pass one and is not the rate.
 - **Check.** The share is the attendance family's own rate column, read

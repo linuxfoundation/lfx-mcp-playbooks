@@ -196,7 +196,8 @@ Before the deck ships, re-read every figure against the deck as a whole:
 - **The data-notes slide states** the conventions, the scope of each
   section, the run date and the unattributed share.
 - **Every check was computed**, from all the rows, and quoted exactly;
-  no "roughly" in a notes line.
+  on a truncated list it is stated as not run. No "roughly" in a notes
+  line.
 - **Every figure was re-run**, not remembered from an earlier draft of the
   deck.
 

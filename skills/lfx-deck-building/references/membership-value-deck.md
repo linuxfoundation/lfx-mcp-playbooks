@@ -96,7 +96,7 @@ a floor: only meetings run through the LF's meeting platform exist here
 average is an estimate and says so, and is the worse route. Label: governed,
 floor.
 
-**People who attended, attendances.** A share of invitees who came, where
+**People who attended, attendances.** A share of the invitations that were attended, where
 the slide shows one, is the family's own attendance rate, never attendances
 divided by invitations. The attendance family's unique
 attendees count people (an LF user, e-mail as the fallback, so a floor),
