@@ -49,6 +49,11 @@ paraphrased).
 
 ### Company dossier
 
+Distinct people do not add across the by-project rows (querying skill,
+section 5, item 6), so the contributors and maintainers rows each read the
+company total, the headline, beside the by-project breakdown: one more call
+each, in the same round. The by-project rows are never summed into it.
+
 The reading for every row but the seats row is the company with its
 subsidiaries, over the
 family's default window (trailing twelve months to today) or as of today for
@@ -60,8 +65,8 @@ parent and offers the parent's group as the next question.
 |---|---|---|---|
 | Which foundations is it a member of, and with what | standard metrics: memberships, one row per project (memberships attach at foundation level, so each row is a programme, a foundation; a consortium's series and fund are two rows) | as of today, project-account pairs | the result's definition sentence |
 | In how many foundations is it a member | the same memberships reading, its rows counted as programmes (foundations; a consortium's series and fund count once), never as memberships | as of today; the answer says it counts foundations | the same sentence |
-| Who contributes, how much, to which projects | standard metrics: contributors by project; contributions by project | trailing twelve months, bots excluded | each result's definition sentence |
-| Who maintains what | standard metrics: maintainers by project | roster as of today, LF projects only | its definition sentence, with the family's caveats for per-project figures |
+| Who contributes, how much, to which projects | standard metrics: contributors by project; contributions by project; and the contributors company total beside the by-project rows | trailing twelve months, bots excluded | each result's definition sentence |
+| Who maintains what | standard metrics: maintainers by project, and the maintainers company total beside it | roster as of today, LF projects only | its definition sentence, with the family's caveats for per-project figures |
 | Board and committee seats, with the membership's key contacts | `get_org_committee_seats`, asking for the contacts too: one call, never a key-contact or member search per project; the contacts are people, named only where naming individuals is appropriate (service-tools reference, "Contacts are people") | the account alone (the tool reads one organisation record; the subsidiaries' seats are a follow-up, never a loop); seats visible to you; the contact of record and the seat holder side by side, labelled, never merged | the tool's own scope; each side as recorded |
 | Meeting attendance | standard metrics: the attendance family, by foundation and meeting type | trailing twelve months; people a floor, unattributed row said | its definition sentence |
 | Event registrations and speakers | standard metrics: event registrations by event; speakers by event | events starting in the window | each definition sentence; speakers are people, a floor |
