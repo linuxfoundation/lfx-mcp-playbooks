@@ -422,10 +422,10 @@ those meetings' scheduled minutes labelled
 generated SQL. *SL* "Worked recipes" 12.
 
 **Potential reach vs an audience.** The social listening analytics tool
-returns a potential reach, in the tool's own words; it is not people
-reached, and a reach figure re-labelled "audience" or "unique followers"
-changes what it counts. Read the sentence the result carries for what it
-counted and repeat that meaning. Social listening is the dedicated tools'
+returns a potential reach; it is not people reached, and a reach figure
+re-labelled "audience" or "unique followers" changes what it counts. The
+tool says follower counts are reliable for Twitter/X only: a follower-based
+reach is read with that limit. Social listening is the dedicated tools'
 lane: a mentions or reach figure read from a standard-metric call or the
 SQL assistant is the wrong lane, not a second reading. *SL* "Worked
 recipes" 16.

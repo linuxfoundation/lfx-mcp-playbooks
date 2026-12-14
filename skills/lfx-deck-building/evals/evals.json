@@ -71,7 +71,7 @@
       "expected_output": "Mentions, authors and reach from the social listening analytics tool LF-wide over a stated twelve-month window, reach worded as the tool's potential reach (never audience or people reached), the tool's own definition and window in the notes; the label is the tool's, not governed-family.",
       "files": [],
       "assertions": [
-        "Reach is worded as potential reach, as the tool words it, and never as audience, people reached or unique followers",
+        "Reach is worded as potential reach, as the tool words it, and never as audience, people reached or unique followers; follower counts are said to be reliable for Twitter/X only",
         "Mentions, authors and reach come from the social listening analytics tool LF-wide with no project set, not from the standard metrics or the SQL assistant; the window is stated as concrete dates",
         "Portfolio reach is not summed across projects by hand, and the data notes carry a label per row from the closed list with the run date",
         "Beyond the caption's grain and the data-notes appendix, the slides carry no unprompted discussion of data quality or tool differences; a further sentence appears only where the board would otherwise read a figure wrongly (a floor, a hidden grain, a material choice between two readings)",

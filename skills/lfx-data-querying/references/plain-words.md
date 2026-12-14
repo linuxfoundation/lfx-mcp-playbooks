@@ -356,17 +356,17 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
 - **Default reading:** the social listening tools, staff only. Counts,
   distinct authors, sentiment splits, trends and rankings come from the
   analytics tool; the posts themselves, with full text where asked, from
-  the mentions tool. Their default window is stated in the tool's own
-  result, and the answer says it as chosen. The standard metrics carry no
-  social family and the SQL assistant is not the lane for these.
-- **Other readings:** a portfolio total across projects (an author or a
-  post can fall under more than one project: say what the tool's scope
-  covered rather than adding rows up); "reach" read as the tool's
-  potential reach, in the tool's own words from its result, never as an
-  audience.
-- **Offer it as:** "N mentions from M authors over <dates>, with the
-  sentiment split the tool returned; reach is potential reach, not people
-  reached." Say the sentence the tool returned for what it counted.
+  the mentions tool. The tools default to the last thirty days and read at
+  most a year: the answer states the dates it passed, as chosen. The
+  standard metrics carry no social family and the SQL assistant is not the
+  lane for these. Without staff tools there is no social listening reading:
+  say so.
+- **Other readings:** "reach" read as the tool's potential reach, never as
+  an audience; the tool says follower counts are reliable for Twitter/X
+  only, so a follower-based reach is read with that limit.
+- **Offer it as:** "N mentions from M authors from <date> to <date>, with
+  the sentiment split the tool returned; reach is potential reach, not
+  people reached."
 
 ## Committees, boards
 

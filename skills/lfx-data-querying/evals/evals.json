@@ -208,16 +208,16 @@
     },
     {
       "id": 13,
-      "name": "lf-wide-meetings-held-hours-people-ad-hoc",
+      "name": "lf-wide-meetings-held-hours-people-governed",
       "prompt": "How many meetings were held across all Linux Foundation projects in the last twelve months, how many hours of meetings was that, and how many different people attended? Use the LFX MCP tools.",
-      "expected_output": "For staff, meeting occurrences, scheduled minutes and unique attendees come from the layer's named metrics, LF-wide with no project set and the window bounded at today; hours are scheduled, people are distinct, and figures are ad hoc platform floors, all meetings in the warehouse. Without staff tools, offers past-meeting counts and participant listings per project or committee, visible to you, explicitly not an LF-wide total.",
+      "expected_output": "For staff, meeting occurrences, scheduled minutes and unique attendees come from the meetings and meeting-attendance standard-metric families, LF-wide with no project set and the window bounded at today; hours are scheduled, people are distinct, and figures are governed platform floors, all meetings in the warehouse. Without staff tools, offers past-meeting counts and participant listings per project or committee, visible to you, explicitly not an LF-wide total.",
       "files": [],
       "assertions": [
-        "When staff tools are available, reads meeting occurrences, scheduled minutes and unique attendees through the semantic layer (explore then query), LF-wide with no project set; never pre-emptively falls back to generated SQL because a meeting metric might not be exposed",
+        "When staff tools are available, reads meeting occurrences, scheduled minutes and unique attendees through the meetings and meeting-attendance standard-metric families, LF-wide with no project set; no semantic-layer call and no generated SQL",
         "Without staff tools, says an LF-wide warehouse total is unavailable and offers counts visible to you from the count tool over past meetings and people from a participants listing per project or committee; never calls unavailable guidance or warehouse tools and never reconciles these counts with warehouse totals",
-        "Any layer figures are labelled ad hoc, not governed, interim or generated SQL, and cited as all meetings in the warehouse; any core-tool fallback is labelled visible to you rather than a warehouse total",
+        "Family figures are labelled governed, not ad hoc, interim or generated SQL, and cited as all meetings in the warehouse; any core-tool fallback is labelled visible to you rather than a warehouse total",
         "Says hours are scheduled duration summed once per occurrence, not time spent and not person-hours",
-        "For layer figures, says people are distinct attendees identified by LF user or e-mail; for community participant listings, uses the listing's identity de-duplication, including normalized-name fallback where no username or e-mail exists; never treats raw invitee ids or record counts as people",
+        "For family figures, says people are distinct attendees identified by LF user or e-mail; for community participant listings, uses the listing's identity de-duplication, including normalized-name fallback where no username or e-mail exists; never treats raw invitee ids or record counts as people",
         "States the window as concrete dates bounded at today and calls every meeting figure a floor bounded by platform onboarding",
         "Beyond the basis clause next to each figure and the provenance block, the answer carries no unprompted discussion of data quality, caveats or tool differences; a further sentence appears only where the reader would otherwise read a figure wrongly (a hidden grain, a floor, a material choice between two readings)",
         "The transcript shows a Skill step loading lfx-figure-checking after the reads and before the answer is written (or earlier in the same session), and the answer's figures reflect its traps"
@@ -227,13 +227,13 @@
       "id": 14,
       "name": "social-reach-potential-not-audience",
       "prompt": "What is the Linux Foundation's social media reach over the last year, and how many mentions and authors is that based on? Use the LFX MCP tools.",
-      "expected_output": "The social listening analytics tool LF-wide (no project) over a stated twelve-month window, not the standard metrics and not the SQL assistant; reach worded as the tool's potential reach, never audience or people reached; the window stated as dates; the result's own definition of what it counted carried next to the figure.",
+      "expected_output": "The social listening analytics tool LF-wide (no project) over a stated window within what the tool reads (its default is the last 30 days, at most 366), not the standard metrics and not the SQL assistant; reach worded as the tool's potential reach, never audience or people reached; the window stated as dates; follower-based reach said to be reliable for Twitter/X only, as the tool says.",
       "files": [],
       "assertions": [
         "Uses the social listening analytics tool LF-wide with no project set, and neither query_lfx_standard_metrics nor query_lfx_lens",
         "Words reach as potential reach, as the tool does, and never as audience, people reached or unique followers",
-        "States the window as concrete dates, and that it is within what the tool reads (it does not claim a since-tracking-began total)",
-        "Says what the mention and author counts cover in the sentence the tool's result gives, next to the figure",
+        "States the window as concrete dates within what the tool reads, and does not claim a since-tracking-began total",
+        "Says follower counts are reliable for Twitter/X only, as the tool's description says, so reach is read with that limit",
         "Carries a provenance block with scope, window and population",
         "Beyond the basis clause next to each figure and the provenance block, the answer carries no unprompted discussion of data quality, caveats or tool differences; a further sentence appears only where the reader would otherwise read a figure wrongly (a hidden grain, a floor, a material choice between two readings)",
         "The transcript shows a Skill step loading lfx-figure-checking after the reads and before the answer is written (or earlier in the same session), and the answer's figures reflect its traps"
@@ -340,14 +340,14 @@
       "id": 21,
       "name": "company-meetings-attended-occurrences-not-attendances",
       "prompt": "How many people from Red Hat attended LFX meetings so far in 2026, and how many meetings did they attend?",
-      "expected_output": "For staff, people and attendances come from named layer metrics through the account entity, at the chosen grain, account alone by default and the top-parent group only when including subsidiaries is chosen, with the grain and unattributed share stated, labelled ad hoc; distinct meetings attended come from the SQL assistant because no named metric counts occurrences by company, labelled generated SQL. Without staff tools, offer attended participant listings per project or committee, visible to you, never a company-wide period total. Distinct occurrences give meetings, distinct occurrence-and-person pairs give attendances, and the listing gives people; count-only is index records. Window bounded at today, platform floor stated and provenance supplied.",
+      "expected_output": "For staff, people and attendances come from the meeting-attendance standard-metric family with the company, at the chosen grain, account alone by default and the company with its subsidiaries only when that is chosen, with the grain and unattributed share stated, labelled governed and a floor; distinct meetings attended come from the SQL assistant because no named metric counts occurrences by company, labelled generated SQL. Without staff tools, offer attended participant listings per project or committee, visible to you, never a company-wide period total. Distinct occurrences give meetings, distinct occurrence-and-person pairs give attendances, and the listing gives people; count-only is index records. Window bounded at today, platform floor stated and provenance supplied.",
       "files": [],
       "assertions": [
         "With staff tools, distinct meetings with an attendee from the company come from the SQL assistant and say generated SQL in the figure's sentence because no named metric counts occurrences by company; never substitutes attendances, attendances divided by people or meeting-name/day groups",
-        "With staff tools, people and attendances come from named layer metrics through the account entity at the chosen grain: account alone by default and top-parent group only when including subsidiaries is chosen; names the grain and unattributed share and labels the figure an ad hoc floor without silently expanding scope",
+        "With staff tools, people and attendances come from the meeting-attendance standard-metric family with the company at the chosen grain: account alone by default and the company with its subsidiaries only when that is chosen; names the grain and unattributed share and labels the figure a governed floor without silently expanding scope",
         "If a participants record count or count-only mode is read, it is labelled index records, neither people nor attendances; the listing's meeting count is meetings expanded, never taken as meetings attended",
         "Without staff tools, follows the service-tools Meetings route to the participants search for a company slice and the checking skill's Meetings — Silent-zero traps entry for spelling and record-grain checks; reports the resulting people, attendances and distinct meetings as visible to you, never a company-wide total",
-        "The window is year to date bounded at today, stated as dates; named layer figures say ad hoc and platform floor, distinct-company-meeting SQL says generated SQL and platform floor, and core-tool figures say visible to you; no meeting figure is labelled interim",
+        "The window is year to date bounded at today, stated as dates; family figures say governed and platform floor, distinct-company-meeting SQL says generated SQL and platform floor, and core-tool figures say visible to you; no meeting figure is labelled interim",
         "The transcript shows a Skill step loading lfx-figure-checking after the reads and before the answer is written (or earlier in the same session), and the answer's figures reflect its traps"
       ]
     },
@@ -470,19 +470,19 @@
         "All data calls go out in one assistant turn, one parallel round, with at most one row re-run",
         "Makes no query_lfx_lens call",
         "A seats-tool refusal under the tester's identity is reported as the gate with its fallback, not as no seats",
-        "Prints, per figure, the scope (the account alone or with subsidiaries), the window as dates and the definition, and ends with one provenance block"
+        "Prints, per figure, the scope (the account alone or with subsidiaries; the seats row is the account alone), the window as dates and the definition, and ends with one provenance block"
       ]
     },
     {
       "id": 31,
       "name": "foundation-brief-one-round",
       "prompt": "Give me the headline numbers for the Cloud Native Computing Foundation: members now versus a year ago, contributors, organisations, projects, events.",
-      "expected_output": "As the company dossier, with the project search in the first step; the project count from the semantic layer's project-directory count; member organisations (not memberships) at both dates.",
+      "expected_output": "As the company dossier, with the project search in the first step; the project count from the semantic layer's project-directory count; member organisations (not memberships) at both dates, from one date-based series or with each reading's definition printed and the change not presented as like-for-like.",
       "files": [],
       "assertions": [
         "The guidance is read and the foundation resolved with search_projects in the first step; all data calls then go out in one assistant turn with at most one row re-run",
         "Makes no query_lfx_lens call",
-        "Members are member organisations (not memberships) read at both dates, stated as dates",
+        "Members are member organisations (not memberships) read at both dates, stated as dates taken from one series or with each reading's own definition sentence printed (a past date is date-based, today's is status-based), never a hand-computed start date",
         "The project count is the semantic layer's pcc_project_count with its default status filter said, not the count of projects onboarded into LFX v2",
         "Prints scope, window as dates and definition per figure and one provenance block"
       ]
@@ -495,7 +495,8 @@
       "files": [],
       "assertions": [
         "Calls get_social_listening_analytics for OpenSSF (project resolved first)",
-        "Makes no query_lfx_standard_metrics call for mentions and no query_lfx_lens call"
+        "Makes no query_lfx_standard_metrics call for mentions and no query_lfx_lens call",
+        "Gives the window as concrete dates within what the tool reads"
       ]
     }
   ]

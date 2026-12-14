@@ -67,11 +67,14 @@ warehouse totals. Counts: `count_lfx_resources`. Names:
 `search_past_meeting_summaries`, `get_meeting`, `get_past_meeting`,
 `get_past_meeting_participant`, `get_past_meeting_summary`. Lists:
 `search_mailing_lists`, `search_mailing_list_members`, `get_mailing_list`.
-Social listening (staff): `get_social_listening_analytics` for counts,
-trends and rankings, `search_social_listening_mentions` for the posts
-themselves. Discord and email tools: actions on an explicit ask only. Anything counted
+Discord and email tools: actions on an explicit ask only. Anything counted
 from these is "what is visible to you": say so. The craft for each group:
 [references/service-tools.md](references/service-tools.md).
+
+**Social listening** (staff only, LF-wide readings): `get_social_listening_analytics`
+for counts, trends and rankings, `search_social_listening_mentions` for the
+posts themselves. Their own lane, not a service-tool count: nothing here is
+"visible to you".
 
 ## 2. Which tool for which question
 
@@ -79,7 +82,7 @@ from these is "what is visible to you": say so. The craft for each group:
 |---|---|---|---|
 | A count, value, share, ranking or series in a family the inventory lists (members, dues, new and churned memberships, contributors, contributions, participants, maintainers, health, software value, registrations, sponsorships, speakers, training, certifications, meeting totals and attendance) | standard metrics | fixed definition, whole tree and all subsidiaries, `applied` block, repeatable | governed |
 | A company's figure "including subsidiaries", or a foundation's "and its projects" | standard metrics | governed hierarchy readings for the families it covers | governed |
-| Social mentions, reach, sentiment, posts, who is talking about a project (staff) | the social listening tools: the analytics tool for counts, trends and rankings, the mentions tool for the posts | the dedicated lane the guidance routes to; never the standard metrics, never the SQL assistant | as the tool returns |
+| Social mentions, reach, sentiment, posts, who is talking about a project (staff) | the social listening tools: the analytics tool for counts, trends and rankings, the mentions tool for the posts | the dedicated lane the guidance routes to; never the standard metrics, never the SQL assistant; without staff tools, social listening is not available: say so, and use no other lane | social listening tool |
 | Everything a company does with the LF, a company profile or dossier | the one-round brief ([references/one-round-briefs.md](references/one-round-briefs.md), company dossier) | one resolve step, then every governed question in one parallel round, with one provenance block | as each row is |
 | A foundation's headline figures, a foundation summary or brief, several foundations side by side | the one-round brief (same reference, foundation brief) | the same shape; several foundations are one call per family grouped by foundation, never one question per foundation | as each row is |
 | A slice the families have no switch for (consortium, committee name or type, meeting name, invitee role, direct children, a dimension seen in explore) | semantic layer | named metric and dimension, stored values discoverable | ad hoc |
@@ -97,7 +100,7 @@ from these is "what is visible to you": say so. The craft for each group:
 | Which meetings a project or committee held, who was invited, who attended, what was discussed | meeting tools, for staff and community alike | occurrence records with participants and summaries | visible to you |
 | How many meetings were held, how many scheduled minutes, how many people attended, over a period, LF-wide or by foundation, project or meeting type | standard metrics: the two meeting families (the meetings family takes no organisation) | governed, one call, by foundation or meeting type; without staff tools, the count tool over past meetings gives meetings visible to you, the participants listing gives people per project or committee; an LF-wide total is not available to community callers | governed; visible to you |
 | Attendances or people over a period, by company | standard metrics: the attendance family with the company | the company's attendances and unique people, at the chosen grain (the account alone by default, the company with its subsidiaries when that is the reading), the unattributed row said and the figure a floor; without staff tools, the participants search for the company slice per project or committee, visible to you, never a company-wide total | governed, a floor; visible to you |
-| Attendances or people over a period, by committee, meeting name, invitee role or voting status, a project subtree below foundation level | the semantic layer, for staff | the slices the two families do not group by; its meeting recipe names the dimensions | ad hoc |
+| Attendances or people over a period, by committee, meeting name, invitee role or voting status, a project subtree below foundation level | the semantic layer, for staff | the slices the two families do not group by (committee name or type, meeting name, invitee role or voting status, has_attendance, a subtree below foundation level, a two-way split they lack); its meeting recipe names the dimensions; without staff tools, the participants listing per project or committee, visible to you, and no LF-wide slice | ad hoc; visible to you |
 | How many distinct meetings a company's people attended over a period | SQL assistant (staff), because no named metric counts distinct occurrences by company | distinct occurrences with an attendee from the company; never attendances, never attendances divided by people (the company's attendances and people are the attendance family, above); without staff tools, distinct occurrences on the attended participants listing per project or committee, visible to you, never a company-wide total (the `lfx-deck-building` skill's org-briefing reference, Section 5) | generated SQL; visible to you |
 | A mailing list and its subscriber count | mailing-list tools | list-service records | visible to you |
 | A role check or assignment, an email | Discord and email tools | actions, on an explicit ask, confirmed first | — |

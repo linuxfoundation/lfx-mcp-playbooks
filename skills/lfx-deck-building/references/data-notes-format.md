@@ -62,6 +62,7 @@ Every row says what the figure does and does not cover. At minimum:
 
 - **The label.** One of: *Governed* (standard metric); *Ad hoc* (semantic
   layer); *Generated SQL* (SQL assistant); *Visible to you* (service
+  tools); *Social listening tool* (the dedicated social listening
   tools); *Published* (a cited external figure, no LFX lane); *Carried*
   (copied from an earlier deck, source named).
 - **Unattributed share**, whenever the figure is an organisation share or

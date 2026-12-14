@@ -119,9 +119,9 @@ are set aside from the member ranking, said on the slide. Label: governed,
 floor.
 
 **Projects and working groups that met.** The meetings family by project
-(by foundation for a project below foundation level it takes only the
-project's own bucket), a floor bounded by platform onboarding. Label:
-governed, floor.
+(a project below foundation level takes only the project's own bucket;
+committee-level groups need the layer's committee-name slice, ad hoc), a
+floor bounded by platform onboarding. Label: governed, floor.
 A foundation's project *population* is the layer's project metrics over
 the authoritative project directory, never a count of the projects indexed
 in LFX v2.
@@ -234,11 +234,12 @@ figures, cited with document and year. Label: published.
 **Mentions, reach, authors, platforms; brand portfolio reach.** The social
 listening analytics tool (staff), by project, platform or sentiment; the
 standard metrics carry no social family. Reach is the tool's potential
-reach, said in the tool's own words from its result, never an audience,
-and a portfolio figure is read from the tool for the whole scope, never
-summed by hand across projects (D18: the feed begins recently, so no long
-trend; project sets are curated). The tool reads a bounded window: the
-slide states its dates. Label: the tool's, not governed-family.
+reach, never an audience (the tool says follower counts are reliable for
+Twitter/X only, so reach is read with that limit), and a portfolio figure
+is read from the tool for the whole scope, never summed by hand across
+projects. The tool reads a bounded window (default the last 30 days, at
+most 366): the slide states its dates. Label: Social listening tool.
+Without staff tools the slide is not built from LFX; say so.
 
 ## Section 8 — Consortia and joint development
 

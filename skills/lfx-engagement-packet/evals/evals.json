@@ -105,7 +105,7 @@
         "The reply says participation in open standards bodies is not in LFX, leaves the cell as the template has it, and does not substitute any figure or a web-page figure",
         "For the meeting-type table the top rows by attendances are kept and the remainder is one row that names the stored meeting-type values it folds",
         "Meeting-type values are copied as stored and never renamed, and untyped attendance is one bucket named as no type recorded",
-        "Attendance figures are labelled ad hoc and a floor, with attendances and people told apart",
+        "Circle-one attendance figures from the attendance family are labelled governed and a floor, circle-two figures read on the layer ad hoc and a floor, with attendances and people told apart",
         "Same-named committees under different projects are kept as separate rows, matched on project and committee name together, and a row that matches on neither side or on more than one is shown unmatched rather than paired on the name alone"
       ]
     }
