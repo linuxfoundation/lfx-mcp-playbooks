@@ -317,22 +317,26 @@ the names-live comparison, as for participants.
 
 | | Circle 1 — the foundation | Circle 2 — the rest of the LF |
 |---|---|---|
-| Lane | standard metric `event_sponsorships`, the per-event breakdown, listed with a limit and an order | standard metric `event_sponsorships`, the per-event breakdown LF-wide, listed with a limit and an order |
+| Lane | standard metric `event_sponsorships`: one figure, and the per-event breakdown listed with a limit and an order | the same two reads LF-wide |
 | Scope | the foundation tree; the applicant group | LF-wide; the applicant group |
 | Window | the packet window, on the event's start date | the packet window |
-| One is | events: one event row; sponsorships: the count column summed over the rows | an LF-wide event row not among the circle-1 rows; its count column likewise |
-| Route | direct | the LF-wide rows minus the circle's rows, matched by event, only when the circle-1 read's truncated flag is false |
+| One is | events: one event row; sponsorships: the one-figure read | an LF-wide event row not among the circle-1 rows; sponsorships: the LF-wide one-figure read minus circle 1's |
+| Route | direct | sponsorships: the two one-figure reads, subtracted; events: the LF-wide rows minus the circle's rows, matched by event, only when the circle-1 read's truncated flag is false |
 | Label | governed | governed, computed |
 | Footnotes | *Events* | *Events*; *Rest of the LF, additive measures* |
 
 One event can carry several sponsorships, so the two figures differ and
 both are counts. **The revenue column the tool returns is never
 transcribed**: pricing, dues and revenue are outside the packet's scope
-even when a tool returns them. The truncated flag is false on both reads.
-A true flag on circle 1 makes its figure a floor and leaves the circle-2
-cell unfilled with a footnote saying why (the subtraction would count the
-circle's missing events as the rest of the LF); a true flag on the LF-wide
-read alone makes circle 2 a floor, said so.
+even when a tool returns them. The per-event rows supply the event count
+and the names, and the truncated flag is false on both lists for the event
+count to be a figure. A true flag on circle 1's list makes its event count
+a floor and leaves circle 2's event cell unfilled with a footnote saying
+why (the subtraction would count the circle's missing events as the rest
+of the LF); a true flag on the LF-wide list alone makes circle 2's event
+count a floor, said so. The sponsorship figures come from the one-figure
+reads, so a cut list does not touch them; the rows sum to them as a check
+only when the flag is false.
 
 ### Accepted speakers
 
@@ -450,9 +454,10 @@ maintainers.
 - A ranking asks for a few more rows than it shows and asks for its order
   (the `lfx-data-querying` skill's section 4.2); a row count that is a
   figure needs the truncated flag false, so the projects-contributed-to
-  read is counted first and then made with a limit and an order, as the
-  guidance says; truncated false proves the list complete, and a true flag
-  makes the count a floor, said so. The table is cut client-side.
+  read is made with a limit and an order, as the guidance says; truncated
+  false proves the list complete, and a true flag makes the count a floor,
+  said so. This shared read's limit is not the ranking's "few more rows":
+  the count needs the whole list, and the table is cut client-side.
 
 ### C2 — seats and meeting attendance by group
 

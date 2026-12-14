@@ -284,8 +284,8 @@ tools is the `lfx-data-querying` skill's service-tools reference.
 - **Timeout trap.** An unscoped long-window count can time out. Scope by
   project or committee, use month windows and read completeness on every
   count; only non-overlapping record counts add, never distinct people.
-- **Documented.** SL "Routing", "Worked recipes" 12; count and participants
-  tool descriptions.
+- **Documented.** SL "Routing", "Worked recipes" 12; SM "Inventory"
+  (meeting attendance); count and participants tool descriptions.
 
 ## 13. Membership count and revenue
 

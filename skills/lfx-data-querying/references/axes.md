@@ -195,7 +195,8 @@ them; it never embellishes them. No parameters here, no counts.
   into one person; a "top N" read off rows that were never ordered.
 - **Say instead:** "the five largest attributed organisations; N% of the
   volume has no resolved organisation" / "the top N shown of M; the list was
-  cut at N".
+  cut at N" where a family counts the listed thing (the querying skill's
+  section 4.2), otherwise "the top N shown; the list was cut at N".
 
 ## 9. The SQL assistant's scope line
 

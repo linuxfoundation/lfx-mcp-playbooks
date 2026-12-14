@@ -228,8 +228,8 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
 - **Other readings:** "votes" can be poll votes or board votes: a seat's
   vote on a committee is the committee tools' voting status, a different
   thing. Voters are people and do not add.
-- **Offer it as:** "N votes cast in polls; X% of those invited voted (the
-  participation rate)"; name
+- **Offer it as:** "N votes cast in polls; X% of poll invitations were
+  answered with a vote, abstentions included (the participation rate)"; name
   poll votes when the word could mean a board vote.
 
 ## Webinars
