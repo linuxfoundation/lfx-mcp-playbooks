@@ -67,13 +67,71 @@ Restart Claude Code; the skills then load as
 question asks for LFX figures, a check of one, a deck of them or an
 applicant's engagement packet.
 
+### Claude app chat (claude.ai on the web, the Claude app on desktop and mobile)
+
+Chat does not read the plugin marketplace: skills are uploaded to your
+account as ZIP files, one ZIP per skill. Each ZIP holds the skill's
+directory itself at its top level, and the directory name equals the
+skill's `name` (so `lfx-data-querying.zip` contains
+`lfx-data-querying/SKILL.md`). Zipping the folder's contents instead is the
+common mistake. From a checkout of this repository (or from a GitHub
+**Download ZIP** of `main`, unpacked), run from the `skills/` directory:
+
+```bash
+cd skills
+zip -r lfx-data-querying.zip lfx-data-querying/
+zip -r lfx-figure-checking.zip lfx-figure-checking/
+zip -r lfx-deck-building.zip lfx-deck-building/
+zip -r lfx-engagement-packet.zip lfx-engagement-packet/
+unzip -l lfx-data-querying.zip   # the first entries start with lfx-data-querying/
+```
+
+Upload all four: the querying skill hands its checks to the checking
+skill, and the deck and packet skills build on both. In Claude, open
+**Customize → Skills → Add → Upload skill** (where the sidebar shows
+**Plugins** instead: **Plugins → Add → Upload skill**, or **Upload plugin**
+if that is what the menu offers), then drop in or browse for each ZIP. The
+labels differ between layouts, so follow whichever your menu shows.
+
+Prerequisites: **Code execution and file creation** must be on (under
+Settings → Capabilities; the newer layout calls it **Create and edit
+files**). On a Team or Enterprise plan the organisation's owner must have
+Skills enabled, and the **User-created skills** (or **Members can create
+plugins**) setting on so members can upload; on Enterprise with custom
+roles, the member's role needs **Create skills**. An upload that fails
+usually names a ZIP that is too large, a folder name that differs from the
+skill name, or a missing `SKILL.md`.
+
+To pick up a changed playbook, rebuild the ZIPs from the current `main` and
+upload them again, removing the old copy first if the page offers to.
+
+### Claude Desktop (Cowork)
+
 In Claude Desktop, open the Cowork tab, then **Customize → Plugins**. Under
 Personal plugins choose **+ → Add marketplace → Add from a repository** and
 enter `linuxfoundation/lfx-mcp-playbooks` (or the full GitHub URL). The
 `lfx-mcp` marketplace then lists `lfx-mcp-playbooks`: install it, and use
 **Update** on the marketplace to pull the current main later. Uploading the
 plugin as a zip archive (with `.claude-plugin/` and `skills/` at the root
-of the archive) also works, for a machine without GitHub access.
+of the archive) also works, for a machine without GitHub access. Skills
+load when a session starts, so after installing or updating, start a new
+task.
+
+### Check that it works: one prompt
+
+With the LFX MCP connector turned on, open a new chat (or a new Cowork task)
+and ask: "How many member organizations does the Linux Foundation have
+today, and what exactly does that count?"
+
+- **Pass:** the reply's trace shows the skill loaded (in Cowork, a Skill
+  step naming `lfx-mcp-playbooks:lfx-data-querying`; in chat, the thinking
+  says it is using the `lfx-data-querying` skill); the first LFX tool call
+  is `read_lfx_standard_metrics_guidance`, then `query_lfx_standard_metrics`;
+  and the answer states the scope ("LF-wide"), the date and the definition
+  (distinct member organizations, not memberships).
+- **Fail:** no guidance read, or a call to the SQL assistant
+  (`query_lfx_lens`). Check that all four skills are uploaded and enabled,
+  and that code execution is on.
 
 The skills follow the open Agent Skills (`SKILL.md`) standard, so any other
 client that reads that standard can use the `skills/` directories directly:
