@@ -89,23 +89,24 @@ unzip -l lfx-data-querying.zip   # the first entries start with lfx-data-queryin
 Upload all four: the querying skill hands its checks to the checking
 skill, and the deck and packet skills build on both. Per the help pages:
 click **Plugins** in the sidebar (or go to claude.ai/plugins), click
-**Add**, then **Upload plugin** (or **Upload skill** where the menu shows
-it), and upload the ZIP; where the sidebar still shows **Customize**, go to
+**Add**, then **Upload plugin**, and upload the ZIP; where the sidebar still shows **Customize**, go to
 **Customize → Skills**, click **+**, then **+ Create skill → Upload a
 skill**. Menu labels differ between layouts, so follow whichever yours
 shows, then make sure each uploaded skill is enabled.
 
 Prerequisites: **Code execution and file creation** must be on (Settings →
-Capabilities; **Create and edit files** in the newer layout). On a Team or
+Capabilities; **Create and edit files** in the newer layout). On an
 Enterprise plan the organisation's owner turns on Code execution and
-Skills (Organization settings → Plugins & skills, Policy tab) and the
-**User-created skills** setting so members can upload; on Enterprise with
+Skills (Organization settings → Plugins & skills, Policy tab); on Team
+they are on by default. On either plan the **User-created skills**
+setting must allow members to upload; on Enterprise with
 custom roles, the member's role needs **Create skills**. An upload that
 fails usually names a ZIP that is too large, a folder name that differs
 from the skill name, a missing `SKILL.md` or invalid characters in the name
-or description. The help pages differ on the description limit (200
-characters on one, 1,024 on another): if an upload is refused over it,
-shorten the description in the copy you upload.
+or description. One help page gives 200 characters as the maximum for a
+skill's description, and the descriptions here are longer: if an upload is
+refused over it, the description in the uploaded copy has to be shortened,
+which changes when the skill triggers.
 
 To pick up a changed playbook, rebuild the ZIPs from the current `main` and
 upload them again, removing the old copy first if the page offers to.

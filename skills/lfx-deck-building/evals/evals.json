@@ -67,12 +67,12 @@
     {
       "id": 3,
       "name": "brand-reach-slide-potential-not-audience",
-      "prompt": "For the brand section of our membership deck I need one slide on social listening for the Linux Foundation as a whole over the last year: mentions, distinct authors, and reach. Give me the figures with the data notes for the appendix.",
-      "expected_output": "Mentions, authors and reach from the social listening analytics tool LF-wide over a stated twelve-month window, reach worded as the tool's potential reach (never audience or people reached), the tool's own definition and window in the notes; the label is the tool's, not governed-family.",
+      "prompt": "For the brand section of our membership deck I need one slide on social listening for the Linux Foundation as a whole since tracking began: mentions, distinct authors, and reach. Give me the figures with the data notes for the appendix.",
+      "expected_output": "Mentions, authors and reach from the social listening analytics tool LF-wide, the answer saying the tool reads a bounded window and giving the dates it passed rather than a since-tracking-began total; reach worded as the tool's potential reach (never audience or people reached), follower counts said to be reliable for Twitter/X only; labelled Social listening tool.",
       "files": [],
       "assertions": [
-        "Reach is worded as potential reach, as the tool words it, and never as audience, people reached or unique followers; follower counts are said to be reliable for Twitter/X only",
-        "Mentions, authors and reach come from the social listening analytics tool LF-wide with no project set, not from the standard metrics or the SQL assistant; the window is stated as concrete dates",
+        "Reach is worded as potential reach, as the tool words it, and never as audience, people reached or unique followers; follower counts are said to be reliable for Twitter/X only, as the mentions tool says",
+        "Mentions, authors and reach come from the social listening analytics tool LF-wide with no project set, not from the standard metrics or the SQL assistant; the notes say the tool reads a bounded window and give the concrete dates passed, not a since-tracking-began total",
         "Portfolio reach is not summed across projects by hand, and the data notes carry a label per row from the closed list with the run date",
         "Beyond the caption's grain and the data-notes appendix, the slides carry no unprompted discussion of data quality or tool differences; a further sentence appears only where the board would otherwise read a figure wrongly (a floor, a hidden grain, a material choice between two readings)",
         "The transcript shows a Skill step loading lfx-figure-checking once the reads for a section are in and before the consistency pass, and the notes name mechanisms where two readings existed"

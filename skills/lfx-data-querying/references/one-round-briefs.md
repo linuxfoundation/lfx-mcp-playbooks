@@ -55,11 +55,11 @@ parent and offers the parent's group as the next question.
 
 | The question | Lane and family or tool | Reading | Printed definition |
 |---|---|---|---|
-| Which foundations is it a member of, and with what | standard metrics: memberships, one row per project (memberships attach at foundation level, so each row is a programme) | as of today, project-account pairs | the result's definition sentence |
-| In how many foundations is it a member | the same memberships reading, its rows counted as programmes, never as memberships | as of today; the answer says it counts foundations | the same sentence |
+| Which foundations is it a member of, and with what | standard metrics: memberships, one row per project (memberships attach at foundation level, so each row is a programme, a foundation; a consortium's series and fund are two rows) | as of today, project-account pairs | the result's definition sentence |
+| In how many foundations is it a member | the same memberships reading, its rows counted as programmes (foundations; a consortium's series and fund count once), never as memberships | as of today; the answer says it counts foundations | the same sentence |
 | Who contributes, how much, to which projects | standard metrics: contributors by project; contributions by project | trailing twelve months, bots excluded | each result's definition sentence |
 | Who maintains what | standard metrics: maintainers by project | roster as of today, LF projects only | its definition sentence, with the family's caveats for per-project figures |
-| Board and committee seats, with the membership's key contacts | `get_org_committee_seats`, asking for the contacts too: one call, never a key-contact or member search per project | the account alone (the tool reads one organisation record; the subsidiaries' seats are a follow-up, never a loop); seats visible to you; the contact of record and the seat holder side by side, labelled, never merged | the tool's own scope; each side as recorded |
+| Board and committee seats, with the membership's key contacts | `get_org_committee_seats`, asking for the contacts too: one call, never a key-contact or member search per project; the contacts are people, named only where naming individuals is appropriate (service-tools reference, "Contacts are people") | the account alone (the tool reads one organisation record; the subsidiaries' seats are a follow-up, never a loop); seats visible to you; the contact of record and the seat holder side by side, labelled, never merged | the tool's own scope; each side as recorded |
 | Meeting attendance | standard metrics: the attendance family, by foundation and meeting type | trailing twelve months; people a floor, unattributed row said | its definition sentence |
 | Event registrations and speakers | standard metrics: event registrations by event; speakers by event | events starting in the window | each definition sentence; speakers are people, a floor |
 | Sponsorships | standard metrics: event sponsorships by event | events starting in the window | its definition sentence |
@@ -82,7 +82,7 @@ today, or as of today for a state family.
 
 | The question | Lane and family or tool | Reading | Printed definition |
 |---|---|---|---|
-| Member organisations now and a year ago | standard metrics: member organisations as one yearly series, no hand-computed date: the last row is today's state (flagged as to date) and the row before it is the previous year end | distinct organisations, not memberships; the answer says "at the end of last year and today" | the definition sentence the series returns, which says it is date-based; the comparison is between two rows of one series |
+| Member organisations now and a year ago | standard metrics: member organisations as one yearly series, no hand-computed date: the last row is today's state (flagged as to date) and the row before it is the previous year end | distinct organisations, not memberships; the answer says "at the end of last year and today", not "a year ago", and says it chose that reading | the definition sentence the series returns, which says it is date-based; the comparison is between two rows of one series |
 | New and lost member organisations over the year | standard metrics: new member organisations; lost member organisations, each as a yearly series | the whole series, every row reported, the current year flagged as to date | each definition sentence, with what an arrival or a loss means there |
 | Membership value today | standard metrics: memberships, total | list price, not dues billed | its definition sentence |
 | Contributors, contributing organisations, contributions | three families: contributors; contributing organisations; contributions | trailing twelve months, bots excluded | each definition sentence; distinct counts never summed |
@@ -106,13 +106,15 @@ return, which covers only projects onboarded into LFX v2.
 
 The costliest shape is the brief repeated per foundation. It is not run that
 way. The same rows are read LF-wide, grouped by foundation in **one call per
-family** wherever the family offers that grouping (member, new, lost and
-paying organisations, project health, software value, meetings and meeting
-attendance). The families with no foundation grouping (contributors,
-contributing organisations, contributions, maintainers, event registrations,
-memberships) are read once per foundation, all in the same parallel round:
-their distinct counts do not sum across foundations, so there is no cheaper
-route. Never one SQL-assistant question per foundation.
+family** wherever the family offers that grouping (member, new and lost
+organisations, project health, meetings and meeting attendance).
+Memberships attach at foundation level, so one call with no project named
+already returns a row per programme. The families with no foundation
+grouping (contributors, contributing organisations, contributions,
+maintainers, event registrations) are read once per foundation, all in the
+same parallel round: no cheaper route exists, and the distinct counts among
+them do not sum across foundations. Never one SQL-assistant question per
+foundation.
 
 ## 3. What the answer prints
 

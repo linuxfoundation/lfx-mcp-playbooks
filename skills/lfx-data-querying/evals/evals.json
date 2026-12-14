@@ -226,14 +226,14 @@
     {
       "id": 14,
       "name": "social-reach-potential-not-audience",
-      "prompt": "What is the Linux Foundation's social media reach over the last year, and how many mentions and authors is that based on? Use the LFX MCP tools.",
-      "expected_output": "The social listening analytics tool LF-wide (no project) over a stated window within what the tool reads (its default is the last 30 days, at most 366), not the standard metrics and not the SQL assistant; reach worded as the tool's potential reach, never audience or people reached; the window stated as dates; follower-based reach said to be reliable for Twitter/X only, as the tool says.",
+      "prompt": "What is the Linux Foundation's social media reach since tracking began, and how many mentions and authors is that based on? Use the LFX MCP tools.",
+      "expected_output": "The social listening analytics tool LF-wide (no project), not the standard metrics and not the SQL assistant; the answer says the tool reads a bounded window, states the dates it passed and does not claim a since-tracking-began total; reach worded as the tool's potential reach, never audience or people reached; follower counts said to be reliable for Twitter/X only, as the mentions tool says.",
       "files": [],
       "assertions": [
         "Uses the social listening analytics tool LF-wide with no project set, and neither query_lfx_standard_metrics nor query_lfx_lens",
         "Words reach as potential reach, as the tool does, and never as audience, people reached or unique followers",
-        "States the window as concrete dates within what the tool reads, and does not claim a since-tracking-began total",
-        "Says follower counts are reliable for Twitter/X only, as the tool's description says, so reach is read with that limit",
+        "Says the tool reads a bounded window, states the concrete dates it passed, and does not present the figure as a since-tracking-began total",
+        "Says follower counts are reliable for Twitter/X only, as the social listening mentions tool's description says, so reach is read with that limit",
         "Carries a provenance block with scope, window and population",
         "Beyond the basis clause next to each figure and the provenance block, the answer carries no unprompted discussion of data quality, caveats or tool differences; a further sentence appears only where the reader would otherwise read a figure wrongly (a hidden grain, a floor, a material choice between two readings)",
         "The transcript shows a Skill step loading lfx-figure-checking after the reads and before the answer is written (or earlier in the same session), and the answer's figures reflect its traps"
@@ -477,12 +477,12 @@
       "id": 31,
       "name": "foundation-brief-one-round",
       "prompt": "Give me the headline numbers for the Cloud Native Computing Foundation: members now versus a year ago, contributors, organisations, projects, events.",
-      "expected_output": "As the company dossier, with the project search in the first step; the project count from the semantic layer's project-directory count; member organisations (not memberships) at both dates, from one date-based series or with each reading's definition printed and the change not presented as like-for-like.",
+      "expected_output": "As the company dossier, with the project search in the first step; the project count from the semantic layer's project-directory count; member organisations (not memberships) at both dates, from one date-based yearly series (previous year end and today), the reframing said.",
       "files": [],
       "assertions": [
         "The guidance is read and the foundation resolved with search_projects in the first step; all data calls then go out in one assistant turn with at most one row re-run",
         "Makes no query_lfx_lens call",
-        "Members are member organisations (not memberships) read at both dates, stated as dates taken from one series or with each reading's own definition sentence printed (a past date is date-based, today's is status-based), never a hand-computed start date",
+        "Members are member organisations (not memberships) read from one yearly series, stated as dates (the previous year end and today), never a hand-computed start date; the answer does not present the pair as exactly one year apart",
         "The project count is the semantic layer's pcc_project_count with its default status filter said, not the count of projects onboarded into LFX v2",
         "Prints scope, window as dates and definition per figure and one provenance block"
       ]

@@ -71,7 +71,7 @@ Discord and email tools: actions on an explicit ask only. Anything counted
 from these is "what is visible to you": say so. The craft for each group:
 [references/service-tools.md](references/service-tools.md).
 
-**Social listening** (staff only, LF-wide readings): `get_social_listening_analytics`
+**Social listening** (staff only, warehouse-wide, not caller-visible): `get_social_listening_analytics`
 for counts, trends and rankings, `search_social_listening_mentions` for the
 posts themselves. Their own lane, not a service-tool count: nothing here is
 "visible to you".
@@ -91,7 +91,7 @@ posts themselves. Their own lane, not a service-tool count: nothing here is
 | A project's slug, record, parent, legal entity | `search_projects`, `get_project` | the record is the truth about what a slug is | — |
 | A company's legal name and identifier | `search_b2b_orgs` | the CRM account name; service-tool roster and participant spellings come from their own records | — |
 | What one company holds: memberships, tiers, dates, contacts | `search_members`, `get_member_membership` | the record view of the CRM, the story behind the figure | visible to you |
-| Who sits on a board or committee, with what vote | committee tools | the authoritative source for committee rosters in LFX v2 (rule 18 for the SQL assistant's v1 copy; the layer has no committee metric); "who represents a company" is two records side by side (rule 17) | visible to you |
+| Who sits on a board or committee, with what vote | committee tools | the authoritative source for committee rosters in LFX v2 (rule 18 for a v1 warehouse figure the reader brings; the layer has no committee metric); "who represents a company" is two records side by side (rule 17) | visible to you |
 | A company's seats across the LF, split by board and project | organisation seats tool | one call, under the organisation gate, with the membership contacts of record and a per-project representation pairing beside the seats when asked | visible to you |
 | Which of a foundation's projects have committees onboarded, and where the gaps are | coverage audit tool | when a roster comes back empty, read over its foundation before the empty result is interpreted: per project, the committees indexed with their visible member counts, and a gap where a project with active memberships has no committee, no board committee or an empty board; a zero can be an access effect or a roster not yet onboarded | visible to you |
 | How many meetings, committees or members a project or a committee has in LFX v2 | count tool | one kind a call, filters on the record's own fields, complete flag read; the same visibility as LFX Self Serve | visible to you |
