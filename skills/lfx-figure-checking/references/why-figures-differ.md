@@ -389,9 +389,12 @@ reading, or the layer's account entity) at the chosen grain — the account
 alone by default, the company with its subsidiaries when that is the
 reading — with the grain named, the unattributed share stated and the
 figure a floor. Occurrences and scheduled minutes carry the
-committee and meeting type but no organisation. Invitees are a larger population than those who attended, and the
-attendance rate is attendances over invitations on the same slice —
-walk-ins can push it above one. An occurrence shared by several projects
+committee and meeting type but no organisation. Invitees are a larger population than those who attended. The attendance
+rate is the attendance family's own rate column, which the guidance
+defines as "invited records that attended / invited records ... excludes
+walk-ins", so it never passes one. The ratio of attendances to invitations on the
+same slice is a different one: walk-ins can push it past one, and the
+guidance says never to present it as a share ("use the rate"). An occurrence shared by several projects
 is attributed to one of them. Attendances divided by people is
 attendances per person, not meetings: a company's meetings are the
 distinct occurrences with an attendee from it, read over the attendance

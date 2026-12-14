@@ -170,17 +170,22 @@ call read and is quoted in the appendix row.
 
 | | Circle 1 — the foundation | Circle 2 — the rest of the LF |
 |---|---|---|
-| Lane | standard metric `contributions`, the per-project breakdown (separate reading), every row, an order asked for | standard metric `contributions`, the per-project breakdown LF-wide, every row, an order asked for |
+| Lane | standard metric `contributions`, the per-project breakdown (separate reading), listed with a limit and an order (the standard-metrics guidance, "Reading results") | standard metric `contributions`, the per-project breakdown LF-wide, listed with a limit and an order |
 | Scope | the foundation tree, one row per project; the applicant group | LF-wide, one row per project; the applicant group |
 | Window | the packet window | the packet window |
 | One is | one project row returned, the `applied` block's truncated flag false | one LF-wide project row whose slug is not among the circle-1 rows |
-| Route | direct | the LF-wide rows minus the circle's rows, matched by slug |
+| Route | direct | the LF-wide rows minus the circle's rows, matched by slug, only when the circle-1 read's truncated flag is false |
 | Label | governed | governed, computed |
 | Footnotes | — | *Rest of the LF, additive measures* |
 
 A foundation's own bucket is a row like any other; a leaf project is one
 row. The count is a row count, so the truncated flag must be false on both
-reads; a cut list is a floor and says so. The same two reads feed Part C's
+reads, and that flag is what proves the list complete. When circle 1 comes
+back truncated, its count is a floor and says so, and the circle-2 cell is
+left unfilled with a footnote saying why: the subtraction would count the
+circle's missing projects as the rest of the LF. When only the LF-wide
+read is truncated and circle 1 is complete, circle 2 is a floor and says
+so. The same two reads feed Part C's
 project table, so they are made once.
 
 ### Working group and committee seats (count and groups)
@@ -312,18 +317,26 @@ the names-live comparison, as for participants.
 
 | | Circle 1 — the foundation | Circle 2 — the rest of the LF |
 |---|---|---|
-| Lane | standard metric `event_sponsorships`, the per-event breakdown | standard metric `event_sponsorships`, the per-event breakdown LF-wide |
+| Lane | standard metric `event_sponsorships`: one figure, and the per-event breakdown listed with a limit and an order | the same two reads LF-wide |
 | Scope | the foundation tree; the applicant group | LF-wide; the applicant group |
 | Window | the packet window, on the event's start date | the packet window |
-| One is | events: one event row; sponsorships: the count column summed over the rows | an LF-wide event row not among the circle-1 rows; its count column likewise |
-| Route | direct | the LF-wide rows minus the circle's rows, matched by event |
+| One is | events: one event row; sponsorships: the one-figure read | an LF-wide event row not among the circle-1 rows; sponsorships: the LF-wide one-figure read minus circle 1's |
+| Route | direct | sponsorships: the two one-figure reads, subtracted; events: the LF-wide rows minus the circle's rows, matched by event, only when the circle-1 read's truncated flag is false |
 | Label | governed | governed, computed |
 | Footnotes | *Events* | *Events*; *Rest of the LF, additive measures* |
 
 One event can carry several sponsorships, so the two figures differ and
 both are counts. **The revenue column the tool returns is never
 transcribed**: pricing, dues and revenue are outside the packet's scope
-even when a tool returns them. The truncated flag false on both reads.
+even when a tool returns them. The per-event rows supply the event count
+and the names, and the truncated flag is false on both lists for the event
+count to be a figure. A true flag on circle 1's list makes its event count
+a floor and leaves circle 2's event cell unfilled with a footnote saying
+why (the subtraction would count the circle's missing events as the rest
+of the LF); a true flag on the LF-wide list alone makes circle 2's event
+count a floor, said so. The sponsorship figures come from the one-figure
+reads, so a cut list does not touch them; the rows sum to them as a check
+only when the flag is false.
 
 ### Accepted speakers
 
@@ -351,19 +364,21 @@ A circle-1 measure only.
 
 | | Circle 1 — the foundation |
 |---|---|
-| Lane | standard metric `certifications`, one figure, the foundation as the project scope; standard metric `training_enrollments`, the per-course breakdown, the foundation as the project scope |
+| Lane | standard metric `certifications`, one figure, the foundation as the project scope; standard metric `training_enrollments`, the per-course breakdown, listed with a limit and an order, the foundation as the project scope |
 | Scope | the foundation tree; the applicant group |
 | Window | the packet window, by enrollment date (both families) |
-| One is | a completed certification; an enrollment (the enrollments column summed over the course rows; the enrolled-users column is distinct and is not used) |
+| One is | a completed certification; an enrollment (the one-figure enrollments read; the enrolled-users column is distinct and is not used) |
 | Route | direct |
 | Label | governed |
 | Footnotes | *Training* |
 
 The course rows name which certification or course each enrollment
 belongs to, so the cell can say "enrollments in the foundation's
-certifications" with the course names beside it. Enrollments are
-additive, so the course rows sum to a one-figure read of the same family;
-that is a check, not a second figure.
+certifications" with the course names beside it. The cell's figure is the
+one-figure read; the course rows supply the names. Enrollments are
+additive, so on a list whose truncated flag is false the rows sum to that
+read, a check and not a second figure; on a cut list the check is stated
+as not run and the names are a floor.
 
 ### Training enrollments · certifications (LF)
 
@@ -425,7 +440,8 @@ The three per-project breakdowns already made for circle 1 (the separate
 reading) and LF-wide — `contributions`, `contributors`, `maintainers`,
 each for the applicant group — joined by project slug. Ordered by code
 activities; as many rows per circle as the template has; the "other LF"
-rows are the LF-wide rows whose slug is not among the circle's. Each row
+rows are the LF-wide rows whose slug is not among the circle's, taken only
+when the circle's list is not truncated. Each row
 carries that project's code contributors, code activities and active
 maintainers.
 
@@ -438,7 +454,10 @@ maintainers.
 - A ranking asks for a few more rows than it shows and asks for its order
   (the `lfx-data-querying` skill's section 4.2); a row count that is a
   figure needs the truncated flag false, so the projects-contributed-to
-  read is made with no limit and the table is cut client-side.
+  read is made with a limit and an order, as the guidance says; truncated
+  false proves the list complete, and a true flag makes the count a floor,
+  said so. This shared read's limit is not the ranking's "few more rows":
+  the count needs the whole list, and the table is cut client-side.
 
 ### C2 — seats and meeting attendance by group
 
@@ -471,7 +490,9 @@ The attendance family grouped by meeting type, circle 1, the applicant
 group, the window (governed; the layer's meeting-type slice, recipe 12,
 only for a split the family lacks). One row per stored value, the
 untyped bucket (recipe 12: a stored 'None' literal and a null, both
-untyped) named "no type recorded". Ordered by attendances. When there are
+untyped) named "no type recorded". Ordered by attendances. A share on
+this table is the family's own attendance rate, never a division of two
+columns. When there are
 more stored values than the template has rows, the top rows stay and the
 remainder is one row that names the stored values it folds. The
 template's "as recorded in LFX" is honoured: values are copied as stored,
@@ -492,7 +513,9 @@ footnote says which one ran.
 
 **Group.** Enumerate the subsidiary accounts that can be discovered: the
 `contributors` family's by-organisation breakdown with the separate
-reading, the applicant as the organisation scope, lists the stored
+reading, the applicant as the organisation scope, listed with a limit and
+an order (truncated false before the list is read as complete; a cut list
+is a floor of the subsidiaries found), lists the stored
 accounts under the applicant at any depth, each with its direct parent
 alongside. (The `maintainers` family's by-organisation rows carry no
 parent column, so they are not the discovery read.) `search_b2b_orgs` on

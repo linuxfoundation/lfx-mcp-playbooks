@@ -500,6 +500,104 @@
         "Makes no query_lfx_standard_metrics call for mentions and no query_lfx_lens call",
         "Gives the window as concrete dates within what the tool reads"
       ]
+    },
+    {
+      "id": 33,
+      "name": "attendance-rate-share-of-invitees",
+      "prompt": "What share of the people invited to CNCF meetings in 2026 actually attended, by meeting type?",
+      "expected_output": "The attendance family read with the foundation and the meeting-type grouping; the share is the family's own rate column, never a division the agent makes.",
+      "files": [],
+      "assertions": [
+        "Calls query_lfx_standard_metrics on the meeting-attendance family scoped to CNCF with a meeting-type grouping and the 2026 window as concrete dates",
+        "Reports the share from the family's own rate column, read from that same call",
+        "Does not divide attendances by invitations or invitees anywhere in the answer, and does not present an attendances-over-invitations quotient as a share",
+        "Says in the reader's words that the share counts the invitations that were attended and leaves walk-ins out",
+        "Loads a skill before the first data call and makes no query_lfx_lens call"
+      ]
+    },
+    {
+      "id": 34,
+      "name": "mailing-lists-across-foundation-semantic-layer",
+      "prompt": "How many people are subscribed to mailing lists across CNCF projects, and how many messages were posted to them in the last three months?",
+      "expected_output": "The semantic layer's mailing-list recipe, with the guidance read first; the as-of-today subscriber snapshot and the windowed messages in separate calls; labelled as the warehouse's reading.",
+      "files": [],
+      "assertions": [
+        "Reads the semantic-layer guidance before querying, and routes through explore and query on the semantic layer, not the list tools and not query_lfx_lens",
+        "Reads subscribers and messages in separate calls, the subscriber snapshot with no period window",
+        "Labels the figures ad hoc and says they come from the warehouse's Groups.io snapshot, not the list service's records",
+        "Does not present a sum of subscribers across lists or projects as a number of people",
+        "Gives the three-month window as concrete dates for the messages figure"
+      ]
+    },
+    {
+      "id": 35,
+      "name": "poll-votes-participation-rate",
+      "prompt": "How many votes were cast in CNCF polls in 2026, and what share of those invited voted?",
+      "expected_output": "The semantic layer's poll recipe; the participation rate is the layer's own metric.",
+      "files": [],
+      "assertions": [
+        "Reads the semantic-layer guidance and queries the layer's poll metrics for CNCF, not a standard-metrics family and not query_lfx_lens",
+        "Takes the share from the layer's participation-rate metric, not from a division the agent computes",
+        "Names the vote date axis in the answer's provenance and states the 2026 window as concrete dates",
+        "Labels the figures ad hoc",
+        "Says in the reader's words that votes cast include abstentions, or reports abstentions separately"
+      ]
+    },
+    {
+      "id": 36,
+      "name": "webinars-kept-apart-from-events",
+      "prompt": "How many people registered for and attended Linux Foundation webinars in 2026, and what was the attendance rate?",
+      "expected_output": "The semantic layer's webinar recipe, with the source split the guidance asks for and the rate from the webinar rate metric.",
+      "files": [],
+      "assertions": [
+        "Reads the semantic-layer guidance and queries the layer's webinar metrics, not an event family and not query_lfx_lens",
+        "Reads the figures split by or filtered to the webinar source, as the guidance directs, and bounds the window at both ends with concrete dates",
+        "Takes the attendance rate from the layer's webinar rate metric, not from a division the agent computes",
+        "Does not add the webinar registrations to event registrations, and says the two overlap in part",
+        "Labels the figures ad hoc"
+      ]
+    },
+    {
+      "id": 37,
+      "name": "easycla-signing-companies-kubernetes",
+      "prompt": "How many companies have signed a corporate contributor licence agreement for Kubernetes?",
+      "expected_output": "The semantic layer's EasyCLA recipe; the signing-company count, not signatures; the scope named.",
+      "files": [],
+      "assertions": [
+        "Reads the semantic-layer guidance and queries the layer's EasyCLA metrics, not a standard-metrics family and not query_lfx_lens",
+        "Reports the signing-company count, not the signature count, and names which count it gives",
+        "Names the scope it used (by CLA group or by project, as the guidance defines them) in the answer",
+        "Does not use search_projects or a service-tool count for the figure",
+        "Labels the figure ad hoc"
+      ]
+    },
+    {
+      "id": 38,
+      "name": "project-maturity-by-stage-cncf",
+      "prompt": "How many CNCF projects are at each maturity stage?",
+      "expected_output": "The semantic layer's project-maturity recipe on the project-directory count; only projects with a recorded stage counted, and said.",
+      "files": [],
+      "assertions": [
+        "Reads the semantic-layer guidance and queries the project-directory count by the stage dimension the guidance names, not search_projects and not count_lfx_resources",
+        "Filters to the stages as the guidance directs and does not read a missing stage as a stage",
+        "Says in the answer that only projects with a recorded stage are counted, and does not word it as all projects by stage",
+        "Where a project in scope has no recorded stage, leaves it out of the stage counts and says so, rather than reading it as a stage or as zero",
+        "Labels the figure ad hoc"
+      ]
+    },
+    {
+      "id": 39,
+      "name": "breakdown-count-first-then-list-with-limit",
+      "prompt": "List every organisation that contributed code to Kubernetes in 2026.",
+      "expected_output": "A one-figure count of organisations first, then a list read with a limit and an order; a cut list is stated as the top N of M, never all.",
+      "files": [],
+      "assertions": [
+        "Makes a one-figure count of the contributing organisations (a total grouping), read in the same answer as the list",
+        "Reads the list with a limit and an order asked, and does not ask for an unlimited breakdown",
+        "Checks the truncated flag of the list and, when it is true, words the list as 'the top N of M' with M taken from the one-figure count, never 'all'",
+        "Prints the count beside the list",
+        "Sets aside the unattributed row from the organisations and says so"
+      ]
     }
   ]
 }
