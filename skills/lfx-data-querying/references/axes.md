@@ -194,7 +194,7 @@ them; it never embellishes them. No parameters here, no counts.
   among them; "all contributors" on a truncated list; two handles merged
   into one person; a "top N" read off rows that were never ordered.
 - **Say instead:** "the five largest attributed organisations; N% of the
-  volume has no resolved organisation" / "the top N shown; the list was
+  volume has no resolved organisation" / "the top N shown of M; the list was
   cut at N".
 
 ## 9. The SQL assistant's scope line

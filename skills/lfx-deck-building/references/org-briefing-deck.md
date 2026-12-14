@@ -96,7 +96,9 @@ dates, said so). Label: governed.
 
 **Contributions by project over twelve months.** Standard metrics,
 contributions for the company by project (alone; combined for the group
-view), bots excluded, the window as dates. The project rows are the
+view), listed with a limit and an order beside the one-figure count of
+projects (a cut list is "the top N of M"), bots excluded, the window as
+dates. The project rows are the
 company's footprint; the folded figure is the headline. Trap M13 / D1:
 organisation attribution is a floor (the employer is resolved for a
 minority of people), so every company figure is "at least". Label:
@@ -238,7 +240,9 @@ alone by default, the company with its subsidiaries when that is the
 reading — with the grain named and the unattributed share stated (attendance
 with no matched account sits in the unattributed row, so the company's
 figure is a floor). Worded "attendances" and "people"; label governed, with
-the floor said. A slice the family does not group by (committee, meeting
+the floor said. A share of those invited who came is the family's own attendance rate,
+which leaves walk-ins out, never attendances divided by invitations. A
+slice the family does not group by (committee, meeting
 name, invitee role) is the semantic layer, label ad hoc. Distinct meetings
 the company's people attended, and the scheduled minutes those meetings ran:
 the SQL assistant over the attendance data, summed over distinct occurrences,

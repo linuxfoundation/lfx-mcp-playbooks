@@ -54,7 +54,9 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
   <date>" (read on today's date it runs above today's own figure: free
   memberships with an open-ended end date whose status has lapsed); the CRM's membership *records* for one company
   (`search_members`, "visible to you"); committee *members* (people);
-  mailing-list *members* (subscribers); and in the activity data a
+  mailing-list *members* (subscribers; for a total over a period across
+  a foundation or project, the layer's recipe 19, see "Mailing lists");
+  and in the activity data a
   "member" is a person's contributor identity.
 - **Offer it as:** "N distinct member organisations" when the question is
   how many members; "N memberships, counting each organisation once per
@@ -124,6 +126,22 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
   an ancestor", and treat a manager returned for a direct child of the
   LF as unverified.
 
+## Maturity, stage, graduated
+
+- **Default reading:** the semantic layer's project-directory count by
+  stage (recipe 23, PROJECT MATURITY; staff, ad hoc): the projects with a
+  recorded stage, sorted into their stages. Most projects carry no stage,
+  and the stored column also holds other kinds of value, so the filter to
+  the stages is the guidance's and the answer says "the projects with a
+  recorded stage", never "all projects by stage".
+- **Other readings:** maturity beside health, the same recipe's health
+  table; a project's formation status, which is not maturity; the
+  project search, which counts only projects onboarded into LFX v2 and
+  is never the count (see the project-count entry above).
+- **Offer it as:** "N projects with a recorded stage, by stage; projects
+  with no recorded stage are not in it". A foundation whose projects
+  carry no stage gets "no stage is recorded", never zero.
+
 ## New members
 
 - **Default family reading:** new memberships — "memberships from a New
@@ -168,15 +186,75 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
   check-in, so zero can mean no data). For meetings, attendees are the
   attendance family's distinct-people column and attendances its records
   (one person at one occurrence); a company's figure is a floor, because
-  attendance with no matched account sits in the unattributed row.
+  attendance with no matched account sits in the unattributed row. An
+  "attendance rate" or "share of invitees who came" is the attendance
+  family's own rate column: invited records that attended over invited
+  records, walk-ins left out, so it never passes one.
 - **Other readings:** distinct people across meetings; invitees; "reach"
   in the annual reports (published); social reach (the social listening
-  tool's potential reach, see "Social mentions, reach"). Three "attend"
+  tool's potential reach, see "Social mentions, reach"); attendances per
+  invitation, a different ratio that walk-ins can push past one, never
+  presented as the rate. Three "attend"
   readings exist: meeting attendances (records), meeting attendees
   (people) and event attendees (people) — name which.
 - **Offer it as:** "N registrations from M people; check-in exists only
   for some sources, so attendance is a floor" / "N attendances, not N
-  people".
+  people" / "X% of those invited attended, walk-ins not counted".
+
+## Mailing lists, subscribers
+
+- **Default reading:** one list's record and subscriber count is the list
+  tools, "visible to you" (the list service's own record). Subscribers,
+  new subscribers, messages or active lists across a foundation or
+  project over a period are the semantic layer's recipe 19 (staff, ad
+  hoc), read from the warehouse's Groups.io snapshot.
+- **Other readings:** the two sources are different and the answer names
+  which one it uses; it never reconciles one against the other. Subscribers
+  do not add across lists or projects (the guidance says so), so a sum
+  across lists is never presented as people. A project with no Groups.io
+  lists in the warehouse is said so, and the list tools give that
+  project's live lists, visible to you.
+- **Offer it as:** "N subscribers in the warehouse's Groups.io snapshot,
+  as of today; the list service's own record for one list is a separate
+  reading".
+
+## Votes, polls, participation
+
+- **Default reading:** poll votes are the semantic layer's recipe 20 (staff,
+  ad hoc): polls, invitations, votes cast (abstentions included),
+  abstentions, voters, and the participation rate, which the layer
+  carries itself, never a division the agent makes.
+- **Other readings:** "votes" can be poll votes or board votes: a seat's
+  vote on a committee is the committee tools' voting status, a different
+  thing. Voters are people and do not add.
+- **Offer it as:** "N votes cast in polls, X of those invited"; name
+  poll votes when the word could mean a board vote.
+
+## Webinars
+
+- **Default reading:** webinar figures are their own reading, the semantic
+  layer's recipe 21 (staff, ad hoc): registrations, attendees and the
+  attendance rate the layer carries itself.
+- **Other readings:** event registrations (a different family). Part of
+  the webinars overlaps the events' registrations, so the two are never
+  added; the guidance's recipe says how to keep them apart, and the answer
+  says which source the webinar figure reads. With no foundation named
+  (LF-wide) the overlap rule still applies.
+- **Offer it as:** "N webinar registrations from the webinar data, kept
+  apart from event registrations".
+
+## Contributor licence agreements
+
+- **Default reading:** the semantic layer's recipe 22, EASYCLA (staff, ad
+  hoc): signatures, corporate against individual, signers, signing
+  companies and CLA groups are different counts, and the answer names
+  which. "How many companies signed" is signing companies, not
+  signatures.
+- **Other readings:** a project's agreements are scoped as the recipe
+  defines (by CLA group or by project); the answer names the scope it
+  used, because a project can sign through a group that is not its own.
+- **Offer it as:** "N companies have signed a corporate agreement under
+  <the CLA group or project>"; signatures are a separate count.
 
 ## Events, meetings
 
@@ -190,7 +268,8 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
   Without staff tools, use the count tool for past
   meetings and the participants listing for people per project or committee,
   "visible to you"; an LF-wide or company-wide period total is unavailable.
-- **Other readings:** an "event" that is really a meeting or a webinar;
+- **Other readings:** an "event" that is really a meeting or a webinar (a
+  third thing, recipe 21 of the layer, never added to event registrations);
   sponsorship "events" (the same events from the sponsorship side; one
   event can carry several sponsorship assets).
 - **Offer it as:** name which — "LF events with registrations" or

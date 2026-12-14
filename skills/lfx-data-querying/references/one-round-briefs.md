@@ -52,7 +52,10 @@ paraphrased).
 Distinct people do not add across the by-project rows (querying skill,
 section 5, item 6), so the contributors and maintainers rows each read the
 company total, the headline, beside the by-project breakdown: one more call
-each, in the same round. The by-project rows are never summed into it.
+each, in the same round. The by-project rows are never summed into it,
+and each is listed with a limit and an order, the total beside it saying
+how many rows the list holds (the standard-metrics guidance, "Reading
+results"); a truncated list is "the top N of M".
 
 The reading for every row but the seats row is the company with its
 subsidiaries, over the

@@ -274,6 +274,13 @@ tools is the `lfx-data-querying` skill's service-tools reference.
   layer's user-or-email identity alone. The listing's meeting count is meetings
   expanded, not meetings attended; count-only gives index records, neither
   people nor attendances.
+- **Second symptom.** A share of invitees who attended worked out by
+  dividing attendances by invitations.
+- **Cause.** Walk-ins are attendances with no invitation, so the quotient
+  can pass one and is not the rate.
+- **Check.** The share is the attendance family's own rate column, read
+  with the attendance call already made; no division of two columns appears
+  in the answer.
 - **Timeout trap.** An unscoped long-window count can time out. Scope by
   project or committee, use month windows and read completeness on every
   count; only non-overlapping record counts add, never distinct people.
