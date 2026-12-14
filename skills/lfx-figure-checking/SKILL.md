@@ -136,7 +136,7 @@ entry per mechanism, grouped so a check reads one section:
 - **Health and value** — score versions; LF-hosted versus the index
   population; scored versus unscored rows.
 - **Meetings and rosters** — attendances, attendees, invitees,
-  occurrences; potential impressions versus potential audience; indexed
+  occurrences; potential reach versus an audience; indexed
   in LFX v2 versus the warehouse; roster versus inference.
 - **Time** — trailing versus calendar; UTC days versus the session clock;
   all time versus the sum of windows; partial periods and future-dated

@@ -86,37 +86,42 @@ where the graphic is reused. Label: published or carried.
 
 ## Section 2 — The coordination engine (meetings)
 
-**Meetings hosted, hours of meetings.** The layer's occurrences metric
-and its scheduled-minutes metric, LF-wide with no project set, by
-foundation or by period, cross-framed against the attendance count for
-the same window; minutes are scheduled, never time spent, and are
+**Meetings hosted, hours of meetings.** The meetings standard-metric
+family (occurrences and scheduled minutes), LF-wide with no project set,
+by foundation, meeting type or period, cross-framed against the attendance
+family for the same window; minutes are scheduled, never time spent, and are
 converted to hours on the slide with that said. Every meeting figure is
 a floor: only meetings run through the LF's meeting platform exist here
 (D9). Trap D8: an hours figure built from attendances times a sampled
-average is an estimate and says so, and is the worse route. Label: ad
-hoc, floor.
+average is an estimate and says so, and is the worse route. Label: governed,
+floor.
 
-**People who attended, attendances.** The layer's attendees metric
-counts people (an LF user, e-mail as the fallback), never invitee ids,
-and can sit far below the attendances metric's records (one person at one
+**People who attended, attendances.** The attendance family's unique
+attendees count people (an LF user, e-mail as the fallback, so a floor),
+never invitee ids, and can sit far below its attendance records (one person at one
 occurrence). On the same population and window, people cannot exceed
 attendances, but they match when each person attended once; proximity alone
 is not a key error. The meeting tools list what the caller's identity may see.
-Trap M3: no metric family covers meetings, so the names come from
-explore. Label: ad hoc for people and attendances, each worded as such.
+Trap M3: the two families do not group by committee, meeting name,
+invitee role or a subtree below foundation level; those slices come from
+the semantic layer's explore. Label: governed for people and attendances,
+each worded as such; ad hoc for a slice from the layer.
 
 **Organisations that show up most; breadth and intensity.** Attendances
-through the account entity at the chosen grain — the account alone by default,
-the whole group by its top parent when the reading is the company including
-subsidiaries — with the grain named and the unattributed share stated
+by organisation from the attendance family at the chosen grain — the account
+alone by default, the company with its subsidiaries when that is the
+reading — with the grain named and the unattributed share stated
 (no account, an account that does not resolve, or a placeholder account).
 Distinct people for breadth, attendances per person for intensity;
 the company figure is a floor.
 LF-hosted entities (the LF's own staff, a foundation's own secretariat)
-are set aside from the member ranking, said on the slide. Label: ad hoc.
+are set aside from the member ranking, said on the slide. Label: governed,
+floor.
 
-**Projects and working groups that met.** The occurrences metric by
-project, a floor bounded by platform onboarding. Label: ad hoc.
+**Projects and working groups that met.** The meetings family by project
+(by foundation for a project below foundation level it takes only the
+project's own bucket), a floor bounded by platform onboarding. Label:
+governed, floor.
 A foundation's project *population* is the layer's project metrics over
 the authoritative project directory, never a count of the projects indexed
 in LFX v2.
@@ -226,13 +231,14 @@ figures on the same slide. Label: published.
 **Mentorship and crowdfunding.** Out of scope of the tools (D20); published
 figures, cited with document and year. Label: published.
 
-**Mentions, reach, authors, platforms; brand portfolio reach.** Standard
-metrics, social-mentions and social-reach families by project; reach is
-potential impressions, the sum of author followers per mention (a
-prolific author counts once per mention; follower counts exist for one
-network only), never an audience, and portfolio reach is not additive
-across projects (D18: the feed begins recently, so no long trend;
-project sets are curated). Label: governed.
+**Mentions, reach, authors, platforms; brand portfolio reach.** The social
+listening analytics tool (staff), by project, platform or sentiment; the
+standard metrics carry no social family. Reach is the tool's potential
+reach, said in the tool's own words from its result, never an audience,
+and a portfolio figure is read from the tool for the whole scope, never
+summed by hand across projects (D18: the feed begins recently, so no long
+trend; project sets are curated). The tool reads a bounded window: the
+slide states its dates. Label: the tool's, not governed-family.
 
 ## Section 8 — Consortia and joint development
 
@@ -260,11 +266,10 @@ per-organisation reading of who represents it, the same call's contacts
 of record beside the seats, read as [org-briefing-deck.md](org-briefing-deck.md)
 says ("Who represents the company"); a ranking of organisations by
 seats starts with the count tool per candidate organisation, visible to you.
-Only an open LF-wide ranking uses the SQL assistant as the staff last
-resort: generated SQL over the warehouse copy of the v1 committee records,
-active seats only (end date empty or in the future), with that filter said,
-staff and unaffiliated seats set aside, and technical seats kept out of
-"boards". The layer has no committee metric. The v1 copy is a different
+The candidate set is bound first and the slide says "among these
+candidates"; an open LF-wide ranking is not something the tools give, and
+neither the layer nor the SQL assistant stands in for it. The layer has no
+committee metric. A v1 warehouse figure the reader brings is a different
 source from LFX v2; the notes say which was read, never merge or reconcile
 them (the `lfx-figure-checking` skill's "Rosters: LFX v2 vs the v1 warehouse
 copy" entry). Without staff tools there is no complete LF-wide ranking:
@@ -284,7 +289,7 @@ D15: roster records carry no "community-elected" attribute, so
 unaffiliated seats are a proxy and say so; organisation aliases are
 unmerged, so a company's seats can split across spellings. Committee
 members' countries are not a roster field (deck playbook §5). Label:
-visible to you; generated SQL only for the staff last-resort ranking.
+visible to you.
 
 ## Section 10 — Dues and funding
 
@@ -315,11 +320,12 @@ carried. Nothing in this section is LFX data.
   is a scope error, not growth.
 - **Contributors ≤ participants ≤ activities**, in every section that
   shows two of them.
-- **One vocabulary per slide**: the account entity on company layer
-  attendance and membership figures; the stored spelling on meeting-tool
+- **One vocabulary per slide**: the CRM account on company attendance and
+  membership figures; the stored spelling on meeting-tool
   participant records, said so.
-- **Every caller-visible figure and every layer meeting figure is a floor**
-  for the wider population, and the slide says what bounds it; layer meeting
-  figures say ad hoc, never a company-wide total from a visible subset.
+- **Every caller-visible figure and every meeting figure is a floor**
+  for the wider population, and the slide says what bounds it; family
+  meeting figures say governed and floor, layer slices say ad hoc, never a
+  company-wide total from a visible subset.
 - **Every published figure is cited and not reconciled** against a
   warehouse figure on the same slide.

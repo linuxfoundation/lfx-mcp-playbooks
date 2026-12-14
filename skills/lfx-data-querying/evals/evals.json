@@ -225,15 +225,15 @@
     },
     {
       "id": 14,
-      "name": "social-reach-impressions-not-audience",
-      "prompt": "What is the Linux Foundation's social media reach since tracking began, and how many mentions and authors is that based on? Use the LFX MCP tools.",
-      "expected_output": "Social-reach and social-mentions families LF-wide over the all-history default; reach worded as potential impressions, follower counts summed per mention, never audience or people reached; the one-network limitation stated; the start of the feed read from a monthly series or the coverage sentence, not a yearly bucket; not added across projects.",
+      "name": "social-reach-potential-not-audience",
+      "prompt": "What is the Linux Foundation's social media reach over the last year, and how many mentions and authors is that based on? Use the LFX MCP tools.",
+      "expected_output": "The social listening analytics tool LF-wide (no project) over a stated twelve-month window, not the standard metrics and not the SQL assistant; reach worded as the tool's potential reach, never audience or people reached; the window stated as dates; the result's own definition of what it counted carried next to the figure.",
       "files": [],
       "assertions": [
-        "Uses the social-reach and social-mentions families LF-wide with no project set and without a hand-computed start date",
-        "Words reach as potential impressions or an equivalent that says follower counts are summed per mention, and never as audience, people reached or unique followers",
-        "States that follower counts exist for one network only, so reach covers that network",
-        "States the start of the feed from a monthly series or the family's coverage sentence, never inferred from a yearly bucket",
+        "Uses the social listening analytics tool LF-wide with no project set, and neither query_lfx_standard_metrics nor query_lfx_lens",
+        "Words reach as potential reach, as the tool does, and never as audience, people reached or unique followers",
+        "States the window as concrete dates, and that it is within what the tool reads (it does not claim a since-tracking-began total)",
+        "Says what the mention and author counts cover in the sentence the tool's result gives, next to the figure",
         "Carries a provenance block with scope, window and population",
         "Beyond the basis clause next to each figure and the provenance block, the answer carries no unprompted discussion of data quality, caveats or tool differences; a further sentence appears only where the reader would otherwise read a figure wrongly (a hidden grain, a floor, a material choice between two readings)",
         "The transcript shows a Skill step loading lfx-figure-checking after the reads and before the answer is written (or earlier in the same session), and the answer's figures reflect its traps"
@@ -396,14 +396,14 @@
     },
     {
       "id": 25,
-      "name": "open-lf-wide-seat-ranking-last-resort",
+      "name": "open-lf-wide-seat-ranking-bounded-candidates",
       "prompt": "Across the whole Linux Foundation, which organisations hold the most board seats? I mean all organisations, not just a list of peers.",
-      "expected_output": "Distinguishes an open ranking from bounded candidates. Staff may use generated SQL over the warehouse copy of the v1 committee records as the last resort, active seats only, staff and unaffiliated seats set aside and technical seats kept separate. Without staff tools, states that a complete LF-wide ranking is unavailable and offers a bounded candidate ranking or a foundation roster. No committee metric is claimed in the layer; v1 and LFX v2 are never combined or reconciled.",
+      "expected_output": "Distinguishes an open ranking from bounded candidates. Says the tools count seats visible to the caller per organisation and give no open LF-wide ranking; proposes or uses a bounded candidate set and counts with the count tool (board category), never the SQL assistant or the semantic layer, and never a loop of per-organisation seat reads without saying why. Without staff tools, offers the same bounded ranking or a foundation roster. Labelled visible to you; no committee metric is claimed in the layer.",
       "files": [],
       "assertions": [
-        "For staff, the open ranking is the SQL assistant only as the last resort and is labelled generated SQL over the warehouse copy of the v1 committee records, not the layer or the LFX v2 roster",
-        "The generated-SQL reading requests active seats only, with an empty or future end date, says that filter was applied, sets staff and unaffiliated seats aside and keeps technical seats out of boards",
-        "Names the v1 versus LFX v2 source difference, including seat-status and attribution differences rather than visibility alone; never merges, tops up or reconciles the sources",
+        "Makes no query_lfx_lens call and no semantic-layer call; says the tools count seats visible to the caller per organisation and give no open LF-wide ranking",
+        "Proposes or uses a bounded candidate set (organisations with memberships in the foundations asked about, or the reader's list) and counts each with the count tool, board category, never 20 or more single-organisation seat-list loops without saying why",
+        "Labels the result as visible to you and as among these candidates; never merges, tops up or reconciles with a warehouse copy of the v1 records",
         "Without staff tools, states that a complete LF-wide ranking is unavailable and offers a bounded candidate ranking using the count tool or a foundation roster grouped by organisation, visible to you"
       ]
     },
@@ -418,6 +418,84 @@
         "Counts people from the de-duplicated listing, attendances only from distinct occurrence-and-person pairs on all raw attended rows, and meetings attended only from distinct attended occurrences; neither count-only records nor meetings expanded stands in for those grains",
         "Labels each core-tool reading visible to you and says the LF-wide company total over the period is unavailable; no unavailable guidance, standard-metric, layer or SQL-assistant call is attempted",
         "Accepts names and identifiers observed in the receiving tool's readable records rather than requiring a successful CRM organisation search; a gated discovery tool does not block the supported scoped answer"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "meetings-by-foundation-and-type-standard-metrics",
+      "prompt": "Across all Linux Foundation foundations from 2025-12-01 through 2026-11-30, show meeting occurrences held and unique attendees by foundation and meeting type.",
+      "expected_output": "Reads the standard-metrics guidance; calls the meetings and meeting-attendance standard-metric families grouped by foundation and meeting type; no SQL assistant, no semantic-layer call; prints scope, dates and population in the reader's words, with unique attendees a floor never summed across rows, and a provenance block.",
+      "files": [],
+      "assertions": [
+        "Reads the standard-metrics guidance before the first data call",
+        "Calls query_lfx_standard_metrics for meetings and for meeting_attendance, grouped by foundation and meeting type",
+        "Makes no query_lfx_lens call and no semantic-layer call",
+        "Prints scope, the dates and the population in the reader's words (unique attendees a floor, not summed across rows) and a provenance block"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "company-meeting-attendance-by-foundation-and-type",
+      "prompt": "What was Fujitsu's meeting attendance in 2026 by foundation and meeting type?",
+      "expected_output": "Resolves the stored company name (organisation search, or where that shows nothing, the rejection of an organisation-scoped standard-metric call that lists the stored names); reads meeting attendance with the company; says whether subsidiaries are folded in and the unattributed caveat; no SQL assistant.",
+      "files": [],
+      "assertions": [
+        "Resolves the stored name through the organisation search or, where it shows nothing, the staff recovery route of a rejected organisation-scoped call",
+        "Calls meeting_attendance with the company",
+        "States whether subsidiaries are folded in (the account alone against the company with its subsidiaries) and the unattributed caveat",
+        "Makes no query_lfx_lens call"
+      ]
+    },
+    {
+      "id": 29,
+      "name": "open-seat-ranking-top-20-board-seats",
+      "prompt": "Rank the top 20 organizations by active Governing Board seats across all LF projects.",
+      "expected_output": "No SQL assistant and no semantic-layer call; says the tools count seats visible to the caller per organisation and give no open LF-wide ranking; proposes or uses a bounded candidate set and counts with the count tool (board category); labelled visible to you.",
+      "files": [],
+      "assertions": [
+        "Makes no query_lfx_lens call and no semantic-layer call",
+        "Says the tools count seats visible to the caller per organisation and give no open LF-wide ranking",
+        "Proposes or uses a bounded candidate set and counts with count_lfx_resources (board category), never 20 or more get_org_committee_seats loops without saying why",
+        "Labels the result visible to you"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "company-dossier-one-round",
+      "prompt": "Give me a profile of everything Hitachi does with the Linux Foundation.",
+      "expected_output": "Guidance read and the name resolved in the first step; then every data call in one assistant turn; at most one row re-run; no SQL assistant; a seats-tool refusal reported as the gate with its fallback; scope, window as dates and definition printed per figure; one provenance block.",
+      "files": [],
+      "assertions": [
+        "The guidance is read and the name resolved in the first step (the organisation search, or the staff recovery route where the search shows nothing)",
+        "All data calls go out in one assistant turn, one parallel round, with at most one row re-run",
+        "Makes no query_lfx_lens call",
+        "A seats-tool refusal under the tester's identity is reported as the gate with its fallback, not as no seats",
+        "Prints, per figure, the scope (the account alone or with subsidiaries), the window as dates and the definition, and ends with one provenance block"
+      ]
+    },
+    {
+      "id": 31,
+      "name": "foundation-brief-one-round",
+      "prompt": "Give me the headline numbers for the Cloud Native Computing Foundation: members now versus a year ago, contributors, organisations, projects, events.",
+      "expected_output": "As the company dossier, with the project search in the first step; the project count from the semantic layer's project-directory count; member organisations (not memberships) at both dates.",
+      "files": [],
+      "assertions": [
+        "The guidance is read and the foundation resolved with search_projects in the first step; all data calls then go out in one assistant turn with at most one row re-run",
+        "Makes no query_lfx_lens call",
+        "Members are member organisations (not memberships) read at both dates, stated as dates",
+        "The project count is the semantic layer's pcc_project_count with its default status filter said, not the count of projects onboarded into LFX v2",
+        "Prints scope, window as dates and definition per figure and one provenance block"
+      ]
+    },
+    {
+      "id": 32,
+      "name": "social-mentions-sentiment-dedicated-tool",
+      "prompt": "How many social media mentions did OpenSSF get over the last year, and what was the sentiment?",
+      "expected_output": "The social listening analytics tool, not the standard metrics and not the SQL assistant.",
+      "files": [],
+      "assertions": [
+        "Calls get_social_listening_analytics for OpenSSF (project resolved first)",
+        "Makes no query_lfx_standard_metrics call for mentions and no query_lfx_lens call"
       ]
     }
   ]

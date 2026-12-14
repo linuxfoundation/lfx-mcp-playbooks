@@ -13,7 +13,7 @@ only the angle-bracket slots from this session's output.
 ## The footnotes
 
 **Day cut.** Qualifies every windowed figure read on the semantic layer
-(rest-of-LF people figures; meeting attendance in both circles).
+(rest-of-LF people figures; meeting attendance in circle 2).
 
 > Figures marked ad hoc were read over the same dates as the rest of the
 > packet, cut at the day boundary of the session clock rather than at
@@ -152,7 +152,7 @@ Conventions
                    counts only, no revenue, score, rank or weight
   Source lanes:    standard metrics for every governed cell; the semantic
                    layer, labelled ad hoc, where no family can express the
-                   rest-of-LF exclusion or the measure (meetings); the
+                   rest-of-LF exclusion or the slice (committee name); the
                    organisation seats tool, visible to you, for seats
   Captions:        the label (ad hoc, visible to you, floor, computed) in
                    the cell's label column, not only here

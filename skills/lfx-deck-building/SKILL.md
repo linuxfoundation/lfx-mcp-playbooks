@@ -59,7 +59,9 @@ deck's argument. The data is what the reader is waiting for.
 5. **Source lane per slide type.** With staff tools: headline counts,
    revenue, shares and series from standard metrics; a grouping or named
    metric the families lack from the layer, labelled ad hoc. Shapes neither
-   expresses go to the SQL assistant as the last resort, labelled generated
+   expresses go to the SQL assistant as the last resort (never social
+   listening, which has its own tools, nor seats, which are the committee
+   tools'), labelled generated
    SQL, never alone under a headline. Rosters, membership records and meeting
    lists come from service tools, labelled "visible to you": count with the
    count tool and read completeness; page to the end to read rows. Community
@@ -185,8 +187,9 @@ Before the deck ships, re-read every figure against the deck as a whole:
   appendix, and no headline rests on one alone.
 - **Every service-tool figure says "visible to you"** and is not presented
   as an LF total.
-- **Every layer meeting figure says ad hoc and floor on the slide**,
-  beside the caption; company-meeting figures produced by the SQL assistant
+- **Every meeting figure says floor on the slide**, beside the caption,
+  governed from the two meeting families and ad hoc from a layer slice;
+  company-meeting figures produced by the SQL assistant
   say generated SQL and floor. Figures derived from scoped participant
   records say "visible to you", never generated SQL. A label that sits only
   in the appendix has not been said.

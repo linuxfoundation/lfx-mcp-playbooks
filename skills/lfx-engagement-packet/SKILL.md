@@ -102,8 +102,9 @@ apart by no more than the day cut explains, means the dimension names and
 the scope are right; apart by several times means a wrong literal or a
 wrong scope dimension, and nothing is filled until it is found. The packet
 depends on this step because a wrong literal on the layer returns zero
-rows, not an error. Meetings have no governed family; their check is the
-additive one on attendances (the recipe's meetings entry).
+rows, not an error. Meeting attendance has a governed family too, so it is
+compared like the rest; the additive check on attendances (the recipe's
+meetings entry) runs as well.
 
 ## 3. Organisation scope
 
@@ -260,8 +261,8 @@ the packet, outside the document, for whoever re-runs it.
   with.
 - **Names live**: each layer circle-1 people reading whose measure a
   governed family covers agrees with the governed circle-1 figure within
-  the day cut; meetings are checked by the additive reconciliation
-  instead.
+  the day cut, meeting attendance included; the additive reconciliation
+  on attendances runs as well.
 - **Additive reconciliation**: LF-wide = circle 1 + circle 2, exactly,
   for activities, attendances, registrations, sponsorships, enrollments
   and certifications; for seats, the two sides of the partition sum to

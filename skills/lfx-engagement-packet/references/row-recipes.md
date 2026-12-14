@@ -59,15 +59,18 @@ floor because no direct read exists (its entry says why).
 
 **Names live.** Wherever a rest-of-LF people figure is read on the layer
 **and a governed family covers the same measure** (contributors,
-maintainers, participants, registrants), the circle-1 figure is read on
+maintainers, participants, registrants, meeting attendance), the circle-1 figure
+is read on
 the layer too and compared with the governed circle-1 figure from the
 family: equal, or apart by no more than the day cut explains, means the
 dimension names and the scope are right; apart by several times means a
 wrong literal or a wrong scope dimension, and nothing is filled until it
 is found. A wrong literal on the layer returns zero rows, not an error, so
-this check is what the layer figures rest on. Meetings have no governed
-family: their check is the additive one on attendances (the meetings
-entry). The people inequalities of the checks (circle 1 ≤ LF-wide,
+this check is what the layer figures rest on. Meetings are covered too:
+the attendance family gives the governed circle-1 figure, and the layer
+reading of circle 1 is compared with it; the additive check on attendances
+(the meetings entry) runs as well. The people inequalities of the checks (circle
+1 ≤ LF-wide,
 circle 2 ≤ LF-wide, circle 1 + circle 2 ≥ LF-wide) run on layer readings
 only — the circle-1 layer reading made here, the rest-of-LF reading, and
 an LF-wide layer reading with the same metric, organisation scope and day
@@ -239,19 +242,21 @@ summary's spelling of it is the one copied.
 
 | | Circle 1 — the foundation | Circle 2 — the rest of the LF |
 |---|---|---|
-| Lane | semantic layer: the unique-attendees metric and the attendances metric on the attendance model (recipe 12) | the same two metrics with the exclusion |
-| Scope | the whole subtree on the conformed project entity; the applicant group through the account entity (recipe 12: organisations on the attendance model) | the exclusion on the conformed project path; the applicant group |
+| Lane | standard metric: the attendance family (unique attendees and attendances), governed | semantic layer: the unique-attendees metric and the attendances metric on the attendance model (recipe 12) with the exclusion, because no family excludes a subtree |
+| Scope | the foundation and its projects, the applicant group | the exclusion on the conformed project path; the applicant group through the account entity (recipe 12: organisations on the attendance model) |
 | Window | the packet window as day bounds on the model's time axis, the meeting date | the same |
 | One is | people: a distinct identified attendee; attendances: one person at one occurrence | the same |
 | Route | direct | direct, with the exclusion, for both; attendances are then checked: circle 1 plus rest equals the same applicant-group reading with no project scope |
-| Label | ad hoc, a floor | ad hoc, a floor |
-| Footnotes | *Meetings*; *Day cut* | *Meetings*; *Day cut* |
+| Label | governed, a floor | ad hoc, a floor |
+| Footnotes | *Meetings* | *Meetings*; *Day cut* |
 
 "Attendees" or "people" only for the unique-attendees figure, "attendances"
 for the records, never one divided by the other (the `lfx-data-querying`
-skill's section 5, item 12). No family covers meetings, so there is no
-governed circle-1 figure and the names-live comparison does not apply
-here; the check is the additive one on attendances, and people ≤
+skill's section 5, item 12). The attendance family is the governed circle-1
+figure, so the names-live
+comparison applies here as it does to the people measures: the layer's
+circle-1 reading agrees with it within the day cut, or nothing in the
+row is filled. The additive check on attendances also holds, and people ≤
 attendances on each circle.
 
 ### Distinct people with any activity
@@ -442,7 +447,8 @@ service for seats, the warehouse's meeting data for attendance.
 
 - Seats: the circle-1 seat rows grouped by project and committee, with the
   voting statuses as stored.
-- Attendance: the attendance model grouped by the project and the
+- Attendance: the attendance model (the semantic layer: the families do not
+  group by committee name) grouped by the project and the
   committee-name slice (recipe 12 names the slices), the applicant group
   through the account entity, the subtree, the window → people ·
   attendances.
@@ -461,8 +467,9 @@ service for seats, the warehouse's meeting data for attendance.
 
 ### C3 — meeting attendance by meeting type
 
-The attendance model grouped by the stored meeting-type slice (recipe 12),
-circle 1, the applicant group, the window. One row per stored value, the
+The attendance family grouped by meeting type, circle 1, the applicant
+group, the window (governed; the layer's meeting-type slice, recipe 12,
+only for a split the family lacks). One row per stored value, the
 untyped bucket (recipe 12: a stored 'None' literal and a null, both
 untyped) named "no type recorded". Ordered by attendances. When there are
 more stored values than the template has rows, the top rows stay and the
