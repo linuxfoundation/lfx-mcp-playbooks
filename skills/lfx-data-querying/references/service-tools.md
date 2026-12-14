@@ -170,8 +170,9 @@ and the discipline that keeps a count of records honest.
   search and key-contact tools for contacts, and the roster search or
   count tool for seats, each "visible to you"; an empty side is a
   visibility limit, not an absence. Never infer one side from the other.
-  A ranking of companies by seats is not this tool's job (the querying
-  playbook's routing table).
+  A ranking of companies by seats is not this tool's job, nor any warehouse
+  lane's: bound the candidate companies first and count each one (the
+  querying playbook's routing table).
 - **Which seats represent the company.** A seat represents the company
   when its committee is of board category or its voting status is
   Voting Rep or Alternate Voting Rep on any committee — TOC/TSC seats
@@ -260,23 +261,28 @@ and the discipline that keeps a count of records honest.
   by identity. Its record count and its count-only mode do not — they
   count index records, and more than one record can exist for one person
   at one occurrence, so a record count is neither attendances nor people.
-  On the layer, attendances count one person at one occurrence and unique
-  attendees count people. For a company's caller-visible slice, use the
+  In the warehouse readings, attendances count one person at one occurrence
+  and unique attendees count people. For a company's caller-visible slice, use the
   participants search at the relevant project or committee, "visible to you".
   The listing's meeting count is meetings expanded, not meetings attended.
   For the record-grain and spelling checks, read the `lfx-figure-checking`
   skill's "Meetings — Silent-zero traps" entry; the tool descriptions own
   the call mechanics. A project's or a committee's own meeting
   count over a period is the count tool, "visible to you"; the
-  total over the warehouse is the layer's. They are two readings, never
+  total over the warehouse is the standard metrics'. They are two readings, never
   adjusted toward each other; the gap is explained by the
   `lfx-figure-checking` skill's index-versus-warehouse entry.
-- **Aggregate meeting metrics** are the layer's named metrics, labelled
-  ad hoc, with no per-caller visibility, and reach only callers with staff
-  tools: occurrences and scheduled minutes by foundation, project or
-  committee; attendances and people also by company through the account
-  entity. Distinct meetings a company's people attended and those meetings'
-  scheduled minutes have no named metric: the SQL assistant, generated SQL.
+- **Aggregate meeting metrics** are the standard-metric families for
+  meetings and for meeting attendance: governed, with no per-caller
+  visibility, and reaching only callers with staff tools. Occurrences and
+  scheduled minutes are by foundation, project or meeting type (the meetings
+  family takes no organisation); attendances and people are also by company,
+  a floor because attendance with no matched account sits in the
+  unattributed row. The semantic layer, labelled ad hoc, is for the slices
+  the families do not group by (committee, meeting name, invitee role or
+  voting status, a project subtree below foundation level). Distinct
+  meetings a company's people attended and those meetings' scheduled
+  minutes have no named metric: the SQL assistant, generated SQL.
   A caller without the staff tools gets counts visible to them — the count
   tool over past meetings, the participants listing for people — one
   project or committee at a time. An LF-wide or company-wide total over a

@@ -123,9 +123,9 @@ memberships are New Business installs at the install grain (a project,
 an organisation, a day): a second project counts again, a returning
 account counts again, and the yearly rows add up to the span. "New to
 the LF" is the new-member-organisations family, which counts arrivals:
-a term starting while the organisation held no membership anywhere in
-the LF the day before, so an organisation that lapsed and came back
-counts as new again, the way the CRM re-flags New Business; the level of
+distinct organisations that became members "for the first time or
+returning after a lapse, by install date", so an organisation that
+lapsed and came back counts as new again; the level of
 arrival follows the project switch (the LF with no project, the
 foundation for a root, the project with excluded) and is named in the
 applied block. First-ever is a separate reading, the layer's
@@ -137,10 +137,13 @@ paid term that ended with no other term of the organisation covering the
 next day, judged on that day, so a later return does not undo it, and a
 free term's lapse is not a departure. The churn date is the day after
 the term ends, so a year-end churn lands in the next year. As series,
-new memberships, arrivals, churned memberships and departures each add
-up across years. *SM* "Inventory" (new_members,
-membership_churn, lost_member_organizations); *SL* "Value discovery"
-(read the dimension's own description before filtering on it).
+new memberships and churned memberships add up across years; arrivals
+and departures count an organisation once per year it arrived or
+departed in, so a series can exceed one window's figure; a headcount
+series never adds. *SM* "Inventory" (new_members, membership_churn,
+new_member_organizations, lost_member_organizations); *SL* "Value
+discovery" (read the dimension's own description before filtering on
+it).
 
 **Roll-forward residues.** Start plus new minus churned never equals the
 end count, because the four are four populations. Memberships: the start
@@ -230,14 +233,17 @@ never in scope. *SL* "Scope"; *SM* "Projects and subprojects".
 
 ## People and activity
 
-**Contributors vs participants vs contributions.** People with a code
-contribution; people with a code contribution or a collaboration
-(issues, comments, reviews); the volume of code activity. Each sits
-inside the next. "How many developers took part" is participants — any
-non-bot activity, stars, forks, meetings and training included — and
-contributors is the narrower alternative, named as such; say which
-definition ran, from the definition sentence the result carries. *SM*
-"Reading results", "Inventory".
+**Contributors vs participants vs contributions.** Contributors are
+distinct code contributors, bots excluded; participants are distinct
+non-bot people with any activity in the window — code, issues, reviews,
+comments, stars, forks, meeting invitations and attendance, training and
+exams, Hacker News; contributions are code contribution volume,
+additive. Contributors sit inside participants; contributions are a
+volume, not a population. "How many developers took part" is
+participants — any non-bot activity, stars, forks, meetings and training
+included — and contributors is the narrower alternative, named as such;
+say which definition ran, from the definition sentence the result
+carries. *SM* "Reading results", "Inventory".
 
 **Bots.** Governed contributor and activity figures exclude bots; an ad
 hoc or generated-SQL figure includes them unless it says otherwise. *SM*
@@ -366,17 +372,23 @@ recipes" 8.
 
 ## Meetings and rosters
 
-**Attendances vs attendees vs invitees vs occurrences.** The layer
-holds four meeting readings on two models. Occurrences count distinct
+**Attendances vs attendees vs invitees vs occurrences.** Meeting totals
+and attendance by foundation, project, meeting type or company are the two
+standard-metric families first (the meetings family takes no
+organisation); the semantic layer is for the slices they do not group by
+(committee, meeting name, invitee role or voting status, a subtree below
+foundation level). Both read four meeting readings on two models. Occurrences
+count distinct
 meetings held, with or without attendance as a dimension; scheduled
 minutes sum the stored duration once per occurrence, never per
 attendance row, and are scheduled, not time spent; attendees count
 distinct people (an LF user, e-mail as the fallback, never invitee ids);
 attendances count records, one person at one occurrence. Attendances and
-attendees carry the organisation through the account entity at the chosen
-grain — the account alone by default, the whole group by its top parent when
-the reading is the company including subsidiaries — with the grain named and
-the unattributed share stated. Occurrences and scheduled minutes carry the
+attendees carry the organisation (the attendance family's company
+reading, or the layer's account entity) at the chosen grain — the account
+alone by default, the company with its subsidiaries when that is the
+reading — with the grain named, the unattributed share stated and the
+figure a floor. Occurrences and scheduled minutes carry the
 committee and meeting type but no organisation. Invitees are a larger population than those who attended, and the
 attendance rate is attendances over invitations on the same slice —
 walk-ins can push it above one. An occurrence shared by several projects
@@ -390,7 +402,7 @@ never a company-wide period total; the record-grain and spelling checks are
 in [gotchas.md](gotchas.md), "Meetings — Silent-zero traps". The
 participants tool's records are index records — more than one record
 can exist for one person at one occurrence — so a record count is
-neither attendances nor people. The layer has no per-caller visibility;
+neither attendances nor people. The families and the layer have no per-caller visibility;
 the meeting tools have — cite which. The attendance data is the census; the attended-meeting rows of the activity
 data are the subset that reached the contributor platform, keyed on
 meeting series and person, so their "meetings" are series-person pairs
@@ -399,23 +411,24 @@ contributor-style question, never for meetings held. The attendance data
 carries the invitee's CRM account only; the enriched employer field
 exists on the activity rows, so an attributable share reads lower on the
 attendance data than on the activity data. Meeting-type buckets include a
-literal "None" and a blank, which are two rows. The layer's meeting
-metrics and the SQL assistant read the same warehouse meeting tables —
-occurrences and attendance — so a layer figure and an assistant figure
-over them are one source read twice, never a cross-check of each other
+literal "None" and a blank, which are two rows. The meeting families, the layer's
+meeting metrics and the SQL assistant read the same warehouse meeting
+tables — occurrences and attendance — so figures from them are one source
+read more than once, never a cross-check of each other
 (the `lfx-deck-building` skill's section 2, Cross-framing checks).
-Attendance records worded "attendances"; the named metrics labelled ad hoc;
-distinct meetings by company and those meetings' scheduled minutes labelled
+Attendance records worded "attendances"; the families' figures governed and
+the layer's named metrics labelled ad hoc; distinct meetings by company and
+those meetings' scheduled minutes labelled
 generated SQL. *SL* "Worked recipes" 12.
 
-**Potential impressions vs potential audience.** The reach family sums
-author follower counts over the mentions, so an account that posts many
-times counts its followers each time and the total is driven by posting
-frequency as much as by following; follower counts exist for one network
-only, and the others add nothing. A de-duplicated follower total (each
-author's followers once) is not on the layer. A
-reach figure labelled "authors de-duplicated" that sits near the family's
-figure was the per-mention sum under the wrong label. *SM* "Inventory" (social_reach).
+**Potential reach vs an audience.** The social listening analytics tool
+returns a potential reach; it is not people reached, and a reach figure
+re-labelled "audience" or "unique followers" changes what it counts. The
+mentions tool says follower counts are reliable for Twitter/X only: reach
+is read with that limit. Social listening is the dedicated tools'
+lane: a mentions or reach figure read from a standard-metric call or the
+SQL assistant is the wrong lane, not a second reading. *SL* "Worked
+recipes" 16.
 
 **Indexed in LFX v2 vs the warehouse.** The record tools and the count
 tool read the LFX v2 index: records of projects onboarded into LFX v2,
@@ -437,31 +450,29 @@ reference.
 the authoritative source for committee rosters in LFX v2, never from an
 inference; a company's seats are the roster filtered by organisation,
 paginated to the end. A ranking of organisations by seats across every
-project is a different job: start with the count tool per candidate
-organisation, using its identifier, one call each, "seats visible to you
-in LFX v2", with completeness read. Candidates can be a foundation's
-member organisations or named peers. Only an open LF-wide ranking falls
-back, for staff, to generated SQL over the warehouse copy of the v1
-committee records, labelled as such, active seats only (end date empty or
-in the future), with that filter said. Set LF staff seats and unaffiliated
-individuals aside and say so; keep technical steering and oversight seats
-out of "boards", and note spelling variants rather than merging them by
-hand. Without staff tools there is no complete LF-wide ranking: offer a
-bounded candidate ranking or a foundation roster grouped by organisation.
-One company's seats are the organisation seats tool under the organisation
-gate; a refusal is the gate, never "no seats", and the roster search or
-count tool gives the seats "visible to you". *SL* "Routing".
+project is a different job: bound the candidate set first (a foundation's
+member organisations, the reader's list or named peers), then the count
+tool per candidate organisation, using its identifier, one call each,
+"seats visible to you in LFX v2", with completeness read, said as "among
+these candidates". An open LF-wide ranking is not something the tools
+give, and no warehouse lane stands in for it: the guidance routes a seats
+question to neither the layer nor the SQL assistant. Without staff tools,
+offer a bounded candidate ranking or a foundation roster grouped by
+organisation. One company's seats are the organisation seats tool under the
+organisation gate; a refusal is the gate, never "no seats", and the roster
+search or count tool gives the seats "visible to you". *SL* "Routing".
 
 **Rosters: LFX v2 vs the v1 warehouse copy.** The committee tools read the
-LFX v2 committee service; the SQL assistant reads the warehouse copy of
-the v1 committee records, which lacks rosters native to v2 and keeps rows
-v2 does not (ended seats, seats credited to the member's own company).
-That copy held more rows on the foundations checked; source, seat-status
-handling and attribution differ, not just visibility. The layer has no
-committee metric: committees there are only meeting slices. Read rosters
-from the committee tools, "visible to you"; only the open LF-wide ranking
-uses the staff last-resort v1 reading, active seats only. Say which source
-was read; never merge, reconcile or top up one with the other. *SL* "Routing".
+LFX v2 committee service; a seats figure from the warehouse copy of the v1
+committee records (one the reader brings, or an old deck) lacks rosters
+native to v2 and keeps rows v2 does not (ended seats, seats credited to
+the member's own company). That copy held more rows on the foundations
+checked; source, seat-status handling and attribution differ, not just
+visibility. The layer has no committee metric: committees there are only
+meeting slices. Read rosters from the committee tools, "visible to you",
+and read the figure the reader brought as a mechanism for the gap. Say
+which source was read; never merge, reconcile or top up one with the
+other. *SL* "Routing".
 
 ## Time
 

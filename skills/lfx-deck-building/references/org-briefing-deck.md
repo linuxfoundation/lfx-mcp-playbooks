@@ -18,6 +18,10 @@ parameters. Lines that need something not deployed carry
 
 ## Section 0 — Resolve the company, choose the scope
 
+- **The first pass is the company dossier.** The `lfx-data-querying`
+  skill's one-round brief (company dossier) reads the company's governed
+  figures in one parallel round; the deck's slides are built from that
+  pass and then fill what a slide needs beyond it.
 - **Legal name first for CRM figures.** When visible, `search_b2b_orgs`
   gives the stored legal name and identifier; the everyday name is often a stray account with nothing on
   it or a shell with a little (a few enrollments) that returns a confident
@@ -34,15 +38,17 @@ parameters. Lines that need something not deployed carry
   A company whose largest subsidiary is bigger than itself (the flagship
   case) needs both readings on every slide that compares it with peers,
   because the peers' figures are read at the same grain. A company that
-  is itself a subsidiary has no combined reading of its own and its parent
-  is named on the conventions slide.
+  is itself a subsidiary has a combined reading of its own: the company and
+  what sits under it, at any depth; its parent's group is the parent's
+  combined reading. The conventions slide names the parent and which of the
+  two readings the deck reports.
 - **One vocabulary per slide.** Membership, dues, sponsorship, training and
   registration slides are on the CRM account (legal name, parent alongside).
   Activity slides read by organisation are on the account too (the row's
   account is resolved to the parent for that project before the parent
   column applies); the meeting tools' participant records carry the
-  organisation name as stored, while the layer's attendance metrics carry
-  the CRM account and its parents.
+  organisation name as stored, while the attendance family and the layer's
+  attendance metrics carry the CRM account and its parents.
 - **Window.** The trailing twelve months to the run date, as concrete
   dates, on every activity slide; the deck that started this work used a
   month-anchored thirteen-month window while saying "last twelve months"
@@ -73,10 +79,14 @@ company's position is read off the rows, and the rank is "among accounts
 holding at least one active membership". Never hand-sum accounts into a
 parent for a rank. Label: governed.
 
-**Since when; first membership ever.** The account's first LF membership
-date is an ad hoc dimension on the semantic layer today; the membership
-records give each term's dates. A "member since" claim quotes the
-earliest install date and says which. Label: ad hoc / visible to you.
+**Since when; first membership ever.** When the company joined or
+rejoined: the new-member-organisations family with the company as the
+organisation, as a period series — one row per window in which it
+arrived — governed. First membership ever is the layer's
+first-membership dimension, ad hoc, and says so. The membership records
+give each term's dates, visible to you. A "member since" claim quotes the
+earliest install date and says which. Label: governed / ad hoc / visible
+to you.
 
 **Growth of the company's memberships over the years.** Memberships as an
 at-date series by year for the company (date-based readings on past
@@ -95,8 +105,9 @@ governed.
 **Rank among companies, per project and LF-wide.** Contributions by
 organisation for the project (and with no project for LF-wide), parent or
 account grain held to the company's own grain; the unattributed row is not
-an organisation and is dropped before the position is read; the rank is
-"among organisations with a resolved employer". Label: governed.
+an organisation and is set aside before the position is read and
+reported as the unattributed share; the rank is "among organisations
+with a resolved employer". Label: governed.
 
 **Contributors and participants from the company.** Standard metrics,
 contributors (code) and participants (any non-bot activity, meetings and
@@ -113,20 +124,16 @@ governed.
 maintainers by project with the company as the organisation; LF projects
 only, as of today, roster-based. The group view (subsidiaries at any
 depth) is the family's subsidiaries switch, or ad hoc through the layer's
-top-parent dimension on maintainers, said so. Per-project maintainer
-counts include people the roster inherits from vendored Linux kernel
-trees on kernel-fork projects, and MAINTAINERS-file reviewers count as
-maintainers; a person maintaining two projects counts once in each. The
-family names the split — by role (maintainer, reviewer) and by source
-(the project's own repository, an inherited kernel tree, a seeded
-roster) — and the total, organisation and project readings carry the
-split columns beside the total: a slide that uses a split names it and
-pairs it with the total it was cut from, since a split alone reads as
-a total (on the layer a filtered split omits the groups with nothing
-in them); a kernel-fork row keeps the inherited-tree caveat and, from
-the excluding-inherited column beside that row's total, says how much
-of the row came only with an inherited kernel tree or another seeded
-roster. Label: governed / ad hoc.
+top-parent dimension on maintainers, said so. A slide that uses a split
+names it and pairs it with the total it was cut from; a kernel-fork row
+keeps the inherited-tree caveat and, from the excluding-inherited column
+beside its total, says how much of the row came only with an inherited
+kernel tree or another seeded roster; per-project counts carry the
+roster caveats (inherited kernel-tree rosters, MAINTAINERS-file
+reviewers, a person counted once per project), said once. The split
+names, the split columns and the roster caveats: the standard-metrics
+guidance's maintainers row and the `lfx-data-querying` skill's
+plain-words reference (Maintainers). Label: governed / ad hoc.
 
 **Share of a project's work.** Volume over the org-attributed base of the
 same metric, scope and window; the unattributed share stated once on the
@@ -209,11 +216,11 @@ effect or a roster not yet onboarded (the `lfx-figure-checking` skill's
 governance-rosters entry), and the slide's lead line names which case
 the audit found, never "no seats" over a caveat (the
 `lfx-data-querying` skill's section 5, item 11). Every roster in this
-section is read from the committee tools; a figure read from the
-warehouse side is the SQL assistant's warehouse copy of the v1 committee
-records, only for an open LF-wide ranking as the staff last resort,
-active seats only. The layer has no committee metric. This is a different
-source: say which was read, never combine or reconcile them (the
+section is read from the committee tools, the only source for seats: the
+layer has no committee metric and the guidance routes a seats question to
+neither it nor the SQL assistant. A warehouse seats figure the reader
+brings is a different source (the v1 copy): say which was read, never
+combine or reconcile them (the
 `lfx-figure-checking` skill's "Rosters: LFX v2 vs the v1 warehouse copy"
 entry). Label: visible to you for these company seat readings.
 
@@ -225,21 +232,22 @@ individuals is appropriate for the audience. Label: visible to you.
 ## Section 5 — In the room (meetings)
 
 **Meetings the company's people attended; attendances by month; hours.**
-Attendances and people who attended, for the company: the layer's
-attendances and unique-attendees metrics through the account entity at the
-chosen grain — the account alone by default, the whole group by its top parent
-when the reading is the company including subsidiaries — with the grain named
-and the unattributed share stated (no account, an account that does not resolve,
-or a placeholder account). Worded "attendances" and "people"; label ad hoc,
-a floor bounded by platform onboarding. Distinct meetings the company's
-people attended, and the scheduled minutes those meetings ran: the SQL
-assistant over the attendance data, summed over distinct occurrences,
+Attendances and people who attended, for the company: the attendance
+standard-metric family with the company, at the chosen grain — the account
+alone by default, the company with its subsidiaries when that is the
+reading — with the grain named and the unattributed share stated (attendance
+with no matched account sits in the unattributed row, so the company's
+figure is a floor). Worded "attendances" and "people"; label governed, with
+the floor said. A slice the family does not group by (committee, meeting
+name, invitee role) is the semantic layer, label ad hoc. Distinct meetings
+the company's people attended, and the scheduled minutes those meetings ran:
+the SQL assistant over the attendance data, summed over distinct occurrences,
 because no named metric counts occurrences by company; label generated SQL,
 also a platform floor. Without staff tools, use the participants search for
 the company's meeting slice at a project or committee, following the
 `lfx-data-querying` skill's service-tools "Meetings" entry. Label: visible to
 you, never an LF-wide or company-wide period total. State that the wider total
-is unavailable and never reconcile this reading with the layer's.
+is unavailable and never reconcile this reading with the governed one.
 
 ## Section 6 — Peers and comparisons
 
@@ -251,9 +259,9 @@ is unavailable and never reconcile this reading with the layer's.
 
 ## Section 7 — What the briefing cannot say from LFX today
 
-Listed on the data-notes slide, not silently dropped: meeting attendance
-by company as a governed family figure (attendances and people are ad hoc
-on the layer; distinct meetings by company is generated SQL, all floors);
+Listed on the data-notes slide, not silently dropped: distinct meetings the
+company's people attended (generated SQL, a floor; the company's attendances
+and people are the governed family's, also a floor);
 anything matched by corporate e-mail domain; any figure from a previous
 deck that is not re-run.
 
@@ -268,7 +276,7 @@ deck that is not re-run.
 - **One vocabulary per slide**, and the grain (account or parent) on every
   slide that names the company.
 - **Every rank says among whom**, at which grain, on which date or window.
-- **Every caller-visible figure and every layer meeting figure is a floor**
+- **Every caller-visible figure and every company meeting figure is a floor**
   for the wider population and says what bounds it; layer meeting figures
   say ad hoc, company-meeting figures from the SQL assistant say generated
   SQL, and figures derived from scoped participant records say visible to you.

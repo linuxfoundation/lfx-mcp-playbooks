@@ -1,6 +1,6 @@
 ---
 name: lfx-data-querying
-description: Answers a question about Linux Foundation projects, members, contributors, events, training, maintainers, health, social listening, governance rosters, meetings or mailing lists through the LFX MCP tools — which tool for which kind of question, name and value discovery, why two tools give two figures, and an answer with its provenance. Use whenever a question asks for a count, a share, a ranking, a series, a roster or a record from LFX data.
+description: "Answers LFX data questions: counts, shares, rankings, series, rosters, meetings, social listening, and a profile, dossier, brief or summary of a company or a foundation, with provenance."
 ---
 <!-- Copyright The Linux Foundation and each contributor to LFX. -->
 <!-- SPDX-License-Identifier: MIT -->
@@ -28,7 +28,7 @@ a fixed definition; the caller chooses only grouping, scope and dates, so a
 re-run gives the same figure. First choice for any count, revenue, share or
 series in a family the guidance lists: memberships and their movements,
 contributors and contributions, maintainers, health and software value,
-events, training, social listening. The governed lane that reaches a
+events, training, meetings. The governed lane that reaches a
 project's whole tree and a company's subsidiaries at any depth. Every answer
 carries an `applied` block saying what ran, with a `truncated` flag, and the
 compiled SQL for anyone who asks how a figure was made. Guidance:
@@ -48,12 +48,13 @@ cross-domain joins and hierarchy shapes no standard metric expresses.
 Answers are labelled as generated SQL. Every answer opens with a **scope**
 line (LF-wide when no project scope was set) and carries the SQL it ran.
 Unknown slugs are rejected before any query runs. Never for social
-listening, people rankings or membership counts on any date — those are
-standard metrics. This is the fallback lane, for the shapes and domains
-the families and the layer do not cover yet: it interprets everyday
-words on its own (see the plain-words reference), so it is the last lane
-tried, and an answer that needed it says so in its provenance ("no
-governed reading for this shape today"). Guidance: "Routing".
+listening (its own tools), seats (the committee tools), people rankings,
+membership counts on any date or meeting totals — those are standard
+metrics. This is the fallback lane, for the shapes and
+domains the families and the layer do not cover yet: it interprets
+everyday words on its own (see the plain-words reference), so it is the
+last lane tried, and an answer that needed it says so in its provenance
+("no governed reading for this shape today"). Guidance: "Routing".
 
 **Service tools** — records, caller-visible counts and actions, never
 warehouse totals. Counts: `count_lfx_resources`. Names:
@@ -70,28 +71,38 @@ Discord and email tools: actions on an explicit ask only. Anything counted
 from these is "what is visible to you": say so. The craft for each group:
 [references/service-tools.md](references/service-tools.md).
 
+**Social listening** (staff only, warehouse-wide, not caller-visible): `get_social_listening_analytics`
+for counts, trends and rankings, `search_social_listening_mentions` for the
+posts themselves. Their own lane, not a service-tool count: nothing here is
+"visible to you".
+
 ## 2. Which tool for which question
 
 | The question asks for | Tool | Why this one | Label |
 |---|---|---|---|
-| A count, value, share, ranking or series in a family the inventory lists (members, dues, new and churned memberships, contributors, contributions, participants, maintainers, health, software value, registrations, sponsorships, speakers, training, certifications, social mentions and reach) | standard metrics | fixed definition, whole tree and all subsidiaries, `applied` block, repeatable | governed |
+| A count, value, share, ranking or series in a family the inventory lists (members, dues, new and churned memberships, contributors, contributions, participants, maintainers, health, software value, registrations, sponsorships, speakers, training, certifications, meeting totals and attendance) | standard metrics | fixed definition, whole tree and all subsidiaries, `applied` block, repeatable | governed |
 | A company's figure "including subsidiaries", or a foundation's "and its projects" | standard metrics | governed hierarchy readings for the families it covers | governed |
-| A slice the families have no switch for (consortium, meeting type, direct children, a dimension seen in explore) | semantic layer | named metric and dimension, stored values discoverable | ad hoc |
+| Social mentions, reach, sentiment, posts, who is talking about a project (staff) | the social listening tools: the analytics tool for counts, trends and rankings, the mentions tool for the posts | the dedicated lane the guidance routes to; never the standard metrics, never the SQL assistant; without staff tools, social listening is not available: say so, and use no other lane | social listening tool |
+| How many projects a foundation or a parent has | the semantic layer's project-directory count, the one count for projects (the plain-words reference, "How many projects does X have"); never the project search or the count tool, which count only projects onboarded into LFX v2 | the guidance routes it to the layer; the plain-words entry gives the reading | ad hoc |
+| Everything a company does with the LF, a company profile or dossier, or a question that lists several of its activities (memberships, seats, contributions, meetings, events, training) | the one-round brief ([references/one-round-briefs.md](references/one-round-briefs.md), company dossier) | one resolve step, then every governed question in one parallel round, with one provenance block | as each row is |
+| A foundation's headline figures, a foundation summary or brief, a question that lists several headline figures of one foundation or of several (members, contributors, projects, events), several foundations side by side | the one-round brief (same reference, foundation brief) | the same shape; several foundations are one call per family grouped by foundation, never one question per foundation | as each row is |
+| A slice the families have no switch for (consortium, committee name or type, meeting name, invitee role, direct children, a dimension seen in explore) | semantic layer | named metric and dimension, stored values discoverable | ad hoc |
 | How many organisations are members, were new to the LF, or were lost, as against memberships | standard metrics | the organisation families count distinct organisations, the membership families count project-account pairs; the answer says which grain it reports | governed |
 | A cross-domain join or a hierarchy shape no metric expresses | SQL assistant | generated SQL, with its scope line and SQL returned | generated SQL |
 | A project's slug, record, parent, legal entity | `search_projects`, `get_project` | the record is the truth about what a slug is | — |
 | A company's legal name and identifier | `search_b2b_orgs` | the CRM account name; service-tool roster and participant spellings come from their own records | — |
 | What one company holds: memberships, tiers, dates, contacts | `search_members`, `get_member_membership` | the record view of the CRM, the story behind the figure | visible to you |
-| Who sits on a board or committee, with what vote | committee tools | the authoritative source for committee rosters in LFX v2 (rule 18 for the SQL assistant's v1 copy; the layer has no committee metric); "who represents a company" is two records side by side (rule 17) | visible to you |
+| Who sits on a board or committee, with what vote | committee tools | the authoritative source for committee rosters in LFX v2 (rule 18 for a v1 warehouse figure the reader brings; the layer has no committee metric); "who represents a company" is two records side by side (rule 17) | visible to you |
 | A company's seats across the LF, split by board and project | organisation seats tool | one call, under the organisation gate, with the membership contacts of record and a per-project representation pairing beside the seats when asked | visible to you |
 | Which of a foundation's projects have committees onboarded, and where the gaps are | coverage audit tool | when a roster comes back empty, read over its foundation before the empty result is interpreted: per project, the committees indexed with their visible member counts, and a gap where a project with active memberships has no committee, no board committee or an empty board; a zero can be an access effect or a roster not yet onboarded | visible to you |
 | How many meetings, committees or members a project or a committee has in LFX v2 | count tool | one kind a call, filters on the record's own fields, complete flag read; the same visibility as LFX Self Serve | visible to you |
-| Which organisations hold the most seats | count tool, one call per candidate organisation (its identifier, board category when asked); an open LF-wide ranking only through the SQL assistant as the staff last resort | caller-visible LFX v2 seats for a bounded set; the assistant reads the warehouse copy of the v1 committee records, a different source: active seats only, staff and unaffiliated seats set aside and said, board seats separate from technical seats; without staff tools, offer a bounded ranking or a foundation roster, never a complete LF-wide ranking | visible to you / generated SQL |
+| Which organisations hold the most seats | count tool, one call per candidate organisation (its identifier, board category when asked), over a candidate set bound first: the organisations with memberships in the foundations asked about, or the reader's list | the committee tools are the only source for seats, and the guidance says never to route a seats question to the layer or the SQL assistant; the answer says "among these candidates, seats visible to you" and that an open LF-wide ranking is not something the tools give; the same bounded ranking or a foundation roster for community callers | visible to you |
 | Whether a stated figure holds, why two figures differ, a slide or report checked against LFX — and every answer's own figures before they are reported | the `lfx-figure-checking` skill | the fresh reads come from here; the mechanism, verdict and written check come from there; loaded once per session, before the first answer is written | as the fresh read |
 | Which meetings a project or committee held, who was invited, who attended, what was discussed | meeting tools, for staff and community alike | occurrence records with participants and summaries | visible to you |
-| How many meetings were held, how many scheduled minutes, how many people attended, over a period, LF-wide or by foundation, project or committee | semantic layer (staff) | named meeting metrics: occurrences, scheduled minutes, unique attendees; without the layer, the count tool over past meetings gives meetings visible to you, the participants listing gives people per project or committee; an LF-wide total is not available to community callers | ad hoc; visible to you |
-| Attendances or people over a period, by company, committee or meeting type | semantic layer (staff) | attendances (one person at one occurrence) and unique attendees; by company through the account entity at the chosen grain — the account alone by default, the whole group by its top parent when the reading is the company including subsidiaries — with the grain named and the unattributed share stated; without the layer, the participants search for the company slice per project or committee, visible to you, never a company-wide total | ad hoc; visible to you |
-| How many meetings a company's people attended over a period | SQL assistant (staff), because no named metric counts distinct occurrences by company | distinct occurrences with an attendee from the company; never attendances, never attendances divided by people; without staff tools, distinct occurrences on the attended participants listing per project or committee, visible to you, never a company-wide total (the `lfx-deck-building` skill's org-briefing reference, Section 5) | generated SQL; visible to you |
+| How many meetings were held, how many scheduled minutes, how many people attended, over a period, LF-wide or by foundation, project or meeting type | standard metrics: the two meeting families (the meetings family takes no organisation) | governed, one call, by foundation or meeting type; without staff tools, the count tool over past meetings gives meetings visible to you, the participants listing gives people per project or committee; an LF-wide total is not available to community callers | governed; visible to you |
+| Attendances or people over a period, by company | standard metrics: the attendance family with the company | the company's attendances and unique people, at the chosen grain (the account alone by default, the company with its subsidiaries when that is the reading), the unattributed row said and the figure a floor; without staff tools, the participants search for the company slice per project or committee, visible to you, never a company-wide total | governed, a floor; visible to you |
+| Attendances or people over a period, by committee, meeting name, invitee role or voting status, a project subtree below foundation level | the semantic layer, for staff | the slices the two families do not group by (committee name or type, meeting name, invitee role or voting status, has_attendance, a subtree below foundation level, a two-way split they lack); its meeting recipe names the dimensions; without staff tools, the participants listing per project or committee, visible to you, and no LF-wide slice | ad hoc; visible to you |
+| How many distinct meetings a company's people attended over a period | SQL assistant (staff), because no named metric counts distinct occurrences by company | distinct occurrences with an attendee from the company; never attendances, never attendances divided by people (the company's attendances and people are the attendance family, above); without staff tools, distinct occurrences on the attended participants listing per project or committee, visible to you, never a company-wide total (the `lfx-deck-building` skill's org-briefing reference, Section 5) | generated SQL; visible to you |
 | A mailing list and its subscriber count | mailing-list tools | list-service records | visible to you |
 | A role check or assignment, an email | Discord and email tools | actions, on an explicit ask, confirmed first | — |
 
@@ -101,10 +112,9 @@ Decide in this order; stop at the first row that fits:
    Without staff tools, use the community routes in the table; do not
    try the unavailable lanes below.
 2. **A record or a roster?** Names, membership records, seats, meetings,
-   lists: the service tools, which read LFX v2. The layer holds no committee
-   roster; the SQL assistant holds the warehouse copy of the v1 committee
-   records, a different source used only for an open LF-wide seats ranking
-   as the staff last resort (the routing table).
+   lists: the service tools, which read LFX v2. Neither the layer nor the
+   SQL assistant answers a seats question: the committee tools are the only
+   source for seats (the routing table).
 3. **Does a family match?** Read "Inventory" in the standard-metrics
    guidance and match by what the family answers. Past-date and year-end
    membership counts, series by period, "top contributors", "top
@@ -377,9 +387,10 @@ Answer with the default reading, name it in a clause, and offer the
 alternative in one sentence that says what the difference is — never the
 larger number by preference, never two readings as a contradiction.
 Organisations are legal organisations known to the CRM unless the reader
-asks for the broader inferred-employer view; members are memberships
-unless the reader asks for distinct organisations; developers who "took
-part" are participants, contributors the narrower reading. The family's
+asks for the broader inferred-employer view; members are distinct member
+organisations unless the reader asks for memberships (project-account
+pairs); developers who "took part" are participants, contributors the
+narrower reading. The family's
 `applied.definition` sentence is the default reading in the tool's words;
 repeat its meaning, never a paraphrase that widens it. The list, with the
 family's definition and the offer sentence for each word:
@@ -425,11 +436,13 @@ Symptom, cause, check and guidance section for each: the
     the answer's first sentence names which of these it found, because
     the reader keeps the first sentence and drops a caveat beneath it.
 12. Meeting lists come from the meeting tools, "visible to you"; meetings
-    held, scheduled minutes and people who attended over a period are the
-    layer's named metrics, attendances its records, and the meetings a
-    company's people attended are distinct occurrences with an attendee
-    from it (the routing table) — worded as such, never attendances
-    divided by people.
+    held, attendances and people who attended over a period, by foundation,
+    project, meeting type or company, are the two standard-metric families
+    (the company figure a floor, the unattributed row said); the layer is
+    for the slices they do not group by; and the meetings a company's
+    people attended are distinct occurrences with an attendee from it, the
+    one meeting question left to the SQL assistant (the routing table) —
+    worded as such, never attendances divided by people.
 13. Membership count and revenue are different grains: side by side, never
     a ratio; and a membership count is not an organisation count — "how
     many members" is the organisation families (members, paying, new,
@@ -438,21 +451,21 @@ Symptom, cause, check and guidance section for each: the
 14. Year-to-date counts bound at today; installs can be future-dated. A
     window drops rows with no usable timestamp, so an all-time figure can
     exceed the sum of its windows — not an error, and said. New
-    memberships, arrivals, churn and departures each add up across
-    periods; a headcount series never does.
+    memberships and churned memberships add up across periods; arrivals
+    and departures count an organisation once per period it arrived or
+    departed in, so a series can exceed one window's figure; a headcount
+    series never adds.
 15. A figure is never averaged with, or adjusted toward, a figure from
     another dashboard, page or report: they differ by definition,
     population and refresh. A stated figure the reader brings is checked
     (the `lfx-figure-checking` skill names the mechanism and gives a
     verdict); a figure from another product is not: say what this figure
     covers and stop.
-16. Per-project maintainer counts include people the roster inherits
-    from vendored Linux kernel trees on kernel-fork projects, and
-    MAINTAINERS-file reviewers count as maintainers; a person maintaining
-    two projects counts once in each. Said with every per-project
-    figure. A figure that uses the family's split (by role, by source,
-    or a split column) names it and shows it beside the total it was
-    cut from; a split alone reads as a total:
+16. Per-project maintainer figures carry the family's caveats (inherited
+    kernel-tree rosters, MAINTAINERS-file reviewers, a person counted
+    once per project), said with every per-project figure; a figure
+    that uses the family's split names it and shows it beside the total
+    it was cut from, never alone:
     [references/plain-words.md](references/plain-words.md), Maintainers.
 17. "Who represents a company" is two records side by side — the
     membership's contact of record and the holder of a seat — each
@@ -462,11 +475,12 @@ Symptom, cause, check and guidance section for each: the
     seats are board seats and voting seats on any committee, never board
     seats alone ([references/service-tools.md](references/service-tools.md),
     Which seats represent the company).
-18. The committee tools read LFX v2; the SQL assistant reads the warehouse
-    copy of the v1 committee records. The layer has no committee metric.
-    Say which source was read, never combine or reconcile them (the
-    `lfx-figure-checking` skill's "Rosters: LFX v2 vs the v1 warehouse copy"
-    entry).
+18. The committee tools read LFX v2, and they are the only source for
+    seats: the layer has no committee metric, and the guidance says never
+    to route a seats question to the layer or the SQL assistant. A v1
+    warehouse figure the reader brings is read as a mechanism, never as a
+    source (the `lfx-figure-checking` skill's "Rosters: LFX v2 vs the v1
+    warehouse copy" entry).
 
 ## 6. Before reporting any number
 

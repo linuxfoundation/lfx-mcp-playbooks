@@ -167,9 +167,9 @@ tools is the `lfx-data-querying` skill's service-tools reference.
 - **Symptom.** A board or committee membership stated from tier, event or
   activity data.
 - **Cause.** The committee tools are the authoritative source for
-  committee rosters in LFX v2; the SQL assistant's warehouse copy of the
-  v1 committee records is a distinct source (the "Rosters: LFX v2 vs the
-  v1 warehouse copy" mechanism). The layer has no committee metric;
+  committee rosters in LFX v2 and the only source for seats; a warehouse
+  copy of the v1 committee records is a distinct source (the "Rosters: LFX v2
+  vs the v1 warehouse copy" mechanism). The layer has no committee metric;
   tier, event and activity data are inference.
 - **Check.** Any seat, chair or voting status came from the committee
   tools (the roster search, the organisation seats tool or a committee
@@ -212,29 +212,33 @@ tools is the `lfx-data-querying` skill's service-tools reference.
 - **Symptom.** A meeting count or attendance figure presented as complete,
   or a meeting metric fetched from a lane that does not hold it.
 - **Cause.** The meeting tools return the meetings visible to the caller
-  and do not aggregate; the layer holds every meeting in the warehouse
-  with no per-caller visibility, as four readings that are easy to
+  and do not aggregate; the standard-metric families and the layer hold
+  every meeting in the warehouse with no per-caller visibility, as four readings
+  that are easy to
   swap: occurrences, scheduled minutes, attendees (people) and
   attendances (records, one person at one occurrence).
 - **Check.** Lists and details from the meeting tools, labelled "visible to
-  you"; aggregates from the layer's named metrics, discovered with
-  explore and copied, never assembled: meetings held are the occurrences
-  metric (with or without attendance is a dimension, say which);
+  you"; aggregates from the two meeting standard-metric families first (the
+  meetings family takes no organisation), and from the layer's named
+  metrics, discovered with explore and copied, never assembled, for the
+  slices the families do not group by: meetings held are the occurrences
+  (with or without attendance is a dimension, say which);
   duration is scheduled minutes, never time spent — join and leave times
   are not recorded; people are the attendees metric (an LF user, e-mail
   where the user is unknown), never invitee ids, which read like a people
   count far too large; attendances are the attendances metric's records.
-  Attendances and people carry the organisation through the account entity
-  at the chosen grain — the account alone by default, the whole group by its
-  top parent when the reading is the company including subsidiaries — with
-  the grain named and the unattributed share stated. Occurrences and scheduled
+  Attendances and people carry the organisation (the attendance family with
+  the company, or the layer's account entity) at the chosen grain — the
+  account alone by default, the company with its subsidiaries when that is
+  the reading — with the grain named and the unattributed share stated.
+  Occurrences and scheduled
   minutes carry committee and meeting type, but no organisation. No account,
   an unresolvable account and a placeholder account are unattributed; state
   that share, and treat a company figure as a floor. People's
   time (attendances times length) is a separate figure from
   meeting-minutes — say which. An occurrence shared by several projects
   is attributed to one of them. A tool figure is cited as "visible to
-  you", a layer figure as "all meetings in the warehouse", and neither
+  you", a family or layer figure as "all meetings in the warehouse", and neither
   is reconciled against the other. For the same population and window,
   distinct people cannot exceed attendances, but equality is valid when
   each person attended once. Nearby figures prompt an identity/grain check,
@@ -247,7 +251,8 @@ tools is the `lfx-data-querying` skill's service-tools reference.
   index records — more than one can exist for one person at one
   occurrence — so it is neither attendances nor people (the mechanism in
   [why-figures-differ.md](why-figures-differ.md), Meetings and rosters).
-  Staff label named meeting metrics ad hoc; distinct meetings by company
+  Staff label the families' figures governed and a layer slice ad hoc; distinct
+  meetings by company
   and those meetings' scheduled minutes still need the SQL assistant,
   labelled generated SQL. Without staff tools, the count tool gives past
   meetings and the participants listing gives people per project or committee,

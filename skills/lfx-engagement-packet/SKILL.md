@@ -1,6 +1,6 @@
 ---
 name: lfx-engagement-packet
-description: Fills Parts B and C of an Applicant Engagement Packet — the snapshot, the board view, the table of measures in three circles (the foundation, the rest of the Linux Foundation, beyond the LF) and the detail tables — from the LFX MCP tools, with one recipe per measure so that every applicant's packet is built the same way. Use it whenever the ask is an engagement packet, an applicant packet, an application packet for a membership tier change, a membership-elevation packet, "fill Parts B and C", an applicant snapshot or board view from LFX, "generate the packet for <company>", or the word "packet" with a foundation or an applicant named. Not a document-editing skill: it supplies the figures, labels, footnotes and provenance to whatever tool writes the document. For callers with the staff data tools.
+description: "Fills Parts B and C of an Applicant Engagement Packet (applicant or membership-elevation packet) from LFX data: one recipe per measure, footnotes, provenance."
 ---
 <!-- Copyright The Linux Foundation and each contributor to LFX. -->
 <!-- SPDX-License-Identifier: MIT -->
@@ -102,8 +102,9 @@ apart by no more than the day cut explains, means the dimension names and
 the scope are right; apart by several times means a wrong literal or a
 wrong scope dimension, and nothing is filled until it is found. The packet
 depends on this step because a wrong literal on the layer returns zero
-rows, not an error. Meetings have no governed family; their check is the
-additive one on attendances (the recipe's meetings entry).
+rows, not an error. Meeting attendance has a governed family too, so it is
+compared like the rest; the additive check on attendances (the recipe's
+meetings entry) runs as well.
 
 ## 3. Organisation scope
 
@@ -260,8 +261,8 @@ the packet, outside the document, for whoever re-runs it.
   with.
 - **Names live**: each layer circle-1 people reading whose measure a
   governed family covers agrees with the governed circle-1 figure within
-  the day cut; meetings are checked by the additive reconciliation
-  instead.
+  the day cut, meeting attendance included; the additive reconciliation
+  on attendances runs as well.
 - **Additive reconciliation**: LF-wide = circle 1 + circle 2, exactly,
   for activities, attendances, registrations, sponsorships, enrollments
   and certifications; for seats, the two sides of the partition sum to

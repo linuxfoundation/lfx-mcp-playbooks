@@ -62,6 +62,7 @@ Every row says what the figure does and does not cover. At minimum:
 
 - **The label.** One of: *Governed* (standard metric); *Ad hoc* (semantic
   layer); *Generated SQL* (SQL assistant); *Visible to you* (service
+  tools); *Social listening tool* (the dedicated social listening
   tools); *Published* (a cited external figure, no LFX lane); *Carried*
   (copied from an earlier deck, source named).
 - **Unattributed share**, whenever the figure is an organisation share or
@@ -73,7 +74,9 @@ Every row says what the figure does and does not cover. At minimum:
 - **"Generated SQL"** on every SQL-assistant figure, with the scope line
   the tool returned (LF-wide, or the slugs) repeated in the cell.
 - **"Attendances"** on attendance figures (one person at one occurrence),
-  "people" on unique attendees. Named layer metrics are ad hoc; company
+  "people" on unique attendees. Meeting totals and attendance from the
+  standard-metric families are
+  governed, floors; named layer metrics are ad hoc; company
   meetings and their scheduled minutes produced by the SQL assistant are
   generated SQL; figures derived from scoped participant records are
   visible to you, never generated SQL.

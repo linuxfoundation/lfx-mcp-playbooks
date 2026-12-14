@@ -41,12 +41,15 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
 
 ## Members, membership
 
-- **Default family reading:** memberships — "distinct project-account
-  pairs with an active term, status-based" as of today. "How many members
-  does CNCF have" is memberships in CNCF's programme, grain named.
-- **Other readings:** distinct member organisations (a company on three
-  programmes counts once) — the member-organisations family, and its
-  paying-only sibling; a past-date or
+- **Default family reading:** distinct member organisations — "distinct
+  organizations holding at least one active membership", status-based, as
+  of today (a company on three programmes counts once). "How many
+  members does CNCF have" is distinct member organisations in CNCF's
+  programme, grain named.
+- **Other readings:** memberships — project-account pairs with an active
+  term (a company on three programmes counts three times), the
+  memberships family, grain named; the paying-only sibling of the
+  default; a past-date or
   series reading is date-based, not status-based, and says "as of
   <date>" (read on today's date it runs above today's own figure: free
   memberships with an open-ended end date whose status has lapsed); the CRM's membership *records* for one company
@@ -129,8 +132,9 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
   counts again); as a series, the current year is partial and flagged,
   and the years add up to the span.
 - **Other readings:** organisations new to the LF — the
-  new-member-organisations family counts arrivals (no membership anywhere
-  in the LF the day before; a lapsed account that rejoins counts again),
+  new-member-organisations family counts arrivals ("for the first time
+  or returning after a lapse, by install date"; a lapsed account that
+  rejoins counts again),
   at the LF, the foundation or the project as the applied block says;
   first-ever memberships, the layer's first-membership dimension on the
   membership rows (ad hoc; a same-day pair of installs counts twice, so
@@ -162,14 +166,14 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
   excluded": three columns, registrations (records), unique registrants
   (people), checked-in attendees (people, only where the source carries
   check-in, so zero can mean no data). For meetings, attendees are the
-  layer's distinct-people metric and attendances its records (one
-  person at one occurrence).
+  attendance family's distinct-people column and attendances its records
+  (one person at one occurrence); a company's figure is a floor, because
+  attendance with no matched account sits in the unattributed row.
 - **Other readings:** distinct people across meetings; invitees; "reach"
-  in the annual reports (published); social reach ("author follower
-  counts over the mentions: the sum is a potential-reach proxy", not
-  additive across projects). Three "attend" readings exist on the layer:
-  meeting attendances (records), meeting attendees (people) and event
-  attendees (people) — name which.
+  in the annual reports (published); social reach (the social listening
+  tool's potential reach, see "Social mentions, reach"). Three "attend"
+  readings exist: meeting attendances (records), meeting attendees
+  (people) and event attendees (people) — name which.
 - **Offer it as:** "N registrations from M people; check-in exists only
   for some sources, so attendance is a floor" / "N attendances, not N
   people".
@@ -179,9 +183,11 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
 - **Default family reading:** events are conferences and similar with
   registrations, sponsorships and speakers — the event families, windowed
   by event start date. Meetings are the LF platform's occurrences: the
-  layer's meeting metrics for how many, how many scheduled minutes and
-  who came over a period (staff, ad hoc), the meeting tools for lists and
-  caller-visible counts. Without staff tools, use the count tool for past
+  two meeting families for how many, how many scheduled minutes and who
+  came over a period, by foundation, project, meeting type or (attendance
+  only) company (staff, governed); the semantic layer for the slices they
+  do not group by; the meeting tools for lists and caller-visible counts.
+  Without staff tools, use the count tool for past
   meetings and the participants listing for people per project or committee,
   "visible to you"; an LF-wide or company-wide period total is unavailable.
 - **Other readings:** an "event" that is really a meeting or a webinar;
@@ -197,7 +203,7 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
   organisation is the speaker's account as resolved from the proposal,
   with a large unresolved row.
 - **Other readings:** every proposal status (a semantic-layer or
-  generated-SQL reading; about three times larger).
+  generated-SQL reading; reads higher).
 - **Offer it as:** "N accepted speakers; proposals in review or rejected
   are not counted."
 
@@ -225,10 +231,10 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
   switch, or ad hoc through the layer's top-parent dimension on
   maintainers (two roots can share a name, so the identifier is the
   exact key); maintainer contributions — "code contributions by people
-  on today's maintainer roster of the segment", with a distinct
-  contributing-maintainers count beside the volume (the roster as of the
-  last activities build; the maintainers family's period reading uses
-  today's roster and differs by a few people). A roster matched against
+  on the maintainer roster of the activity's project", maintainership as
+  of the build (the applied definition says which roster the call read),
+  with a distinct contributing-maintainers count beside the volume. A
+  roster matched against
   a published maintainers file is matched on the GitHub identity, never
   on display names (the `lfx-figure-checking` skill's gotchas reference,
   Maintainer rosters).
@@ -255,7 +261,7 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
   across days (a snapshot error). An ad hoc reading on the daily health
   fact is bounded to the rows carrying a v2 score — the layer exposes
   that population as a dimension on the daily health metrics — because
-  the unscored rows are a population of their own, roughly as large, and
+  the unscored rows are a population of their own and
   carry no score; the current-state metrics are already anchored on it
   and read each project's own latest day over the whole index unless
   filtered to LF-hosted projects — a different population from the pinned
@@ -271,9 +277,10 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
 - **Default family reading:** for memberships, the member account's
   billing country, conformed, with an unresolved row ("accounts with no
   billing country or a spelling the lens does not resolve"); for
-  contributors and contributions, the person's own country, known for a
-  minority; for organisation region, the employer's headquarters. The LF
-  region grouping is provisional.
+  contributors, the person's own country and region, known for a
+  minority; for contributions, the employer's headquarters region only
+  (no country); for organisation region, the employer's headquarters.
+  The LF region grouping is provisional.
 - **Other readings:** the raw billing field (more rows, unconformed);
   where the work happens; for contributors, the employer-headquarters
   lens (organisation region), which can invert the ranking the person
@@ -286,7 +293,7 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
 
 - **Default family reading:** window families read the trailing twelve
   months to today as UTC dates on the activity, event, training and
-  social families, and all history on the membership movement families
+  meeting families, and all history on the membership movement families
   (new, churned); state families read "as of today", status-based.
 - **Other readings:** a calendar year (dates); year-to-date bounded at
   today; "same point last year"; a past-date membership reading
@@ -346,19 +353,20 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
 
 ## Social mentions, reach
 
-- **Default family reading:** mentions — "social listening mentions by
-  mention time; one mention is one source id" — with distinct authors and
-  positive/negative counts beside them (neutral is in neither); reach —
-  the sum and average of author followers over the mentions.
-- **Other readings:** a portfolio total across projects (not additive: a
-  prolific author counts once per mention, and a project can sit inside
-  another's mention set); a de-duplicated follower total (each author's
-  followers counted once), which no family or layer metric holds today.
-- **Offer it as:** "N mentions from M authors; reach is potential
-  impressions, follower counts summed per mention, not added across
-  projects." Never "audience" or "people reached": follower counts exist
-  for one network only, and every post by a high-follower account adds
-  that account's followers again.
+- **Default reading:** the social listening tools, staff only. Counts,
+  distinct authors, sentiment splits, trends and rankings come from the
+  analytics tool; the posts themselves, with full text where asked, from
+  the mentions tool. The tools read a bounded window: the answer states
+  the dates it passed, as chosen. The
+  standard metrics carry no social family and the SQL assistant is not the
+  lane for these. Without staff tools there is no social listening reading:
+  say so.
+- **Other readings:** "reach" read as the tool's potential reach, never as
+  an audience; the mentions tool says follower counts are reliable for
+  Twitter/X only, so reach is read with that limit.
+- **Offer it as:** "N mentions from M authors from <date> to <date>, with
+  the sentiment split the tool returned; reach is potential reach, not
+  people reached."
 
 ## Committees, boards
 
@@ -367,13 +375,14 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
   status; "visible to you".
 - **Other readings:** every committee of a project including election
   committees ("Other"); technical bodies; a ranking of organisations by
-  seats: the count tool per candidate organisation, "visible to you".
-  Only an open LF-wide ranking falls back, for staff, to generated SQL over
-  the warehouse copy of the v1 committee records, active seats only, staff
-  and unaffiliated seats set aside, board and technical seats kept separate
-  (the `lfx-figure-checking` skill's "Roster vs inference" entry). Without
-  staff tools, offer a bounded ranking or a foundation roster, never a
-  complete LF-wide ranking. The layer has no committee metric.
+  seats: the count tool per candidate organisation, "visible to you", over
+  a candidate set bound first (the organisations with memberships in the
+  foundations asked about, or the reader's list), said as "among these
+  candidates". An open LF-wide ranking is not something the tools give,
+  and no warehouse lane stands in for it: the committee tools are the only
+  source for seats, the layer has no committee metric, and the guidance
+  routes a seats question to neither it nor the SQL assistant. Without
+  staff tools, offer a bounded ranking or a foundation roster.
 - **Offer it as:** "the governing board's roster as visible to you, N
   active seats".
 
@@ -431,8 +440,8 @@ threshold over the whole index; "contributors" it refused and routed to
 the governed lane; "members", "new members", "membership revenue" and
 "maintainers" matched the families. So it is never the first lane for an
 everyday word; where it is the lane that covers the shape (distinct meetings
-a company's people attended and those meetings' scheduled minutes, an open
-LF-wide seat ranking as the staff last resort, cross-domain joins, a hierarchy
-walk no family expresses), its population line and its SQL are read before the figure
+a company's people attended and those meetings' scheduled minutes,
+cross-domain joins, a hierarchy walk no family expresses), its population line
+and its SQL are read before the figure
 is repeated, and the provenance says "no governed reading for this shape
 today".

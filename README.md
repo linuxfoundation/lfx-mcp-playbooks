@@ -67,13 +67,73 @@ Restart Claude Code; the skills then load as
 question asks for LFX figures, a check of one, a deck of them or an
 applicant's engagement packet.
 
-In Claude Desktop, open the Cowork tab, then **Customize → Plugins**. Under
-Personal plugins choose **+ → Add marketplace → Add from a repository** and
-enter `linuxfoundation/lfx-mcp-playbooks` (or the full GitHub URL). The
+### Claude app chat (claude.ai on the web, the Claude app on desktop and mobile)
+
+Chat does not read the plugin marketplace: skills are uploaded to your
+account as ZIP files, one ZIP per skill. Each ZIP holds the skill's
+directory itself at its top level, and the directory name equals the
+skill's `name` (so `lfx-data-querying.zip` contains
+`lfx-data-querying/SKILL.md`). Zipping the folder's contents instead is the
+common mistake. From a checkout of this repository (or from a GitHub
+**Download ZIP** of `main`, unpacked), starting from its root:
+
+```bash
+cd skills
+zip -r lfx-data-querying.zip lfx-data-querying/
+zip -r lfx-figure-checking.zip lfx-figure-checking/
+zip -r lfx-deck-building.zip lfx-deck-building/
+zip -r lfx-engagement-packet.zip lfx-engagement-packet/
+unzip -l lfx-data-querying.zip   # the first entries start with lfx-data-querying/
+```
+
+Upload all four: the querying skill hands its checks to the checking
+skill, and the deck and packet skills build on both. Per the help pages:
+click **Plugins** in the sidebar (or go to claude.ai/plugins), click
+**Add**, then **Upload plugin**, and upload the ZIP; where the sidebar still shows **Customize**, go to
+**Customize → Skills**, click **+**, then **+ Create skill → Upload a
+skill**. Menu labels differ between layouts, so follow whichever yours
+shows, then make sure each uploaded skill is enabled.
+
+Prerequisites: **Code execution and file creation** must be on (Settings →
+Capabilities; **Create and edit files** in the newer layout). On an
+Enterprise plan the organisation's owner turns on Code execution and
+Skills (Organization settings → Plugins & skills, Policy tab); on Team
+they are on by default. On either plan the **User-created skills**
+setting must allow members to upload; on Enterprise with
+custom roles, the member's role needs **Create skills**. An upload that
+fails usually names a ZIP that is too large, a folder name that differs
+from the skill name, a missing `SKILL.md` or invalid characters in the name
+or description. The skill descriptions are kept within the 200-character
+limit the upload page states.
+
+To pick up a changed playbook, rebuild the ZIPs from the current `main` and
+upload them again, removing the old copy first if the page offers to.
+
+### Claude Desktop (Cowork)
+
+In Claude Desktop, open the Cowork tab, then **Customize → Plugins**. On the Plugins page choose
+**Add → Add marketplace → Add from a repository** and enter `linuxfoundation/lfx-mcp-playbooks` (or the full GitHub URL). The
 `lfx-mcp` marketplace then lists `lfx-mcp-playbooks`: install it, and use
 **Update** on the marketplace to pull the current main later. Uploading the
 plugin as a zip archive (with `.claude-plugin/` and `skills/` at the root
 of the archive) also works, for a machine without GitHub access.
+
+### Check that it works: one prompt
+
+With the LFX MCP connector turned on and staff access to the LFX data
+tools (the guidance and standard-metrics tools are not offered to community
+callers), open a new chat (or a new Cowork task) and ask: "How many member organizations does the Linux Foundation have
+today, and what exactly does that count?"
+
+- **Pass:** the reply's trace shows the skill loaded (in Cowork, a Skill
+  step naming `lfx-mcp-playbooks:lfx-data-querying`; in chat, the thinking
+  says it is using the `lfx-data-querying` skill); the first LFX tool call
+  is `read_lfx_standard_metrics_guidance`, then `query_lfx_standard_metrics`;
+  and the answer states the scope ("LF-wide"), the date and the definition
+  (distinct member organizations, not memberships).
+- **Fail:** no guidance read, or a call to the SQL assistant
+  (`query_lfx_lens`). Check that all four skills are uploaded and enabled,
+  and that code execution is on.
 
 The skills follow the open Agent Skills (`SKILL.md`) standard, so any other
 client that reads that standard can use the `skills/` directories directly:

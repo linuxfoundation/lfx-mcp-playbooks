@@ -145,7 +145,10 @@ Claude Code loads the plugin from a local checkout
 `/plugin install lfx-mcp-playbooks@lfx-mcp`). Claude Desktop (Cowork)
 installs from the GitHub marketplace and re-pulls with **Update**, or from
 an uploaded zip whose root holds `.claude-plugin/` and `skills/`; it does
-not read a local checkout. Whichever client, confirm in the transcript that
+not read a local checkout. Chat (claude.ai and the Claude app) takes skills as
+uploaded ZIPs, one per
+skill: [README.md](README.md), "Installing", has the commands and the
+one-prompt check for both surfaces. Whichever client, confirm in the transcript that
 the skill actually loaded (a `Skill` step naming
 `lfx-mcp-playbooks:<skill>`) before reading the run as evidence.
 

@@ -118,7 +118,7 @@ them; it never embellishes them. No parameters here, no counts.
 
 - **Selects:** window families read a window of UTC calendar days — by
   default the trailing twelve months to today on the activity, event,
-  training and social families, and all history on the membership
+  training and meeting families, and all history on the membership
   movement families (new, churned, lost, new organisations); as-of
   families read the state on the end date (today by default, status-based
   today and date-based on any other day); a period series returns one
@@ -146,20 +146,21 @@ them; it never embellishes them. No parameters here, no counts.
   checked-in only where the source carries it; enrollments = records,
   enrolled users = distinct people; project health and software value =
   LF-hosted projects on the latest snapshot unless the population grouping
-  is asked; social reach per project is not additive.
+  is asked; social reach = the social listening tool's potential reach.
 - **Does not select:** "developers" in general, the whole maintainers
   index, all proposal statuses for speakers, people-hours for meetings,
   the index population for health.
 - **Forbidden:** "developers who took part" on a contributors reading;
   "attendees" on a registrations reading; "all projects" on an LF-hosted
-  health figure; a total of per-project social reach.
+  health figure; reach worded as an audience or as people reached.
 - **Say instead:** the population sentence the applied block returned, in
   the reader's words, once per figure.
 
 ## 7. Geography: whose country
 
-- **Selects:** contributor and contribution country and region follow the
-  person and are known for a minority; organisation region follows the
+- **Selects:** contributor country and region follow the person and are
+  known for a minority; contributions carry only the employer's
+  headquarters region, no country; organisation region follows the
   employer's headquarters; membership country is the account's billing
   country, conformed, with an unresolved row for accounts whose country is
   unknown or whose stored spelling did not resolve; the LF region grouping

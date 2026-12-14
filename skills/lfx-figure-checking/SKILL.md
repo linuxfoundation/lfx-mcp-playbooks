@@ -1,6 +1,6 @@
 ---
 name: lfx-figure-checking
-description: Checks a stated LFX figure against a fresh read and explains a difference by its mechanism — why two tools, two reports or two runs give two numbers for what sounds like one question, which one to quote, and how to write the reconciliation. Load it as a matter of course after taking reads with the lfx-data-querying or lfx-deck-building skills, before the figures are reported, and whenever someone asks to verify, audit, reconcile, cross-check or sanity-check a number about Linux Foundation projects, members, contributors, events, health, meetings or governance, asks "why do these differ", "is this figure right", "can we still say this", or wants a deck, a report or a slide checked against LFX data before it goes out.
+description: "Checks a stated LFX figure against a fresh read and explains a difference by mechanism: why two numbers differ, which to quote. Use before reporting figures, or to verify or reconcile one."
 ---
 <!-- Copyright The Linux Foundation and each contributor to LFX. -->
 <!-- SPDX-License-Identifier: MIT -->
@@ -136,7 +136,7 @@ entry per mechanism, grouped so a check reads one section:
 - **Health and value** — score versions; LF-hosted versus the index
   population; scored versus unscored rows.
 - **Meetings and rosters** — attendances, attendees, invitees,
-  occurrences; potential impressions versus potential audience; indexed
+  occurrences; potential reach versus an audience; indexed
   in LFX v2 versus the warehouse; roster versus inference.
 - **Time** — trailing versus calendar; UTC days versus the session clock;
   all time versus the sum of windows; partial periods and future-dated
