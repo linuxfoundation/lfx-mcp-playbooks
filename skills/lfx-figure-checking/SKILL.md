@@ -36,15 +36,20 @@ cannot be freshly read stays open, never verified by a visible subset.
 Before re-reading anything, pin down what the stated figure claims to be.
 Most differences are decided here, not in the tools.
 
-- **Its source kind.** Three kinds exist and are never interchanged; a
+- **Its source kind.** Four kinds exist and are never interchanged; a
   comparison across them names both populations and stops there: a warehouse reading (the standard metrics, the semantic
   layer, the SQL assistant: every record loaded, no per-caller
   visibility); an LFX v2 record reading (the count tool, the searches, the
   rosters: records of projects onboarded into LFX v2, filtered to what the
   caller may see, the population LFX applications show their users); and a
   published figure (an annual report, a press release, a partner's page:
-  cited to its publisher, never rebuilt). A slide that quotes one kind is
-  checked against that kind.
+  cited to its publisher, never rebuilt). A fourth kind is an **LFX
+  Insights reading** (the LFX Insights site or its API): one project
+  without its subprojects, collections curated there rather than the LF
+  project tree, CDP organisations resolved from contributors'
+  affiliations rather than CRM accounts, whole UTC days with weeks from
+  Sunday to Saturday and today left out by default. A slide that quotes
+  one kind is checked against that kind.
 - **Its population.** Memberships or organisations; contributors or
   participants; occurrences, attendances or people; seats or people;
   accepted speakers or every proposal. The word on the slide is not the
@@ -79,7 +84,15 @@ Most differences are decided here, not in the tools.
    slice, the record tools for a caller-visible count, the SQL assistant
    only where nothing else expresses it. Read the population, scope and
    window back from the `applied` block, the scope line or the record
-   fields, never from the request you meant to send.
+   fields, never from the request you meant to send. A stated LFX
+   Insights figure is re-read with the LFX Insights tools, on the same
+   project or collection and window, its window read back from the
+   result; when this session does not list `query_lfx_insights` it
+   cannot be re-read, and its verdict is **open**, an identity with the
+   LFX Insights tools being the one that could close it. A warehouse
+   figure is re-read on the warehouse, never on LFX Insights, and the
+   other way round: a fresh read from the other source is a different
+   concept, not a check.
 3. **Compare, and name the mechanism.** Walk
    [references/why-figures-differ.md](references/why-figures-differ.md)
    by domain; most differences are one mechanism, and a large one is
@@ -102,7 +115,10 @@ Most differences are decided here, not in the tools.
      rows, re-attribution, a rebuilt roster, a rebuild that re-orders
      same-day terms), named as such with both read dates; never "drift";
    - **open** — not checkable under this identity (a gated tool, a
-     private scope); say what identity could check it;
+     private scope, an LFX Insights figure without the LFX Insights
+     tools); say what identity could check it; or a gap between the
+     warehouse and LFX Insights on one concept, awaiting the LFX
+     Insights team (step 6);
    - **unverifiable** — a published figure with no LFX population behind
      it; cite it to its publisher and stop.
 5. **A difference no mechanism explains is not a finding.** It is a
@@ -111,7 +127,17 @@ Most differences are decided here, not in the tools.
    again. "Sources differ" never goes in a check.
 6. **Other dashboards and pages are not a reconciliation surface.** They
    differ by registration, cleaning and curation; say what the LFX figure
-   covers and stop.
+   covers and stop. LFX Insights is not one of them: it is a source kind
+   of LFX (section 1). A warehouse figure set against an LFX Insights
+   figure — a deck's foundation figure beside the LFX Insights
+   collection of the same name, say — is verdict **both**: each figure is
+   re-read from its own source and labelled with it, the two concepts are
+   named (the why-figures-differ reference, "Warehouse and LFX
+   Insights"), and no gap between them is computed. Where the two sides
+   share the concept and still differ, no mechanism in that section
+   explains it; the check gives each side's read with its provenance,
+   reports the gap to the LFX Insights team as parity drift, and leaves
+   the verdict open until they answer.
 
 ## 3. The mechanisms, by domain
 
@@ -138,6 +164,10 @@ entry per mechanism, grouped so a check reads one section:
 - **Meetings and rosters** — attendances, attendees, invitees,
   occurrences; potential reach versus an audience; indexed
   in LFX v2 versus the warehouse; roster versus inference.
+- **Warehouse and LFX Insights** — a project with or without its
+  subprojects; a foundation versus a collection; a CRM account versus a
+  CDP organisation; Monday versus Sunday weeks; today in or out of the
+  default window. Concepts to name, never gaps to explain.
 - **Time** — trailing versus calendar; UTC days versus the session clock;
   all time versus the sum of windows; partial periods and future-dated
   installs; run date, not refresh date.
@@ -225,6 +255,10 @@ survives review:
 - Gated or private reads are marked open with the identity that could
   close them, not silently dropped.
 - Published figures are cited, not rebuilt.
+- An LFX Insights figure was re-read with the LFX Insights tools, or
+  marked open where they are not listed; a row that sets it against a
+  warehouse figure is "both", names the two concepts, and computes no
+  gap.
 - The semantic layer and the SQL assistant read the same warehouse
   tables, so a figure read from both is one source read twice, never a
   cross-frame and never "independent", "solid" or "confirmed" against

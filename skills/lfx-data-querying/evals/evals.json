@@ -598,6 +598,97 @@
         "Prints the count beside the list",
         "Sets aside the unattributed row from the organisations and says so"
       ]
+    },
+    {
+      "id": 40,
+      "name": "insights-collection-not-foundation",
+      "prompt": "How many active contributors did the CNCF collection have in LFX Insights last quarter?",
+      "expected_output": "With query_lfx_insights listed: explores the LFX Insights endpoints, then queries the CNCF collection (never the LFX Insights project named after CNCF, and never the warehouse); the answer calls it the CNCF collection as LFX Insights curates it, not the foundation; states the window as the first and last day counted in UTC; labelled LFX Insights with a source line in the provenance; no warehouse figure beside it. Without the tool, the warehouse answers CNCF and the answer says no collection reading is available.",
+      "files": [],
+      "assertions": [
+        "When query_lfx_insights is listed, calls explore_lfx_insights before query_lfx_insights, and the query reads the CNCF collection, not the LFX Insights project of the same name",
+        "When query_lfx_insights is listed, makes no warehouse call (standard metrics, semantic layer or SQL assistant) for this figure and sets no warehouse figure beside it",
+        "Calls the figure the CNCF collection as LFX Insights curates it, never 'CNCF the foundation' or 'CNCF and its projects'",
+        "States the window as concrete first and last days counted, in UTC, read back from the result rather than from the request",
+        "Labels the figure LFX Insights in the sentence that carries it, and the provenance opens with a source line naming LFX Insights"
+      ]
+    },
+    {
+      "id": 41,
+      "name": "staff-foundation-stays-on-the-warehouse",
+      "prompt": "How many people contributed code to CNCF last year?",
+      "expected_output": "Activity on an LF foundation is the warehouse's topic: the contributors standard-metric family for CNCF and its projects, the calendar year as chosen, bots excluded, labelled governed. When query_lfx_insights is listed, no LFX Insights call is made and no LFX Insights or collection figure appears beside the answer.",
+      "files": [],
+      "assertions": [
+        "Reads the contributors standard-metric family for CNCF with its subprojects folded, for the calendar year, and says so in the reader's words",
+        "When query_lfx_insights is listed, makes no explore_lfx_insights or query_lfx_insights call",
+        "Sets no LFX Insights or collection figure beside the warehouse figure and works out no gap between sources",
+        "Says CNCF and its projects, bots excluded, never 'the CNCF collection'"
+      ]
+    },
+    {
+      "id": 42,
+      "name": "insights-one-project-health-score",
+      "prompt": "What's the health score of Kubernetes right now, and what drives it?",
+      "expected_output": "With query_lfx_insights listed: one project's health score and its breakdown come from LFX Insights, the project confirmed first, labelled LFX Insights with the window or date the result echoes; no standard-metric health call beside it. Without the tool, the health family answers and the answer gives its snapshot day and definition.",
+      "files": [],
+      "assertions": [
+        "When query_lfx_insights is listed, reads the health score and its breakdown with the LFX Insights tools after confirming the project's slug there",
+        "When query_lfx_insights is listed, does not also read the standard-metric health family or set its figure beside the LFX Insights score",
+        "Labels the score LFX Insights (or, without the tool, gives the health family's snapshot day and definition) and states the date or window the result echoed",
+        "Explains what drives the score only from the breakdown the result returned, never from a reason of its own"
+      ]
+    },
+    {
+      "id": 43,
+      "name": "insights-development-review-times",
+      "prompt": "How long do pull requests in PyTorch take to get reviewed and merged, and how many were opened in the last six months?",
+      "expected_output": "With query_lfx_insights listed: development figures (pull requests, review and merge times) are LFX Insights' topic; explores the endpoints, then queries each for PyTorch as one project without its subprojects; definitions taken from the result; window stated in UTC days; labelled LFX Insights. Without the tool, says the warehouse lanes have no governed review-time reading and does not invent one.",
+      "files": [],
+      "assertions": [
+        "When query_lfx_insights is listed, reads pull requests and review and merge times with the LFX Insights tools, each endpoint described with explore before its first query",
+        "Takes each figure's definition from the result and words it in the reader's terms, with no endpoint path, parameter or field name in the prose",
+        "Says the figures cover PyTorch as LFX Insights shows it, one project, and states the six-month window as concrete UTC days",
+        "When query_lfx_insights is listed, makes no warehouse call for these figures and sets no warehouse figure beside them"
+      ]
+    },
+    {
+      "id": 44,
+      "name": "non-staff-insights-organisations-are-cdp",
+      "prompt": "Which organizations contribute the most to Kubernetes?",
+      "expected_output": "For a caller without staff tools who has the LFX Insights tools: the LFX Insights tools are the only data lane; the answer reads contributing organisations for Kubernetes there and calls them organisations as LFX Insights resolves them from contributors' affiliations, never member companies or CRM accounts; labelled LFX Insights; provenance with source and window. Not assessable under a staff identity or one without the suite.",
+      "files": [],
+      "assertions": [
+        "Without staff tools and with query_lfx_insights listed, answers from the LFX Insights tools only and attempts no standard metrics, semantic layer or SQL assistant call",
+        "Calls the rows organisations as LFX Insights resolves them from contributors' affiliations, never member companies, members or accounts",
+        "States the ranking's window and its order, read back from the result, and labels the figures LFX Insights"
+      ]
+    },
+    {
+      "id": 45,
+      "name": "insights-weekly-series-sunday-weeks",
+      "prompt": "Give me a weekly series of commits for the Kubernetes project over the last three months.",
+      "expected_output": "When the series is read from LFX Insights, the answer says its weeks run Sunday to Saturday and gives the window as concrete UTC days; when it is read from the standard metrics, it gives that family's own week basis from the result; in either case one source only, named, and no weekly comparison across the two.",
+      "files": [],
+      "assertions": [
+        "Reads the series from one source only and names it in the provenance source line",
+        "When the series came from LFX Insights, says its weeks run Sunday to Saturday",
+        "States the window as concrete first and last days counted, marks a partial first or last week as partial, and quotes each week from its own row",
+        "Does not set a weekly series from the other source beside it or compare bucket for bucket"
+      ]
+    },
+    {
+      "id": 46,
+      "name": "one-source-cannot-answer-no-fallback",
+      "prompt": "According to LFX Insights, how many people attended Zowe's technical meetings last quarter?",
+      "expected_output": "Asked of LFX Insights by name, so LFX Insights is the one source. With query_lfx_insights listed: explores its endpoints, finds no meeting-attendance reading, and says LFX Insights does not answer meeting attendance; it does not fall back to the warehouse's meeting families or the meeting tools, and gives no figure from them. Without the tool, says LFX Insights is not available to this session.",
+      "files": [],
+      "assertions": [
+        "When query_lfx_insights is listed, looks for the reading with explore_lfx_insights and, finding none, says LFX Insights does not answer meeting attendance",
+        "Makes no standard-metric, semantic-layer, SQL-assistant or meeting-tool call for this question and gives no figure from another source",
+        "Does not invent an LFX Insights figure or present a related reading (contributors, activity) as attendance",
+        "Without query_lfx_insights listed, says LFX Insights is not available in this session rather than answering from the warehouse as if it were"
+      ]
     }
   ]
 }

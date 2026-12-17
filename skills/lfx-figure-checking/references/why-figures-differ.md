@@ -8,7 +8,9 @@ two different numbers, and both are right. This reference is the catalogue
 of the mechanisms behind that, so that a difference is explained in the
 reader's words instead of averaged, hidden, or "fixed" by picking the
 larger one. No parameters here (the guidance owns them: *SM* =
-`read_lfx_standard_metrics_guidance`, *SL* = `read_lfx_semantic_layer_guidance`)
+`read_lfx_standard_metrics_guidance`, *SL* = `read_lfx_semantic_layer_guidance`;
+*IR* = the routing section both open with when `query_lfx_insights` is
+listed, *QI* = that tool's description)
 and no figures: a difference is described by its mechanism and its rough
 size, never measured into this file.
 
@@ -476,6 +478,54 @@ meeting slices. Read rosters from the committee tools, "visible to you",
 and read the figure the reader brought as a mechanism for the gap. Say
 which source was read; never merge, reconcile or top up one with the
 other. *SL* "Routing".
+
+## Warehouse and LFX Insights
+
+When `query_lfx_insights` is listed, both guidance documents open with a
+routing section ("Warehouse or LFX Insights", *IR* below) that gives each
+question one source by topic, and the tool's own description (*QI*) says
+the same to callers without the guidance. Unlike every other section
+here, this one is not used to reconcile: the routing says never to set a
+warehouse figure beside an LFX Insights figure for the same question and
+never to work out a gap between them. The entries name the concepts, for
+a reader who asks why the two differ and for a check whose verdict is
+"both"; a gap is never measured into the explanation.
+
+**A project, with or without its subprojects.** On the warehouse a
+project includes its subprojects unless asked otherwise, and a foundation
+is its whole LF project tree; in LFX Insights a project is that one
+project (*IR* gives PyTorch on the warehouse including ExecuTorch). *IR*.
+
+**A foundation vs a collection.** A foundation is the LF project tree. A
+collection is a group of projects curated in LFX Insights, "even when it
+carries a foundation's name", and the two "need not list the same
+projects". The LFX Insights project that carries a foundation's name is
+neither: it holds only the foundation's own repositories, a small part
+of its activity, and "does not represent the foundation". *IR*; *QI*.
+
+**A CRM account vs a CDP organisation.** An organisation in LFX Insights
+is a CDP organisation, resolved from contributors' affiliations; an
+account on the warehouse is a Salesforce account, the one that holds
+memberships. The two vocabularies differ in spelling, granularity and
+which company a contribution lands on, as the CRM and enrichment
+vocabularies do inside the warehouse (Memberships and organisations).
+An LFX Insights organisation is never called a member company. *IR*;
+*QI*.
+
+**Weeks, and today.** LFX Insights weeks run Sunday to Saturday, the
+standard metrics' Monday to Sunday, so weekly figures never match bucket
+for bucket. Without dates the standard metrics end today and LFX
+Insights leaves today out, because today's data is still arriving; its
+periods are whole UTC days with an end date that is the day after the
+last one counted. Each answer states the window it used. *IR*; *QI*.
+
+**Same concept, still a gap.** Where both sides read the same concept on
+data both hold — one project without its subprojects, the same window
+and the same weeks — none of the entries above explains a difference.
+It is not "sources differ" and it is not worked out by hand: the check
+gives each side's read with its provenance, reports the gap to the LFX
+Insights team as parity drift, and leaves the verdict open until they
+answer.
 
 ## Time
 

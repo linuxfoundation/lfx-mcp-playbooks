@@ -38,6 +38,13 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
   name variants — gives a larger count; say if you want that view."
   Never the two counts as one figure; never the enrichment count as
   "companies".
+- **In LFX Insights** (when `query_lfx_insights` is listed): an
+  organisation is a CDP organisation, "resolved from contributors'
+  affiliations" (the routing's words), not the CRM account that holds
+  memberships. An LFX Insights answer says "organisations as LFX Insights
+  resolves them from contributors' affiliations", never "member
+  companies" or "accounts", and a membership question stays on the
+  warehouse.
 
 ## Members, membership
 
@@ -125,6 +132,31 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
   root included, with nothing saying so; say "on record for <project> or
   an ancestor", and treat a manager returned for a direct child of the
   LF as unverified.
+- **A project in LFX Insights** (when `query_lfx_insights` is listed) is
+  that one project, without its subprojects; on the warehouse a project
+  includes them unless asked otherwise. The answer says which it is.
+
+## Collections
+
+Only when `query_lfx_insights` is listed; "collection" is an LFX Insights
+word with no warehouse reading.
+
+- **Default reading:** a group of projects curated in LFX Insights,
+  "even when it carries a foundation's name" (the routing's words). It
+  is never the foundation: a foundation is the LF project tree, and the
+  two "need not list the same projects". A question that names a
+  collection, or asks for a foundation as LFX Insights shows it, reads
+  the foundation's curated collection, never the LFX Insights project of
+  the same name, which holds only the foundation's own repositories.
+- **Other readings:** the foundation and its projects on the warehouse
+  (the default for "CNCF" asked with no mention of LFX Insights); the
+  LFX Insights project of the same name (the foundation's own
+  repositories, not the foundation).
+- **Offer it as:** "Across the projects in the CNCF collection as LFX
+  Insights curates them, N contributors in <window>." The foundation
+  reading is not offered beside it as a second figure; if the reader asks
+  why the warehouse's CNCF differs, the answer names the two concepts
+  and stops.
 
 ## Maturity, stage, graduated
 
@@ -350,7 +382,10 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
   day, never "LF project health" without the filter; the family points
   there for "current" and has no unpinned reading of its own. An unscored
   project is reported as unscored with the coverage the result gives,
-  never with a reason of your own.
+  never with a reason of your own. When `query_lfx_insights` is listed,
+  one project's health score and its breakdown are LFX Insights' reading,
+  labelled so; the family keeps the average over a foundation's projects
+  and LF-wide.
 - **Offer it as:** "N LF-hosted projects scored, M in the Healthy band as
   the score defines it; the wider index is a separate population."
 
