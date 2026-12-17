@@ -79,8 +79,10 @@ deck's argument. The data is what the reader is waiting for.
    has not said whether the deck is one, ask before the first
    development read. A caller without staff tools has no warehouse and
    follows the querying playbook's non-staff row: a foundation's
-   figures come from its LFX Insights collection, named as the
-   collection, and an LF-wide figure is said to be unavailable. An LFX
+   activity figures come from its LFX Insights collection, named as the
+   collection, its membership and roster figures from the service
+   tools, labelled "visible to you", and an LF-wide figure is said to
+   be unavailable. An LFX
    Insights slide names its project or
    collection and its organisation grain (CDP organisations), states its
    window as dates like every other slide, and is labelled LFX Insights.
