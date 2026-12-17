@@ -68,12 +68,16 @@ deck's argument. The data is what the reader is waiting for.
    callers use these core-tool routes where available and state when an
    LF-wide or company-wide total is unavailable; a visible subset never
    replaces the unavailable total (the querying playbook's routing table).
-   When the session lists `query_lfx_insights`, a deck for an LF report
-   stays on the warehouse, development slides (commits, pull requests,
-   reviews, issues) included, because the routing keeps "Any figure for
-   an LF report" there; an LFX Insights slide keeps its own organisation
-   grain (CDP organisations), its own window and its collection's
-   projects, says so on the slide, and is labelled LFX Insights.
+   When the session lists `query_lfx_insights`, each slide's figure
+   comes from the source the routing gives its topic (the querying
+   playbook, section 2). An LF-wide figure, and any figure for an LF
+   report, stays on the warehouse ("Any figure for an LF report");
+   development figures go to LFX Insights only for one project or
+   collection in a deck that is not an LF report, and when the reader
+   has not said whether the deck is one, ask before the first
+   development read. An LFX Insights slide names its project or
+   collection and its organisation grain (CDP organisations), states its
+   window as dates like every other slide, and is labelled LFX Insights.
 6. **The caption carries the grain, not only the appendix.** The board
    reads the slide, not the notes: "memberships" (project-account pairs)
    is never captioned "organisations", "list-price value" is never
@@ -98,11 +102,15 @@ The data is fluid; there is no table of correct figures to check against.
 Instead, every headline figure is confirmed by a second, independent
 framing before it goes on a slide. A scoping trap shows up as a jump of
 several times, not as noise. An LFX Insights headline (only when the
-session lists `query_lfx_insights`) is cross-framed inside LFX Insights,
-a collection against its projects or a series against its total, never
-against a warehouse figure: the routing gives each question one source,
-so "one scope level up" and the final pass's totals do not apply across
-the two. Use whichever applies:
+session lists `query_lfx_insights`) is cross-framed inside LFX
+Insights (a collection against its projects, a series against its
+total, a score against its breakdown), never against a warehouse
+figure: the routing gives each question one source, so "one scope level
+up" and the final pass's totals do not apply across the two. A figure
+from the LFX Insights site that this session did not read is cited, not
+a headline: carried as the site shows it, with its page and the date it
+was read, outside the cross-framing passes and the totals, as a
+published figure is. Use whichever applies:
 
 - **A foundation total against its projects.** The foundation figure read
   as one folded number, and the same figure broken down by project;
@@ -258,7 +266,8 @@ platform query as if it reproduced a published headline.
   figures, cited as such.
 - **Any figure whose population the tools cannot state.** If no lane can
   say who or what was counted, the figure is not reproducible and is not
-  presented as LFX data.
+  presented as LFX data. A figure from the LFX Insights site is cited to
+  the site (section 2), never presented as a read.
 
 On the slide: the source in the reader's words ("LF annual report, <year>";
 "<organisation> survey, <year>"). In the appendix: the citation in full.

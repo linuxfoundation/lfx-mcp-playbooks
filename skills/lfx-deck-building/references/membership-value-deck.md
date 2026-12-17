@@ -155,7 +155,9 @@ summed into a "total" unless the metric is the total (D7: activity
 identifiers repeat across rows, so the obvious query over-counts; the
 governed distinct metric is the check). "Per day" figures are the window
 total divided by its days, said so. Label: governed for the code types
-and platforms; ad hoc for the non-code types.
+and platforms; ad hoc for the non-code types. The slide is LF-wide, so
+it stays on the warehouse when the session lists LFX Insights too (the
+deck skill, section 1, convention 5).
 
 **Contributors by project or foundation.** Standard metrics, contributors
 by project, or one call per foundation; a foundation row includes its

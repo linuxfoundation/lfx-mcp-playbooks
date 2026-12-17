@@ -14,8 +14,9 @@ Built from scratch each time, two packets are not comparable: one row's
 "rest of the LF" figure is read directly and another's by subtraction; a
 seat count covers one account while its header says subsidiaries are
 folded in; the template's tier assumption goes unchecked; a row is filled
-from a population the reader will misread; figures from a public web page
-nearly land in cells reserved for "Not in LFX". This playbook is one
+from a population the reader will misread; LFX Insights figures, which
+count CDP organisations rather than the account the applicant is read
+as, nearly land in the grid's cells. This playbook is one
 recipe for the packet: for every measure, which tool, which family or
 metric, which scope, which window, what counts as one, which label and
 footnote, and which checks run before a cell is filled.

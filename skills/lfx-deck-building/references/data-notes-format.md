@@ -64,7 +64,8 @@ Every row says what the figure does and does not cover. At minimum:
   layer); *Generated SQL* (SQL assistant); *Visible to you* (service
   tools); *Social listening tool* (the dedicated social listening
   tools); *LFX Insights* (the LFX Insights tools when the session lists
-  `query_lfx_insights`, or its site, said to be as the site shows it);
+  `query_lfx_insights`; a figure from its site that this session did not
+  read is cited as the site shows it, its page and read date named);
   *Published* (a cited external figure, no LFX lane); *Carried*
   (copied from an earlier deck, source named).
 - **Unattributed share**, whenever the figure is an organisation share or

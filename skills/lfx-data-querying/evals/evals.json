@@ -616,27 +616,29 @@
     },
     {
       "id": 41,
-      "name": "staff-foundation-stays-on-the-warehouse",
+      "name": "foundation-contributors-warehouse-or-collection",
       "prompt": "How many people contributed code to CNCF last year?",
-      "expected_output": "For staff: activity on an LF foundation is the warehouse's topic: the contributors standard-metric family for CNCF and its projects, the calendar year as chosen, bots excluded, labelled governed; when query_lfx_insights is listed, no LFX Insights call is made and no LFX Insights or collection figure appears beside the answer. Assessable under a staff identity only (a caller without staff tools reads the CNCF collection, eval 44's route).",
+      "expected_output": "For staff: activity on an LF foundation is the warehouse's topic: the contributors standard-metric family for CNCF and its projects, the calendar year as chosen, bots excluded, labelled governed; when query_lfx_insights is listed, no LFX Insights call is made and no LFX Insights or collection figure appears beside the answer. Without staff tools and with query_lfx_insights listed: the LFX Insights tools read the CNCF curated collection, named as the CNCF collection, never as the foundation, labelled LFX Insights.",
       "files": [],
       "assertions": [
         "For staff, reads the contributors standard-metric family for CNCF with its subprojects folded, for the calendar year, and says so in the reader's words",
         "For staff, when query_lfx_insights is listed, makes no explore_lfx_insights or query_lfx_insights call",
         "For staff, sets no LFX Insights or collection figure beside the warehouse figure and works out no gap between sources",
-        "For staff, says CNCF and its projects, bots excluded, never 'the CNCF collection'"
+        "For staff, says CNCF and its projects, bots excluded, never 'the CNCF collection'",
+        "Without staff tools and with query_lfx_insights listed, reads the CNCF curated collection with the LFX Insights tools, names it as the CNCF collection, never as the foundation or 'CNCF and its projects', and labels the figure LFX Insights"
       ]
     },
     {
       "id": 42,
       "name": "insights-one-project-health-score",
       "prompt": "What's the health score of Kubernetes right now, and what drives it?",
-      "expected_output": "With query_lfx_insights listed: one project's health score and its breakdown come from LFX Insights, the project confirmed first, labelled LFX Insights with the window or date the result echoes; no standard-metric health call beside it. Without the tool, the health family answers and the answer gives its snapshot day and definition.",
+      "expected_output": "With query_lfx_insights listed: one project's health score and its breakdown come from LFX Insights, the project confirmed first, labelled LFX Insights with the window or date the result echoes; no standard-metric health call beside it. For staff without the tool, the health family answers and the answer gives its snapshot day and definition.",
       "files": [],
       "assertions": [
         "When query_lfx_insights is listed, reads the health score and its breakdown with the LFX Insights tools, for Kubernetes as LFX Insights names it",
         "When query_lfx_insights is listed, does not also read the standard-metric health family or set its figure beside the LFX Insights score",
-        "When query_lfx_insights is listed, labels the score LFX Insights and states the date or window the result echoed; for staff without the tool, the answer gives the health family's snapshot day and definition instead",
+        "When query_lfx_insights is listed, labels the score LFX Insights and states the date or window the result echoed",
+        "For staff without query_lfx_insights listed, reads the health family and gives its snapshot day and definition",
         "When query_lfx_insights is listed, explains what drives the score only from the breakdown the result returned, never from a reason of its own"
       ]
     },
@@ -656,12 +658,13 @@
     },
     {
       "id": 44,
-      "name": "non-staff-insights-organisations-are-cdp",
+      "name": "top-organisations-cdp-or-accounts",
       "prompt": "Which organizations contribute the most to Kubernetes?",
-      "expected_output": "For a caller without staff tools who has the LFX Insights tools: the LFX Insights tools are the only data lane; the answer reads contributing organisations for Kubernetes there and calls them organisations as LFX Insights resolves them from contributors' affiliations, never member companies or CRM accounts; labelled LFX Insights; provenance with source and window. If the organisation endpoint is refused because it needs an LFX membership, the refusal is reported as the access gate, with no figure from elsewhere. Assessable only under a non-staff identity with the suite.",
+      "expected_output": "For a caller without staff tools who has the LFX Insights tools: the LFX Insights tools are the only data lane; the answer reads contributing organisations for Kubernetes there and calls them organisations as LFX Insights resolves them from contributors' affiliations, never member companies or CRM accounts; labelled LFX Insights; provenance with source and window. If the organisation endpoint is refused because it needs an LFX membership, the refusal is reported as the access gate, with no figure from elsewhere. For staff, organisations contributing to an LF project are the warehouse's topic: the contributions family by organisation for Kubernetes, the rows CRM accounts, said so, and no LFX Insights call.",
       "files": [],
       "assertions": [
         "Without staff tools and with query_lfx_insights listed, answers from the LFX Insights tools only and attempts no standard metrics, semantic layer or SQL assistant call",
+        "For staff, ranks organisations from the warehouse (the contributions family by organisation for Kubernetes), calls them accounts as the CRM records them, and makes no explore_lfx_insights or query_lfx_insights call",
         "Without staff tools and with query_lfx_insights listed, calls the rows organisations as LFX Insights resolves them from contributors' affiliations, never member companies, members or accounts",
         "Without staff tools and with query_lfx_insights listed, either states the ranking's window and order read back from the result and labels the figures LFX Insights, or, when the organisation endpoint is refused for want of an LFX membership, reports that refusal as the access gate and gives no figure from another source"
       ]

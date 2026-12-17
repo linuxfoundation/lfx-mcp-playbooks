@@ -485,15 +485,19 @@ other. *SL* "Routing".
 
 ## Warehouse and LFX Insights
 
-When `query_lfx_insights` is listed, both guidance documents open with a
-routing section ("Warehouse or LFX Insights", *IR* below) that gives each
-question one source by topic, and the tool's own description (*QI*)
-gives the same split by topic to callers without the guidance. Unlike
-every other section here, this one is not used to reconcile: the routing
-says never to set a warehouse figure beside an LFX Insights figure for
-the same question and never to work out a gap between them. The entries name the concepts, for
-a reader who asks why the two differ and for a check whose verdict is
-"both"; a gap is never measured into the explanation.
+When `query_lfx_insights` is listed beside a warehouse tool, both
+guidance documents open with a routing section ("Warehouse or LFX
+Insights", *IR* below) that gives each question one source by topic,
+and the tool's own description (*QI*) gives the same split. With no
+warehouse tool listed, *QI* gives no split: "this tool answers that
+activity too". Unlike every other section here, this one is not used to
+reconcile: the routing says never to set a warehouse figure beside an
+LFX Insights figure for the same question and never to work out a gap
+between them. The entries name the concepts, for a reader who asks why
+the two differ and for a check whose verdict is "both"; a gap is never
+measured into the explanation. The last entry is the one place a check
+sets the two reads side by side, and only as a question for the LFX
+Insights team, never as a verdict on either figure.
 
 **A project, with or without its subprojects.** On the warehouse a
 project includes its subprojects unless asked otherwise, and a foundation
@@ -511,7 +515,14 @@ of its activity, and "does not represent the foundation". *IR*; *QI*.
 is a CDP organisation, resolved from contributors' affiliations; an
 account on the warehouse is a Salesforce account, the one that holds
 memberships. An LFX Insights organisation is never called a member
-company. *IR*; *QI*.
+company. This applies where the warehouse side groups by account, as
+every family's organisation grouping does. The contributing-organisations
+count uses the enrichment vocabulary instead ("CRM vocabulary vs
+enrichment vocabulary", above), and how that vocabulary relates to CDP
+organisations has not been checked: such a pair names the warehouse's
+enrichment employers and LFX Insights' CDP organisations, and claims
+neither that they match nor that they differ by a known rule. *IR*;
+*QI*.
 
 **Weeks, and today.** LFX Insights weeks run Sunday to Saturday, the
 standard metrics' Monday to Sunday, so weekly figures never match bucket
@@ -529,8 +540,8 @@ is checked first for a wrong slug, window or key, as for any unexplained
 difference, because LFX Insights' metric endpoints "answer an unknown
 slug with zeros or nulls, not an error" (*QI*'s words). If both reads
 hold, the check gives the two reads with their provenance, computes no
-difference, raises it with the LFX Insights team as a parity question,
-and leaves the verdict open until they answer.
+difference, tells the reader it is a parity question for the LFX
+Insights team, and leaves the verdict open.
 
 ## Time
 

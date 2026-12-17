@@ -44,14 +44,14 @@ Most differences are decided here, not in the tools.
   caller may see, the population LFX applications show their users); and a
   published figure (an annual report, a press release, a partner's page:
   cited to its publisher, never rebuilt). A fourth kind is an **LFX
-  Insights reading**, from the LFX Insights site or its API, one source
-  whether or not this session lists its tools: one project without its
-  subprojects, collections curated there rather than the LF project
-  tree, CDP organisations resolved from contributors' affiliations
-  rather than CRM accounts. A figure read with the API carries the
-  window its result echoes (the why-figures-differ reference, "Weeks,
-  and today"); a figure from the site carries the window the site
-  states. A slide that quotes one kind is checked against that kind.
+  Insights reading**, from the LFX Insights site or its API, whether or
+  not this session lists its tools; its concepts are LFX Insights' own
+  (the why-figures-differ reference, "Warehouse and LFX Insights"). A
+  figure read with the API carries the window its result echoes; a
+  figure from the site carries only what its page states, and the site
+  and the API are never assumed to agree where the page does not state
+  its window and definition. A slide that quotes one kind is checked
+  against that kind.
 - **Its population.** Memberships or organisations; contributors or
   participants; occurrences, attendances or people; seats or people;
   accepted speakers or every proposal. The word on the slide is not the
@@ -89,12 +89,15 @@ Most differences are decided here, not in the tools.
    fields, never from the request you meant to send. A stated LFX
    Insights figure is re-read with the LFX Insights tools, on the same
    project or collection and window, its window read back from the
-   result; when this session does not list `query_lfx_insights` it
-   cannot be re-read, and its verdict is **open**, an identity with the
-   LFX Insights tools being the one that could close it. A warehouse
-   figure is re-read on the warehouse, never on LFX Insights, and the
-   other way round: a read from the other source checks nothing, even
-   where the two share a concept (step 6).
+   result. A site figure whose page does not state its window and
+   definition, or any LFX Insights figure when this session does not
+   list `query_lfx_insights`, cannot be re-read: its verdict is
+   **open**, naming what would close it (the page's window, or an
+   identity with the LFX Insights tools). A warehouse figure is re-read
+   on the warehouse, never on LFX Insights, and the other way round: a
+   read from the other source never closes a stated figure, even where
+   the two share a concept; step 6 says when the two reads are set side
+   by side as a question instead.
 3. **Compare, and name the mechanism.** Walk
    [references/why-figures-differ.md](references/why-figures-differ.md)
    by domain; most differences are one mechanism, and a large one is
@@ -120,7 +123,7 @@ Most differences are decided here, not in the tools.
      private scope, an LFX Insights figure without the LFX Insights
      tools); say what identity could check it; or a gap between the
      warehouse and LFX Insights on one concept that survived step 5,
-     awaiting the LFX Insights team (step 6);
+     a parity question for the LFX Insights team (step 6);
    - **unverifiable** — a published figure with no LFX population behind
      it; cite it to its publisher and stop.
 5. **A difference no mechanism explains is not a finding.** It is a
@@ -246,7 +249,8 @@ survives review:
   slide must choose, the check says the two choices and which the
   playbooks recommend for a headline: the governed reading, the warehouse
   for an LF-wide total, the record tools for "in LFX v2 today, visible to
-  you".
+  you"; for a warehouse and LFX Insights pair, the source the routing
+  gives the slide's topic (the querying playbook, section 2).
 - **A label correction is its own finding**, even when the number stands.
 - **No figure is verified from memory.** Every number in a check came
   from this session's reads; a number remembered from an earlier session
@@ -254,8 +258,9 @@ survives review:
 
 ## 6. Before delivering a check
 
-- Each row names its mechanism or says the difference is drift; no row
-  says "sources differ".
+- Each row names its mechanism or says the difference is drift, or, for
+  a same-concept gap between the warehouse and LFX Insights, says it is
+  a parity question left open; no row says "sources differ".
 - Each fresh read was taken from the source kind the stated figure claims,
   and the `applied` block, scope line or record fields were read back.
 - The current period is bounded at today on both sides of every series

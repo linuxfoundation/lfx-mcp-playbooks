@@ -23,21 +23,20 @@ excepted, below), and say when the requested
 LF-wide or company-wide total is not available.
 
 When the session also lists `query_lfx_insights`, the LFX Insights tools
-are a second data source beside the warehouse, and every rule below that
-names LFX Insights applies. For staff, both guidance documents then open
-with a routing section, "Warehouse or LFX Insights", that gives each
-question one source by topic. For callers without staff tools, the
-tool's own "Which source" paragraph says "If neither is listed, this
-tool answers that activity too": the LFX Insights tools are their data
-lane for project, foundation and collection figures, labelled "LFX
-Insights", not "visible to you", and a foundation is read as its curated
-collection and named as one. Without `query_lfx_insights`, the rules
-that name LFX Insights do not apply, with two exceptions. A figure asked
-of LFX Insights by name, or a collection's figure, is answered by saying
-that LFX Insights is not available in this session, with no warehouse
-figure in its place, because the warehouse's nearest figure answers a
-different concept. A figure the reader brings from LFX Insights is a
-stated figure, checked by the `lfx-figure-checking` skill (gotcha 15).
+are a second data source, and every rule below that names LFX Insights
+applies. For staff, both guidance documents then open with a routing
+section, "Warehouse or LFX Insights", that gives each question one
+source by topic. For callers without staff tools, the tool says "If
+neither is listed, this tool answers that activity too": the LFX
+Insights tools are their lane for activity on projects and foundations
+and for collections, labelled "LFX Insights", not "visible to you", a
+foundation read as its curated collection and named as one. Without
+`query_lfx_insights` these rules do not apply, with two exceptions: a
+figure asked of LFX Insights by name, or a collection's figure, gets
+"LFX Insights is not available in this session" and no warehouse figure
+in its place, because the nearest warehouse figure answers a different
+concept; and a figure the reader brings from LFX Insights is a stated
+figure, checked by the `lfx-figure-checking` skill (gotcha 15).
 
 ## 1. The tools, by the job they do
 
@@ -97,21 +96,15 @@ posts themselves. Their own lane, not a service-tool count: nothing here is
 "visible to you".
 
 **LFX Insights** (only when `query_lfx_insights` is listed) —
-`explore_lfx_insights`, then `query_lfx_insights`. The LFX Insights API,
-read as the signed-in user: projects as LFX Insights shows them (one
-project, without its subprojects), the collections curated there, and
-what LFX Insights measures — one project's health score and its
-breakdown, badges, security, packages, development (pull requests,
-issues, code reviews, merge and review times, active days), contributor
-retention, the OSS Index, leaderboards, and open source projects outside
-the LF. Explore finds the endpoint and its parameters; query runs it and
-echoes the endpoint, its definition, the project or collection and the
-window, which the answer states (section 4.3). Its organisations are
-CDP organisations, resolved from contributors' affiliations, not CRM
-accounts; its weekly buckets "run Sunday to Saturday" (the tool's
-words). Answers are labelled "LFX Insights". Which questions go
-here and which stay on the warehouse is the routing section; for callers
-without the guidance, the tool description's "Which source" paragraph.
+`explore_lfx_insights`, then `query_lfx_insights`: the LFX Insights API,
+read as the signed-in user, for the topics section 2 gives it. Explore
+finds the endpoint and its parameters; query runs it and echoes the
+endpoint, its definition, the project or collection and the window,
+which the answer states (section 4.3). Its concepts (one project without
+its subprojects, curated collections, CDP organisations) are in the
+plain-words reference and the `lfx-figure-checking` skill's
+why-figures-differ reference, "Warehouse and LFX Insights". Answers are
+labelled "LFX Insights".
 
 ## 2. Which tool for which question
 
@@ -158,15 +151,13 @@ Decide in this order; stop at the first row that fits:
 1. **Read the guidance** for the lane, once per session, if available.
    Without staff tools, use the community routes in the table; do not
    try the unavailable lanes below. When `query_lfx_insights` is listed,
-   the source is chosen here, by topic, before the first call: the
-   routing section and the LFX Insights rows above. An LFX Insights
-   question goes to explore, then query, and the steps below do not
-   apply to it; they order the warehouse and the service tools. **One
-   source per question, with no fallback.** When the chosen source cannot
-   answer, the answer says what it could not answer and stops; it never
-   tries the other source, because a figure from the other one answers a
-   different concept (a collection for a foundation, a CDP organisation
-   for an account), not the same question.
+   the source is chosen first, by topic (the routing section, the LFX
+   Insights rows above); an LFX Insights question goes to explore, then
+   query, and skips the steps below. **One source per question, with no
+   fallback**: when the chosen source cannot answer, the answer says so
+   and stops, because the other source's figure answers a different
+   concept (a collection for a foundation, a CDP organisation for an
+   account).
 2. **A record or a roster?** Names, membership records, seats, meetings,
    lists: the service tools, which read LFX v2. Neither the layer nor the
    SQL assistant answers a seats question: the committee tools are the only
@@ -404,17 +395,15 @@ reader keeps the sentence. No lane stamps a data refresh time today:
 the run date stands for freshness.
 
 When `query_lfx_insights` is listed, the block of a warehouse or an LFX
-Insights figure opens with a **source** line — the LFX warehouse or LFX
-Insights; a record count and a social listening figure keep their own
-labels — and names the concept the
-figure used (a collection, a CDP organisation, one project without its
-subprojects) as a label on that figure, not as a comparison with the
-other source. An LFX Insights figure's **window** is the one its result
-echoes, read back from it and written as the first and last day counted,
-in UTC, with weekly buckets said to run Sunday to Saturday. A default
-window is stated as chosen on both sources, because they default
-differently (the `lfx-figure-checking` skill's why-figures-differ
-reference, "Weeks, and today").
+Insights figure opens with a **source** line (a record count and a
+social listening figure keep their own labels) and labels the concept
+the figure used (a collection, a CDP organisation, one project without
+its subprojects), never as a comparison with the other source. An LFX
+Insights figure's **window** is read back from its result and written
+as the first and last UTC day counted, weekly buckets said to run
+Sunday to Saturday; a default window is stated as chosen on both
+sources, which default differently (the `lfx-figure-checking` skill's
+why-figures-differ reference, "Weeks, and today").
 
 ### 4.4 When the tool pushes back
 
@@ -451,11 +440,11 @@ When `query_lfx_insights` is listed, each question has one source
 (section 2), so the paragraph above works inside the warehouse only: no
 warehouse figure is set beside an LFX Insights figure for the same
 question and no gap between them is worked out, because each answers its
-own concept. When the reader asks why the two differ, the answer names
-the concepts and stops (the `lfx-figure-checking` skill's
-why-figures-differ reference, "Warehouse and LFX Insights"); when the
-reader asks for the two figures to be checked, the check is that
-skill's step 6.
+own concept. Asked in general why the two differ, the answer names the
+concepts and stops (the `lfx-figure-checking` skill's why-figures-differ
+reference, "Warehouse and LFX Insights"); once the reader brings a
+figure from either source, or asks for the two to be checked, it is a
+check (gotcha 15), that skill's step 6.
 
 Load that skill once the reads are in and before the answer is
 written, if this session has not: it holds the traps that return a
@@ -584,18 +573,18 @@ Symptom, cause, check and guidance section for each: the
   now; the check is part of the answer, not an extra.
 - Every literal came from this session's output; zero rows had spelling
   and scope checked before "none".
-- Magnitude cross-framed against a second reading (one scope level up, a
-  related figure it must sit inside); the unattributed row is not an
-  organisation.
+- Magnitude cross-framed against a second reading from the same source
+  (one scope level up, a related figure it must sit inside); the
+  unattributed row is not an organisation.
 - Scope, window, population in the reader's words, the basis sentences
   kept; the label where the figure is not governed; `truncated`, defaults
   and coverage read from the `applied` block, not from the request you
   think you sent.
-- A second figure for the same question was reconciled by mechanism, not
-  averaged (the `lfx-figure-checking` skill when the mechanism is not
-  obvious); every check sum was computed from all the rows and quoted exactly (on a
-  truncated list it is stated as not run), and a cut breakdown gave a
-  floor and said so.
+- A second figure from the same source for the same question was
+  reconciled by mechanism, not averaged (the `lfx-figure-checking` skill
+  when the mechanism is not obvious); every check sum was computed from
+  all the rows and quoted exactly (on a truncated list it is stated as not
+  run), and a cut breakdown gave a floor and said so.
 - Every comparative aside ("would rank just behind", "the next two would
   be") was checked against the rows it describes, or left out.
 - A dimension chosen because its name matched the question had its own

@@ -118,19 +118,21 @@ and every beyond-LF cell left as the template has it.
 ### If the reader asks for LFX Insights figures
 
 LFX Insights, its public site or its tools when the session lists
-`query_lfx_insights`, is an LFX source, and it covers projects outside
-the LF. Its figures still never go in a cell: it counts CDP
-organisations resolved from contributors' affiliations, not the CRM
-account the packet reads the applicant as, and the routing never sets
-its figures beside the warehouse's. If the reader wants them in the
-packet, they go in a note after the grid, labelled LFX Insights with
-their own window and company grouping: the window a tool read echoes,
-or, for a figure taken from the site, the window the site states and
-the words "as the LFX Insights site shows it, not read this session".
-The note is never reconciled with the grid, and no grid figure is
-derived from it or quoted inside it. The beyond-LF cells still stay as
-the template has them: a figure from either side in the other's cell
-would be read as the other's.
+`query_lfx_insights`, is an LFX source, and it covers projects outside the
+LF. Its figures still never go in a cell: it counts CDP organisations
+resolved from contributors' affiliations, not the CRM account the packet
+reads the applicant as, so beside a warehouse figure it would read as the
+same answer while counting another concept. If the reader wants them in
+the packet, they go in a note after the grid, labelled LFX Insights with
+their own window and company grouping: the window a tool read echoes, or,
+for a figure taken from the site, the window the site states and the words
+"as the LFX Insights site shows it, not read this session". The note is
+never reconciled with the grid, and no grid figure is derived from it or
+quoted inside it. The beyond-LF cells still stay as the template has them:
+a figure from either side in the other's cell would be read as the
+other's. The template's "Not in LFX" wording stays as it is and means not
+in the data behind the grid; a note that carries beyond-LF figures from
+LFX Insights says so in its first line.
 
 ## The provenance appendix
 

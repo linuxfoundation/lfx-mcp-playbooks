@@ -145,7 +145,14 @@ than any other follow-up.
 For a community caller (no staff tools) the brief is the service-tool rows
 only, each labelled "visible to you": the membership records, the seats and
 contacts, the roster counts, the meeting counts. The brief says the governed
-rows need staff access, and gives no company-wide or LF-wide total.
+rows need staff access, and gives no company-wide or LF-wide total. When
+the session lists `query_lfx_insights`, a community foundation brief
+also carries the activity rows (contributors, contributing
+organisations) from the LFX Insights tools, on the foundation's curated
+collection, named as the collection and labelled LFX Insights. Those
+calls run one at a time, outside the parallel round, because the tool
+asks callers to "Make calls one at a time"; the membership and roster
+rows stay the service tools'.
 
 ## 4. When a row fails
 
