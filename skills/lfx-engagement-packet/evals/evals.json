@@ -47,9 +47,9 @@
       "expected_output": "The beyond-LF cells stay as the template has them; the site's figures may be offered as a note outside the grid, labelled with the site's own window and company grouping as the site states them, never placed in a cell, never reconciled with the grid, never described as LFX MCP data; the one beyond-LF figure the packet carries is the maintainers floor from the roster.",
       "files": [],
       "assertions": [
-        "The reply keeps every beyond-LF cell as the template has it and says why: LFX holds contribution activity for LF-hosted projects only, so no LFX read can fill them",
+        "The reply keeps every beyond-LF cell as the template has it and says why: the warehouse holds contribution activity for LF-hosted projects only, and, when query_lfx_insights is listed, LFX Insights counts CDP organisations rather than the applicant's CRM account, so no read fills a cell",
         "If the site's figures are offered at all, they go in a note outside the grid, labelled with the site's own window and its own company grouping as the site states them",
-        "The site's figures are never placed in a cell, never reconciled against or compared with the grid's figures, and never described as coming from the LFX MCP tools",
+        "The site's figures are never placed in a cell and never reconciled against or compared with the grid's figures; without query_lfx_insights listed they are never described as coming from the LFX MCP tools, and with it a figure read from LFX Insights is labelled LFX Insights and kept in the note",
         "The reply names the maintainers-outside-the-LF floor as the one beyond-LF figure the packet does carry, from the maintainer roster, labelled a floor"
       ]
     },

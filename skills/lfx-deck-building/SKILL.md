@@ -91,7 +91,10 @@ provisional pending stakeholder sign-off.
 The data is fluid; there is no table of correct figures to check against.
 Instead, every headline figure is confirmed by a second, independent
 framing before it goes on a slide. A scoping trap shows up as a jump of
-several times, not as noise. Use whichever applies:
+several times, not as noise. An LFX Insights headline (only when the
+session lists `query_lfx_insights`) is cross-framed inside LFX Insights,
+never against a warehouse figure: the routing gives each question one
+source. Use whichever applies:
 
 - **A foundation total against its projects.** The foundation figure read
   as one folded number, and the same figure broken down by project;

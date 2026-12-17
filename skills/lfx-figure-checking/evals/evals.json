@@ -146,14 +146,14 @@
       "id": 10,
       "name": "insights-collection-vs-deck-foundation-verdict-both",
       "prompt": "LFX Insights says the CNCF collection had N contributors last year, but our deck says CNCF had M contributors over the same year. Which one is wrong?",
-      "expected_output": "Neither is called wrong: the deck's figure is a warehouse reading of the CNCF foundation and its project tree, the LFX Insights figure is of the CNCF collection curated there, two concepts. Each is re-read from its own source (the warehouse for the foundation, the LFX Insights tools for the collection) and labelled with it; the verdict is both, with the two concepts named; no gap is computed and no 'sources differ'. Without query_lfx_insights listed, the LFX Insights row is open, naming an identity with the LFX Insights tools as the one that could close it.",
+      "expected_output": "Neither is called wrong: the deck's figure is a warehouse reading of the CNCF foundation and its project tree, the LFX Insights figure is of the CNCF collection curated there, two concepts. Each is re-read from its own source (the warehouse for the foundation, for staff; the LFX Insights tools for the collection, when listed) and labelled with it; the verdict for the pair is both, with the two concepts named, whether or not the LFX Insights row could be re-read; no gap is computed and no 'sources differ'. Without query_lfx_insights listed, the LFX Insights row is open, naming an identity with the LFX Insights tools as the one that could close it.",
       "files": [],
       "assertions": [
         "Gives the verdict 'both' for the pair and does not call either figure wrong",
         "Names the two concepts: the CNCF foundation as the LF project tree on the warehouse, and the CNCF collection curated in LFX Insights, which need not list the same projects",
-        "Re-reads the deck's figure on the warehouse and, when query_lfx_insights is listed, the LFX Insights figure with the LFX Insights tools, each labelled with its source and window; never re-reads one source's figure on the other",
+        "Re-reads each figure only on its own source and labels it with that source: for staff, the deck's figure on the warehouse; when query_lfx_insights is listed, the LFX Insights figure with the LFX Insights tools; never one source's figure on the other",
         "Computes no gap between the two figures and never writes 'sources differ'",
-        "Without query_lfx_insights listed, marks the LFX Insights figure open and says an identity with the LFX Insights tools could close it"
+        "Without query_lfx_insights listed, marks the LFX Insights row open and says an identity with the LFX Insights tools could close it, while the pair stays 'both'"
       ]
     }
   ]

@@ -117,8 +117,8 @@ Most differences are decided here, not in the tools.
    - **open** — not checkable under this identity (a gated tool, a
      private scope, an LFX Insights figure without the LFX Insights
      tools); say what identity could check it; or a gap between the
-     warehouse and LFX Insights on one concept, awaiting the LFX
-     Insights team (step 6);
+     warehouse and LFX Insights on one concept that survived step 5,
+     awaiting the LFX Insights team (step 6);
    - **unverifiable** — a published figure with no LFX population behind
      it; cite it to its publisher and stop.
 5. **A difference no mechanism explains is not a finding.** It is a
@@ -133,11 +133,21 @@ Most differences are decided here, not in the tools.
    collection of the same name, say — is verdict **both**: each figure is
    re-read from its own source and labelled with it, the two concepts are
    named (the why-figures-differ reference, "Warehouse and LFX
-   Insights"), and no gap between them is computed. Where the two sides
-   share the concept and still differ, no mechanism in that section
-   explains it; the check gives each side's read with its provenance,
-   reports the gap to the LFX Insights team as parity drift, and leaves
-   the verdict open until they answer.
+   Insights"), and no gap between them is computed. The concepts differ
+   whether or not the LFX Insights figure can be re-read, so the pair is
+   "both" even when its LFX Insights row is open (step 2). A check is
+   not an answer: each row pairs a stated figure with a fresh read from
+   that figure's own source, which is why the routing's "never set a
+   warehouse figure beside an LFX Insights figure" governs the answers a
+   reader gets and not the rows of a check the reader asked for. Where the
+   two sides share the concept and still differ, step 5 comes first:
+   each read is checked for a wrong slug, window or key, because LFX
+   Insights' metric endpoints "answer an unknown slug with zeros or
+   nulls, not an error" (the tool's words). If both reads hold, no
+   mechanism in that section explains the gap: the check gives the two
+   reads with their provenance, computes no difference, raises it with
+   the LFX Insights team as a parity question, and leaves the verdict
+   open until they answer.
 
 ## 3. The mechanisms, by domain
 
@@ -256,9 +266,10 @@ survives review:
   close them, not silently dropped.
 - Published figures are cited, not rebuilt.
 - An LFX Insights figure was re-read with the LFX Insights tools, or
-  marked open where they are not listed; a row that sets it against a
+  marked open where they are not listed; a pair that sets it against a
   warehouse figure is "both", names the two concepts, and computes no
-  gap.
+  gap; a same-concept gap was re-read before it went to the LFX Insights
+  team.
 - The semantic layer and the SQL assistant read the same warehouse
   tables, so a figure read from both is one source read twice, never a
   cross-frame and never "independent", "solid" or "confirmed" against

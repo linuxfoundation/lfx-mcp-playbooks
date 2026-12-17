@@ -18,17 +18,23 @@ question, in what order, how the same figure differs across tools and why,
 and how an answer is worded and sourced. It never restates a parameter.
 Answer from fresh calls only. Community callers have neither these guidance
 tools nor the standard metrics, layer or SQL assistant: follow the service-tool
-routes below, label every reading "visible to you", and say when the requested
+routes below, label every reading "visible to you" (LFX Insights reads
+excepted, below), and say when the requested
 LF-wide or company-wide total is not available.
 
 When the session also lists `query_lfx_insights`, the LFX Insights tools
 are a second data source beside the warehouse, and every rule below that
-names LFX Insights applies; without it, none does. For staff, both
-guidance documents then open with a routing section, "Warehouse or LFX
-Insights", that gives each question one source by topic. Callers without
-staff tools who have the LFX Insights tools read them for project and
-collection figures, and nothing else: the tool's own "Which source"
-paragraph says so.
+names LFX Insights applies. For staff, both guidance documents then open
+with a routing section, "Warehouse or LFX Insights", that gives each
+question one source by topic. For callers without staff tools, the
+tool's own "Which source" paragraph says "If neither is listed, this
+tool answers that activity too": the LFX Insights tools are their data
+lane for project and collection figures, labelled "LFX Insights", not
+"visible to you". Without `query_lfx_insights`, one rule applies and no
+other: a question asked of LFX Insights by name, or about a collection,
+is answered by saying that LFX Insights is not available in this
+session, with no warehouse figure in its place, because the warehouse's
+nearest figure answers a different concept.
 
 ## 1. The tools, by the job they do
 
@@ -101,9 +107,8 @@ window, which the answer states. Its organisations are CDP organisations,
 resolved from contributors' affiliations, not CRM accounts; its periods
 are whole UTC days and its weekly buckets "run Sunday to Saturday" (the
 tool's words). Answers are labelled "LFX Insights". Which questions go
-here and which stay on the warehouse is the routing section; the tool
-description's "Which source" paragraph says the same for callers without
-the guidance.
+here and which stay on the warehouse is the routing section; for callers
+without the guidance, the tool description's "Which source" paragraph.
 
 ## 2. Which tool for which question
 
@@ -111,10 +116,10 @@ the guidance.
 |---|---|---|---|
 | A count, value, share, ranking or series in a family the inventory lists (members, dues, new and churned memberships, contributors, contributions, participants, maintainers, health, software value, registrations, sponsorships, speakers, training, certifications, meeting totals and attendance, including the attendance rate) | standard metrics | fixed definition, whole tree and all subsidiaries, `applied` block, repeatable | governed |
 | A company's figure "including subsidiaries", or a foundation's "and its projects" | standard metrics | governed hierarchy readings for the families it covers | governed |
-| Health: the average over a foundation's projects, or LF-wide | standard metrics, the health family | the routing keeps "the average health of a foundation's projects" on the warehouse | governed |
+| Health: the average over a foundation's projects | standard metrics, the health family | the routing keeps "the average health of a foundation's projects" on the warehouse | governed |
 | Health: one project's health score and its breakdown, when `query_lfx_insights` is listed | the LFX Insights tools | the routing sends one project's score to LFX Insights; without the tool, the health family in the first row answers it | LFX Insights |
 | A collection's figures, or a foundation as LFX Insights shows it, when `query_lfx_insights` is listed | the LFX Insights tools, on the foundation's curated collection, never the project of the same name | a collection is a group of projects curated in LFX Insights, not the LF project tree; the project of the foundation's name holds "only the foundation's own repositories" and "does not represent the foundation" (the routing's words); a foundation asked about without naming LFX Insights stays on the warehouse | LFX Insights |
-| Badges, security and vulnerabilities, packages, stars and forks; development (pull requests, issues, code reviews, merge and review times, active days); contributor retention; the OSS Index, leaderboards, a project outside the LF; anything asked of LFX Insights by name — when `query_lfx_insights` is listed | the LFX Insights tools | the topics the routing gives LFX Insights; the warehouse keeps activity on LF projects and foundations (contributors, contributions, organisations, participants, maintainers, their trends, by country or region), memberships, revenue, accounts, events, training, meetings, committees and any figure for an LF report | LFX Insights |
+| Badges, security and vulnerabilities, packages, stars and forks, search queries; development (pull requests, issues, code reviews, merge and review times, active days); contributor retention; the OSS Index, leaderboards, a project outside the LF; anything asked of LFX Insights by name — when `query_lfx_insights` is listed | the LFX Insights tools | the topics the routing gives LFX Insights; the warehouse keeps activity on LF projects and foundations (contributors, contributions, organisations, participants, maintainers, their trends, by country or region), memberships, revenue, accounts, events, training, meetings, committees and any figure for an LF report | LFX Insights |
 | Contributors, activity or contributing organisations for a project, from a caller without staff tools who has the LFX Insights tools | the LFX Insights tools, the only data lane for them | the tool's "Which source" paragraph: with no warehouse tool listed, it "answers that activity too"; organisations are CDP organisations, said so, never member companies | LFX Insights |
 | Social mentions, reach, sentiment, posts, who is talking about a project (staff) | the social listening tools: the analytics tool for counts, trends and rankings, the mentions tool for the posts | the dedicated lane the guidance routes to; never the standard metrics, never the SQL assistant; without staff tools, social listening is not available: say so, and use no other lane | social listening tool |
 | How many projects a foundation or a parent has | the semantic layer's project-directory count, the one count for projects (the plain-words reference, "How many projects does X have"); never the project search or the count tool, which count only projects onboarded into LFX v2 | the guidance routes it to the layer; the plain-words entry gives the reading | ad hoc |
@@ -387,7 +392,7 @@ you; unattributed rows, distinct counts, partial last period, future-dated
 end); **SQL** produced on request only (every query lane returns it) — say
 it was kept only if you kept it. The **label** is written only when the
 figure is not a governed family — ad hoc, generated SQL, visible to you,
-published — because that is when it changes how far the figure
+published, LFX Insights — because that is when it changes how far the figure
 can be trusted; "governed" is said only next to a figure that is not.
 The label is written in the sentence that carries the figure, not only
 in the block — "visible to you" on a record count; "ad hoc, a floor
@@ -397,12 +402,12 @@ the run date stands for freshness.
 
 When `query_lfx_insights` is listed, each block opens with a **source**
 line — the LFX warehouse or LFX Insights — and names the concept the
-figure used where the two sources differ: a collection or a foundation,
-a CDP organisation or a CRM account, one project or a project with its
-subprojects. An LFX Insights figure's **window** is the one its result
-echoes, written as the first and last day counted, in UTC (the echoed end
-date is the day after the last one), with weekly buckets said to run
-Sunday to Saturday. A default window is stated as chosen on both sources,
+figure used (a collection, a CDP organisation, one project without its
+subprojects) as a label on that figure, not as a comparison with the
+other source. An LFX Insights figure's **window** is the one its result
+echoes, written as the first and last day counted, in UTC — the echoed
+end date is, in the tool's words, "the day after the last day
+counted" — with weekly buckets said to run Sunday to Saturday. A default window is stated as chosen on both sources,
 because they default differently: the standard metrics end today, LFX
 Insights leaves today out.
 
@@ -438,18 +443,12 @@ disagree on a definition, the applied block ran.
 
 **The warehouse and LFX Insights are never two readings of one answer.**
 When `query_lfx_insights` is listed, each question has one source
-(section 2), so the paragraph above works inside the warehouse and never
-across the two: no warehouse figure is set beside an LFX Insights figure
-for the same question, and no gap between them is worked out, because
-each source answers its own concept and a gap measured between two
-concepts explains nothing. Only when the reader asks why the two differ
-does the answer name the difference, in concept: a project with or
-without its subprojects, a foundation or a collection, a CRM account or
-a CDP organisation, Monday or Sunday weeks, today in or out of the
-default window (the `lfx-figure-checking` skill's why-figures-differ
-reference, "Warehouse and LFX Insights"). A figure the reader brings
-from LFX Insights is a stated figure, and checking it is that skill's
-work.
+(section 2), so the paragraph above works inside the warehouse only: no
+warehouse figure is set beside an LFX Insights figure for the same
+question and no gap between them is worked out, because each answers its
+own concept. When the reader asks why the two differ, the answer names
+the concepts and stops (the `lfx-figure-checking` skill's
+why-figures-differ reference, "Warehouse and LFX Insights").
 
 Load that skill once the reads are in and before the answer is
 written, if this session has not: it holds the traps that return a
@@ -546,8 +545,9 @@ Symptom, cause, check and guidance section for each: the
     population and refresh. A stated figure the reader brings is checked
     (the `lfx-figure-checking` skill names the mechanism and gives a
     verdict); a figure from another product is not: say what this figure
-    covers and stop. LFX Insights is not another product: a figure from it
-    is a stated figure like any other (section 4.5).
+    covers and stop. LFX Insights is not another product, whether or not
+    this session lists its tools: a figure the reader brings from it is a
+    stated figure, checked by the `lfx-figure-checking` skill.
 16. Per-project maintainer figures carry the family's caveats (inherited
     kernel-tree rosters, MAINTAINERS-file reviewers, a person counted
     once per project), said with every per-project figure; a figure

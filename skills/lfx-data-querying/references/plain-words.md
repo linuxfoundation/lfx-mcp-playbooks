@@ -139,7 +139,9 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
 ## Collections
 
 Only when `query_lfx_insights` is listed; "collection" is an LFX Insights
-word with no warehouse reading.
+word with no warehouse reading. Without the tool, a collection question
+is answered by saying that LFX Insights is not available in this
+session, with no foundation figure in its place (the SKILL.md opening).
 
 - **Default reading:** a group of projects curated in LFX Insights,
   "even when it carries a foundation's name" (the routing's words). It
@@ -384,8 +386,8 @@ word with no warehouse reading.
   project is reported as unscored with the coverage the result gives,
   never with a reason of your own. When `query_lfx_insights` is listed,
   one project's health score and its breakdown are LFX Insights' reading,
-  labelled so; the family keeps the average over a foundation's projects
-  and LF-wide.
+  labelled so; the family keeps the average over a foundation's
+  projects.
 - **Offer it as:** "N LF-hosted projects scored, M in the Healthy band as
   the score defines it; the wider index is a separate population."
 

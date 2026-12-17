@@ -108,10 +108,10 @@ cells.
 **Beyond the LF.** Qualifies the maintainers floor in the third circle
 and every beyond-LF cell left as the template has it.
 
-> LFX holds contribution activity for LF-hosted projects only.
-> Contribution activity outside the Linux Foundation and participation
-> in open standards bodies are not in LFX; those cells are left as the
-> template has them. The one beyond-LF figure given, maintainers of
+> The LFX data this packet reads holds contribution activity for
+> LF-hosted projects only. Contribution activity outside the Linux
+> Foundation and participation in open standards bodies are not in it;
+> those cells are left as the template has them. The one beyond-LF figure given, maintainers of
 > projects outside the LF, is a floor from the maintainer roster the
 > platform tracks.
 
@@ -127,7 +127,11 @@ company grouping, never described as LFX MCP data and never reconciled
 with the grid. The beyond-LF cells still stay as the template has them:
 the site and the packet count different populations under different
 groupings, and a figure from either in the other's cell would be read as
-the other's.
+the other's. When the session lists `query_lfx_insights`, the same holds
+for a figure read with it: LFX Insights counts CDP organisations, not
+the CRM account the packet reads the applicant as, so a figure from it
+goes in the note, labelled LFX Insights with its own window, never in a
+cell and never beside a grid figure.
 
 ## The provenance appendix
 

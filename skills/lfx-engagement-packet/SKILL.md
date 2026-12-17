@@ -245,7 +245,13 @@ from it that shape every cell:
   public Insights site's figures, they go in a note outside the grid,
   labelled with the site's own window and company grouping, never as LFX
   MCP data and never reconciled with the grid (deck-building skill,
-  section 6).
+  section 6). When the session lists `query_lfx_insights`, LFX Insights
+  is an LFX source that also reads projects outside the LF, and its
+  figures still stay out of the cells: its organisations are CDP
+  organisations resolved from contributors' affiliations, not the CRM
+  account the applicant is read as, and the routing never sets its
+  figures beside the warehouse's. Read with that tool, they go in the
+  same note, labelled LFX Insights with their own window.
 
 The appendix has one row per filled cell in the data-notes format, "Slide"
 read as part · measure · circle, with the conventions block once at the

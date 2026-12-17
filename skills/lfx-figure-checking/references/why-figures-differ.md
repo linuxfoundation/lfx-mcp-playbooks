@@ -31,6 +31,8 @@ size, never measured into this file.
 5. **Other dashboards and published pages are not a reconciliation
    surface.** They differ by repository registration, member cleaning and
    curated lists; say what the figure covers and stop (*SL* "Scope").
+   LFX Insights is not one of them, and it is not reconciled either: its
+   concepts are named ("Warehouse and LFX Insights" below).
 
 ## Memberships and organisations
 
@@ -506,25 +508,25 @@ of its activity, and "does not represent the foundation". *IR*; *QI*.
 **A CRM account vs a CDP organisation.** An organisation in LFX Insights
 is a CDP organisation, resolved from contributors' affiliations; an
 account on the warehouse is a Salesforce account, the one that holds
-memberships. The two vocabularies differ in spelling, granularity and
-which company a contribution lands on, as the CRM and enrichment
-vocabularies do inside the warehouse (Memberships and organisations).
-An LFX Insights organisation is never called a member company. *IR*;
-*QI*.
+memberships. An LFX Insights organisation is never called a member
+company. *IR*; *QI*.
 
 **Weeks, and today.** LFX Insights weeks run Sunday to Saturday, the
 standard metrics' Monday to Sunday, so weekly figures never match bucket
 for bucket. Without dates the standard metrics end today and LFX
-Insights leaves today out, because today's data is still arriving; its
-periods are whole UTC days with an end date that is the day after the
-last one counted. Each answer states the window it used. *IR*; *QI*.
+Insights leaves today out, because "today's data is still arriving"; its
+periods are whole UTC days, the end date "the day after the last day
+counted" (*QI*'s words). Each answer states the window it used. *IR*;
+*QI*.
 
 **Same concept, still a gap.** Where both sides read the same concept on
 data both hold — one project without its subprojects, the same window
 and the same weeks — none of the entries above explains a difference.
-It is not "sources differ" and it is not worked out by hand: the check
-gives each side's read with its provenance, reports the gap to the LFX
-Insights team as parity drift, and leaves the verdict open until they
+It is not "sources differ" and it is not worked out by hand. Each read
+is checked first, as for any unexplained difference (a wrong slug reads
+as zeros in LFX Insights, not an error); if both hold, the check gives
+the two reads with their provenance, raises it with the LFX Insights
+team as a parity question, and leaves the verdict open until they
 answer.
 
 ## Time
