@@ -24,11 +24,11 @@ LF-wide or company-wide total is not available.
 
 When the session also lists `query_lfx_insights`, the LFX Insights tools
 are a second data source and the rules below that name them apply: for
-staff, both guidance documents open with a routing section, "Warehouse
-or LFX Insights", that gives each question one source by topic; for
-callers without staff tools, the tool "answers that activity too", read
-as section 2's non-staff row says, labelled "LFX Insights", not
-"visible to you". Without it those rules do not apply, with two
+staff, both guidance documents open with a routing section, "Warehouse or
+LFX Insights", that gives each question one source by topic; for callers
+without staff tools, the tool "answers that activity too", read as section
+2's non-staff row says, labelled "LFX Insights", not "visible to you".
+Without `query_lfx_insights` those rules do not apply, with two
 exceptions: a figure asked of LFX Insights by name, or a collection's
 figure, gets "LFX Insights is not available in this session" and no
 warehouse figure, which would answer another concept; and a figure the
@@ -392,14 +392,14 @@ reader keeps the sentence. No lane stamps a data refresh time today:
 the run date stands for freshness.
 
 When `query_lfx_insights` is listed, the block of a warehouse or an LFX
-Insights figure opens with a **source** line (a record count and a
-social listening figure keep their own labels) and labels the concept
-the figure used (a collection, a CDP organisation, one project without
-its subprojects), never as a comparison with the other source. An LFX
-Insights figure's **window** is read back from its result and written
-as the first and last UTC day counted, weekly buckets said to "run
-Sunday to Saturday" (the tool's words); a default window is stated as chosen on both
-sources, which default differently (the `lfx-figure-checking` skill's
+Insights figure opens with a **source** line (a record count and a social
+listening figure keep their own labels) and labels the concept the figure
+used (a collection, a CDP organisation, one project without its
+subprojects), never as a comparison with the other source. An LFX Insights
+figure's **window** is read back from its result and written as the first
+and last UTC day counted, weekly buckets said to "run Sunday to Saturday"
+(the tool's words); a default window is stated as chosen on both sources,
+which default differently (the `lfx-figure-checking` skill's
 why-figures-differ reference, "Weeks, and today").
 
 ### 4.4 When the tool pushes back

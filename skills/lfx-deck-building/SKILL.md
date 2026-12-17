@@ -70,14 +70,18 @@ deck's argument. The data is what the reader is waiting for.
    replaces the unavailable total (the querying playbook's routing table).
    When the session lists `query_lfx_insights`, each slide's figure
    comes from the source the routing gives its topic (the querying
-   playbook, section 2). An LF-wide figure, and any figure for an LF
-   report, stays on the warehouse ("Any figure for an LF report");
-   development figures go to LFX Insights only for one project or
-   collection in a deck that is not an LF report (a foundation's
-   development slide stays on the warehouse unless the reader asks for
-   its LFX Insights collection), and when the reader
+   playbook, section 2). For staff, an LF-wide figure, and any figure
+   for an LF report, stays on the warehouse ("Any figure for an LF
+   report"); development figures go to LFX Insights only for one
+   project or collection in a deck that is not an LF report (a
+   foundation's development slide stays on the warehouse unless the
+   reader asks for its LFX Insights collection), and when the reader
    has not said whether the deck is one, ask before the first
-   development read. An LFX Insights slide names its project or
+   development read. A caller without staff tools has no warehouse and
+   follows the querying playbook's non-staff row: a foundation's
+   figures come from its LFX Insights collection, named as the
+   collection, and an LF-wide figure is said to be unavailable. An LFX
+   Insights slide names its project or
    collection and its organisation grain (CDP organisations), states its
    window as dates like every other slide, and is labelled LFX Insights.
 6. **The caption carries the grain, not only the appendix.** The board
