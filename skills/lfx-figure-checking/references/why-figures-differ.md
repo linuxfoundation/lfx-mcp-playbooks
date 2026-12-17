@@ -27,7 +27,9 @@ size, never measured into this file.
    or dropped.
 4. **If no mechanism explains it**, it is a discovery failure (a wrong
    literal, a wrong slug, a shell account) and the answer is not ready.
-   Never present the two side by side as "sources disagree".
+   Never present the two side by side as "sources disagree". The one
+   exception, after the reads are fixed, is "Same concept, still a gap"
+   below.
 5. **Other dashboards and published pages are not a reconciliation
    surface.** They differ by repository registration, member cleaning and
    curated lists; say what the figure covers and stop (*SL* "Scope").
@@ -485,11 +487,11 @@ other. *SL* "Routing".
 
 When `query_lfx_insights` is listed, both guidance documents open with a
 routing section ("Warehouse or LFX Insights", *IR* below) that gives each
-question one source by topic, and the tool's own description (*QI*) says
-the same to callers without the guidance. Unlike every other section
-here, this one is not used to reconcile: the routing says never to set a
-warehouse figure beside an LFX Insights figure for the same question and
-never to work out a gap between them. The entries name the concepts, for
+question one source by topic, and the tool's own description (*QI*)
+gives the same split by topic to callers without the guidance. Unlike
+every other section here, this one is not used to reconcile: the routing
+says never to set a warehouse figure beside an LFX Insights figure for
+the same question and never to work out a gap between them. The entries name the concepts, for
 a reader who asks why the two differ and for a check whose verdict is
 "both"; a gap is never measured into the explanation.
 
@@ -523,11 +525,12 @@ counted" (*QI*'s words). Each answer states the window it used. *IR*;
 data both hold — one project without its subprojects, the same window
 and the same weeks — none of the entries above explains a difference.
 It is not "sources differ" and it is not worked out by hand. Each read
-is checked first, as for any unexplained difference (a wrong slug reads
-as zeros in LFX Insights, not an error); if both hold, the check gives
-the two reads with their provenance, raises it with the LFX Insights
-team as a parity question, and leaves the verdict open until they
-answer.
+is checked first for a wrong slug, window or key, as for any unexplained
+difference, because LFX Insights' metric endpoints "answer an unknown
+slug with zeros or nulls, not an error" (*QI*'s words). If both reads
+hold, the check gives the two reads with their provenance, computes no
+difference, raises it with the LFX Insights team as a parity question,
+and leaves the verdict open until they answer.
 
 ## Time
 

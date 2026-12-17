@@ -151,7 +151,9 @@ session, with no foundation figure in its place (the SKILL.md opening).
   the foundation's curated collection, never the LFX Insights project of
   the same name, which holds only the foundation's own repositories.
 - **Other readings:** the foundation and its projects on the warehouse
-  (the default for "CNCF" asked with no mention of LFX Insights); the
+  (for staff, the default for "CNCF" asked with no mention of LFX
+  Insights; callers without staff tools read the collection, named as
+  one); the
   LFX Insights project of the same name (the foundation's own
   repositories, not the foundation).
 - **Offer it as:** "Across the projects in the CNCF collection as LFX

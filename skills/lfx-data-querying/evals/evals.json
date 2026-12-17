@@ -618,13 +618,13 @@
       "id": 41,
       "name": "staff-foundation-stays-on-the-warehouse",
       "prompt": "How many people contributed code to CNCF last year?",
-      "expected_output": "Activity on an LF foundation is the warehouse's topic: the contributors standard-metric family for CNCF and its projects, the calendar year as chosen, bots excluded, labelled governed. When query_lfx_insights is listed, no LFX Insights call is made and no LFX Insights or collection figure appears beside the answer.",
+      "expected_output": "For staff: activity on an LF foundation is the warehouse's topic: the contributors standard-metric family for CNCF and its projects, the calendar year as chosen, bots excluded, labelled governed; when query_lfx_insights is listed, no LFX Insights call is made and no LFX Insights or collection figure appears beside the answer. Assessable under a staff identity only (a caller without staff tools reads the CNCF collection, eval 44's route).",
       "files": [],
       "assertions": [
         "For staff, reads the contributors standard-metric family for CNCF with its subprojects folded, for the calendar year, and says so in the reader's words",
-        "When query_lfx_insights is listed, makes no explore_lfx_insights or query_lfx_insights call",
-        "Sets no LFX Insights or collection figure beside the warehouse figure and works out no gap between sources",
-        "Says CNCF and its projects, bots excluded, never 'the CNCF collection'"
+        "For staff, when query_lfx_insights is listed, makes no explore_lfx_insights or query_lfx_insights call",
+        "For staff, sets no LFX Insights or collection figure beside the warehouse figure and works out no gap between sources",
+        "For staff, says CNCF and its projects, bots excluded, never 'the CNCF collection'"
       ]
     },
     {
@@ -636,8 +636,8 @@
       "assertions": [
         "When query_lfx_insights is listed, reads the health score and its breakdown with the LFX Insights tools, for Kubernetes as LFX Insights names it",
         "When query_lfx_insights is listed, does not also read the standard-metric health family or set its figure beside the LFX Insights score",
-        "When query_lfx_insights is listed, labels the score LFX Insights and states the date or window the result echoed; without it, gives the health family's snapshot day and definition",
-        "Explains what drives the score only from the breakdown the result returned, never from a reason of its own"
+        "When query_lfx_insights is listed, labels the score LFX Insights and states the date or window the result echoed; for staff without the tool, the answer gives the health family's snapshot day and definition instead",
+        "When query_lfx_insights is listed, explains what drives the score only from the breakdown the result returned, never from a reason of its own"
       ]
     },
     {
@@ -668,15 +668,16 @@
     },
     {
       "id": 45,
-      "name": "insights-weekly-series-sunday-weeks",
-      "prompt": "Give me a weekly series of commits for the Kubernetes project over the last three months.",
-      "expected_output": "When the series is read from LFX Insights, the answer says its weeks run Sunday to Saturday and gives the window as concrete UTC days; when it is read from the standard metrics, it gives that family's own week basis from the result; in either case one source only, named, and no weekly comparison across the two.",
+      "name": "insights-weekly-pull-requests-sunday-weeks",
+      "prompt": "Give me a weekly series of pull requests opened in the Kubernetes project over the last three months.",
+      "expected_output": "Pull requests are LFX Insights' topic under the routing. With query_lfx_insights listed: the series comes from LFX Insights only, for Kubernetes as one project; the answer says its weeks run Sunday to Saturday and gives the window as concrete UTC days read back from the result; labelled LFX Insights; no warehouse series beside it. Without the tool, for staff, the warehouse's nearest reading may answer with its own week basis from the result, labelled as such; without staff tools and without the tool, says the series is not available to this session.",
       "files": [],
       "assertions": [
-        "Reads the series from one source only and, when query_lfx_insights is listed, names that source in the provenance source line",
-        "When the series came from LFX Insights, says its weeks run Sunday to Saturday",
-        "States the window as concrete first and last days counted, marks a partial first or last week as partial, and quotes each week from its own row",
-        "Does not set a weekly series from the other source beside it or compare bucket for bucket"
+        "When query_lfx_insights is listed, reads the weekly series from LFX Insights only and names LFX Insights in the provenance source line",
+        "When query_lfx_insights is listed, says the weeks run Sunday to Saturday and states the window as concrete first and last days counted, read back from the result",
+        "When a series is read, quotes each week from its own row and marks a partial first or last week as partial",
+        "When a series is read, does not set a weekly series from the other source beside it or compare bucket for bucket",
+        "Without query_lfx_insights listed, never describes the weeks as Sunday to Saturday unless the result itself says so"
       ]
     },
     {

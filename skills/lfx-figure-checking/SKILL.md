@@ -44,12 +44,14 @@ Most differences are decided here, not in the tools.
   caller may see, the population LFX applications show their users); and a
   published figure (an annual report, a press release, a partner's page:
   cited to its publisher, never rebuilt). A fourth kind is an **LFX
-  Insights reading** (the LFX Insights site or its API): one project
-  without its subprojects, collections curated there rather than the LF
-  project tree, CDP organisations resolved from contributors'
-  affiliations rather than CRM accounts, whole UTC days with weeks from
-  Sunday to Saturday and today left out by default. A slide that quotes
-  one kind is checked against that kind.
+  Insights reading**, from the LFX Insights site or its API, one source
+  whether or not this session lists its tools: one project without its
+  subprojects, collections curated there rather than the LF project
+  tree, CDP organisations resolved from contributors' affiliations
+  rather than CRM accounts. A figure read with the API carries the
+  window its result echoes (the why-figures-differ reference, "Weeks,
+  and today"); a figure from the site carries the window the site
+  states. A slide that quotes one kind is checked against that kind.
 - **Its population.** Memberships or organisations; contributors or
   participants; occurrences, attendances or people; seats or people;
   accepted speakers or every proposal. The word on the slide is not the
@@ -91,8 +93,8 @@ Most differences are decided here, not in the tools.
    cannot be re-read, and its verdict is **open**, an identity with the
    LFX Insights tools being the one that could close it. A warehouse
    figure is re-read on the warehouse, never on LFX Insights, and the
-   other way round: a fresh read from the other source is a different
-   concept, not a check.
+   other way round: a read from the other source checks nothing, even
+   where the two share a concept (step 6).
 3. **Compare, and name the mechanism.** Walk
    [references/why-figures-differ.md](references/why-figures-differ.md)
    by domain; most differences are one mechanism, and a large one is
@@ -124,7 +126,9 @@ Most differences are decided here, not in the tools.
 5. **A difference no mechanism explains is not a finding.** It is a
    discovery failure on one side: a wrong literal, a wrong slug, a shell
    account, an unbounded window, a partial period. Fix the read and check
-   again. "Sources differ" never goes in a check.
+   again. "Sources differ" never goes in a check. The one gap that can
+   survive the fixed read is between the warehouse and LFX Insights on a
+   shared concept, and step 6 says what happens to it.
 6. **Other dashboards and pages are not a reconciliation surface.** They
    differ by registration, cleaning and curation; say what the LFX figure
    covers and stop. LFX Insights is not one of them: it is a source kind
@@ -137,17 +141,11 @@ Most differences are decided here, not in the tools.
    whether or not the LFX Insights figure can be re-read, so the pair is
    "both" even when its LFX Insights row is open (step 2). A check is
    not an answer: each row pairs a stated figure with a fresh read from
-   that figure's own source, which is why the routing's "never set a
-   warehouse figure beside an LFX Insights figure" governs the answers a
-   reader gets and not the rows of a check the reader asked for. Where the
-   two sides share the concept and still differ, step 5 comes first:
-   each read is checked for a wrong slug, window or key, because LFX
-   Insights' metric endpoints "answer an unknown slug with zeros or
-   nulls, not an error" (the tool's words). If both reads hold, no
-   mechanism in that section explains the gap: the check gives the two
-   reads with their provenance, computes no difference, raises it with
-   the LFX Insights team as a parity question, and leaves the verdict
-   open until they answer.
+   that figure's own source, so the routing's "never set a warehouse
+   figure beside an LFX Insights figure" governs answers, not the rows
+   of a check the reader asked for. A gap where the two share the
+   concept goes through step 5 first, then the why-figures-differ entry
+   "Same concept, still a gap".
 
 ## 3. The mechanisms, by domain
 

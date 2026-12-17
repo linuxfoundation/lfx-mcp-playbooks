@@ -68,6 +68,12 @@ deck's argument. The data is what the reader is waiting for.
    callers use these core-tool routes where available and state when an
    LF-wide or company-wide total is unavailable; a visible subset never
    replaces the unavailable total (the querying playbook's routing table).
+   When the session lists `query_lfx_insights`, a deck for an LF report
+   stays on the warehouse, development slides (commits, pull requests,
+   reviews, issues) included, because the routing keeps "Any figure for
+   an LF report" there; an LFX Insights slide keeps its own organisation
+   grain (CDP organisations), its own window and its collection's
+   projects, says so on the slide, and is labelled LFX Insights.
 6. **The caption carries the grain, not only the appendix.** The board
    reads the slide, not the notes: "memberships" (project-account pairs)
    is never captioned "organisations", "list-price value" is never
@@ -93,8 +99,10 @@ Instead, every headline figure is confirmed by a second, independent
 framing before it goes on a slide. A scoping trap shows up as a jump of
 several times, not as noise. An LFX Insights headline (only when the
 session lists `query_lfx_insights`) is cross-framed inside LFX Insights,
-never against a warehouse figure: the routing gives each question one
-source. Use whichever applies:
+a collection against its projects or a series against its total, never
+against a warehouse figure: the routing gives each question one source,
+so "one scope level up" and the final pass's totals do not apply across
+the two. Use whichever applies:
 
 - **A foundation total against its projects.** The foundation figure read
   as one folded number, and the same figure broken down by project;
