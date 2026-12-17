@@ -73,7 +73,9 @@ deck's argument. The data is what the reader is waiting for.
    playbook, section 2). An LF-wide figure, and any figure for an LF
    report, stays on the warehouse ("Any figure for an LF report");
    development figures go to LFX Insights only for one project or
-   collection in a deck that is not an LF report, and when the reader
+   collection in a deck that is not an LF report (a foundation's
+   development slide stays on the warehouse unless the reader asks for
+   its LFX Insights collection), and when the reader
    has not said whether the deck is one, ask before the first
    development read. An LFX Insights slide names its project or
    collection and its organisation grain (CDP organisations), states its

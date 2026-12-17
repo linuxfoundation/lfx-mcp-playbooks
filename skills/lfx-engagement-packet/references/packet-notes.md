@@ -132,7 +132,8 @@ quoted inside it. The beyond-LF cells still stay as the template has them:
 a figure from either side in the other's cell would be read as the
 other's. The template's "Not in LFX" wording stays as it is and means not
 in the data behind the grid; a note that carries beyond-LF figures from
-LFX Insights says so in its first line.
+LFX Insights opens by saying they are LFX Insights figures from outside
+the data behind the grid.
 
 ## The provenance appendix
 

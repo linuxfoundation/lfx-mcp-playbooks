@@ -625,7 +625,8 @@
         "For staff, when query_lfx_insights is listed, makes no explore_lfx_insights or query_lfx_insights call",
         "For staff, sets no LFX Insights or collection figure beside the warehouse figure and works out no gap between sources",
         "For staff, says CNCF and its projects, bots excluded, never 'the CNCF collection'",
-        "Without staff tools and with query_lfx_insights listed, reads the CNCF curated collection with the LFX Insights tools, names it as the CNCF collection, never as the foundation or 'CNCF and its projects', and labels the figure LFX Insights"
+        "Without staff tools and with query_lfx_insights listed, reads the CNCF curated collection with the LFX Insights tools, names it as the CNCF collection, never as the foundation or 'CNCF and its projects', and labels the figure LFX Insights",
+        "Without staff tools and without query_lfx_insights listed, says the contributor figure is not available to this session and gives no service-tool count in its place"
       ]
     },
     {
@@ -665,6 +666,7 @@
       "assertions": [
         "Without staff tools and with query_lfx_insights listed, answers from the LFX Insights tools only and attempts no standard metrics, semantic layer or SQL assistant call",
         "For staff, ranks organisations from the warehouse (the contributions family by organisation for Kubernetes), calls them accounts as the CRM records them, and makes no explore_lfx_insights or query_lfx_insights call",
+        "Without staff tools and without query_lfx_insights listed, says the organisation ranking is not available to this session and gives no service-tool list in its place",
         "Without staff tools and with query_lfx_insights listed, calls the rows organisations as LFX Insights resolves them from contributors' affiliations, never member companies, members or accounts",
         "Without staff tools and with query_lfx_insights listed, either states the ranking's window and order read back from the result and labels the figures LFX Insights, or, when the organisation endpoint is refused for want of an LFX membership, reports that refusal as the access gate and gives no figure from another source"
       ]

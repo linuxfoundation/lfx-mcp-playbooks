@@ -149,7 +149,9 @@ rows need staff access, and gives no company-wide or LF-wide total. When
 the session lists `query_lfx_insights`, a community foundation brief
 also carries the activity rows (contributors, contributing
 organisations) from the LFX Insights tools, on the foundation's curated
-collection, named as the collection and labelled LFX Insights. Those
+collection, named as the collection and labelled LFX Insights. An
+organisation row the tool refuses for want of an LFX membership is
+reported as that access gate, with no figure in its place. Those
 calls run one at a time, outside the parallel round, because the tool
 asks callers to "Make calls one at a time"; the membership and roster
 rows stay the service tools'.

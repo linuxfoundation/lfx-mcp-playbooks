@@ -496,7 +496,7 @@ LFX Insights figure for the same question and never to work out a gap
 between them. The entries name the concepts, for a reader who asks why
 the two differ and for a check whose verdict is "both"; a gap is never
 measured into the explanation. The last entry is the one place a check
-sets the two reads side by side, and only as a question for the LFX
+compares the two reads, and only as a question for the LFX
 Insights team, never as a verdict on either figure.
 
 **A project, with or without its subprojects.** On the warehouse a

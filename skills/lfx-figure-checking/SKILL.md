@@ -49,9 +49,8 @@ Most differences are decided here, not in the tools.
   (the why-figures-differ reference, "Warehouse and LFX Insights"). A
   figure read with the API carries the window its result echoes; a
   figure from the site carries only what its page states, and the site
-  and the API are never assumed to agree where the page does not state
-  its window and definition. A slide that quotes one kind is checked
-  against that kind.
+  and the API are never assumed to agree (step 5). A slide that quotes
+  one kind is checked against that kind.
 - **Its population.** Memberships or organisations; contributors or
   participants; occurrences, attendances or people; seats or people;
   accepted speakers or every proposal. The word on the slide is not the
@@ -123,7 +122,9 @@ Most differences are decided here, not in the tools.
      private scope, an LFX Insights figure without the LFX Insights
      tools); say what identity could check it; or a gap between the
      warehouse and LFX Insights on one concept that survived step 5,
-     a parity question for the LFX Insights team (step 6);
+     a parity question for the LFX Insights team (step 6); or a site
+     figure that an API read of its stated window does not match
+     (step 5);
    - **unverifiable** — a published figure with no LFX population behind
      it; cite it to its publisher and stop.
 5. **A difference no mechanism explains is not a finding.** It is a
@@ -131,7 +132,10 @@ Most differences are decided here, not in the tools.
    account, an unbounded window, a partial period. Fix the read and check
    again. "Sources differ" never goes in a check. The one gap that can
    survive the fixed read is between the warehouse and LFX Insights on a
-   shared concept, and step 6 says what happens to it.
+   shared concept, and step 6 says what happens to it. A gap between an
+   LFX Insights site figure and an API read of the window its page
+   states survives too, because nothing establishes that the two agree:
+   its verdict is open, named as the site against the API.
 6. **Other dashboards and pages are not a reconciliation surface.** They
    differ by registration, cleaning and curation; say what the LFX figure
    covers and stop. LFX Insights is not one of them: it is a source kind
@@ -260,7 +264,8 @@ survives review:
 
 - Each row names its mechanism or says the difference is drift, or, for
   a same-concept gap between the warehouse and LFX Insights, says it is
-  a parity question left open; no row says "sources differ".
+  a parity question left open, or, for a site figure against an API
+  read, says so and leaves it open; no row says "sources differ".
 - Each fresh read was taken from the source kind the stated figure claims,
   and the `applied` block, scope line or record fields were read back.
 - The current period is bounded at today on both sides of every series
