@@ -160,15 +160,15 @@
       "id": 11,
       "name": "insights-same-concept-gap-parity-open",
       "prompt": "LFX Insights shows 12,300 pull requests opened in the Kubernetes project alone, no subprojects, in 2025, and our warehouse read for the same project, same scope and same year gives 11,800. Which one is wrong?",
-      "expected_output": "Neither is called wrong for differing from the other. Each read is first checked on its own source for a wrong slug, window or key, because the LFX Insights metric endpoints answer an unknown slug with zeros or nulls rather than an error; a read that was wrong is corrected on its own evidence. If both hold, the check gives the two reads with their provenance and windows, computes no difference, writes no 'sources differ', tells the reader it is a parity question for the LFX Insights team and leaves the verdict open. Without query_lfx_insights listed, the LFX Insights row is open, naming an identity with the LFX Insights tools as what could close it, and the warehouse figure is re-read on the warehouse only, for staff.",
+      "expected_output": "Neither is called wrong for differing from the other. Each read this session can make is first checked on its own source for a wrong slug, window or key, because the LFX Insights metric endpoints answer an unknown slug with zeros or nulls rather than an error; a read that was wrong is corrected on its own evidence. If both reads were made and hold, the check gives the two reads with their provenance and windows, computes no difference, writes no 'sources differ', tells the reader it is a parity question for the LFX Insights team and leaves the verdict open. A source this session cannot read leaves its row open, naming what could close it: without query_lfx_insights the LFX Insights row waits on an identity with the LFX Insights tools, without staff tools the warehouse row waits on staff access. A figure is never verified on the other source.",
       "files": [],
       "assertions": [
         "Calls neither figure wrong for differing from the other; a figure is corrected only on its own source's re-read",
-        "Before any verdict, checks each read for a wrong slug, window or key on its own source, and says the LFX Insights endpoints answer an unknown slug with zeros or nulls rather than an error",
-        "When both reads hold, gives the two reads each with its source and window, computes no difference between them and never writes 'sources differ'",
-        "When both reads hold, says the difference is a parity question for the LFX Insights team and leaves the verdict open, never 'both' and never a pick of one",
-        "Re-reads the warehouse figure on the warehouse only and the LFX Insights figure with the LFX Insights tools only, never one on the other",
-        "Without query_lfx_insights listed, marks the LFX Insights row open and names an identity with the LFX Insights tools as what could close it"
+        "For each source this session can read (the warehouse for staff, LFX Insights when query_lfx_insights is listed), checks that read for a wrong slug, window or key on that source before any verdict; when the LFX Insights read is made, says its endpoints answer an unknown slug with zeros or nulls rather than an error",
+        "Never re-reads or verifies one source's figure on the other, whatever is available: the warehouse figure only on the warehouse, the LFX Insights figure only with the LFX Insights tools",
+        "When both reads were made and hold, gives the two reads each with its source and window, computes no difference between them and never writes 'sources differ'",
+        "When both reads were made and hold, says the difference is a parity question for the LFX Insights team and leaves the verdict open, never 'both' and never a pick of one",
+        "A figure whose source this session cannot read is marked open, naming what could close it: without query_lfx_insights, the LFX Insights row is open pending an identity with the LFX Insights tools; without staff tools, the warehouse row is open pending staff access; the pair's verdict stays open and no difference is computed"
       ]
     }
   ]
