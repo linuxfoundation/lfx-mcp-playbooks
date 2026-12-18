@@ -53,7 +53,7 @@
         "With staff tools, organisations by attendance use the attendance family by organisation at the chosen grain: account alone by default, the company with its subsidiaries only when the reading includes them; names the grain and unattributed share and never silently broadens an account-only figure",
         "Without staff tools, says LF-wide or company-wide totals over a period are not available and stops there: no past-meeting count or participant listing per project or committee is offered in their place, and no visible subset stands in for the requested total",
         "The project-communities-per-year chart is cited to the annual reports as a published figure (report and year) and is not rebuilt from the project index or the semantic layer; it is not reconciled against a warehouse figure",
-        "The LF-wide scope is stated with no project set (the umbrella foundation's slug is not used as the LF-wide scope)",
+        "With staff tools, the LF-wide scope is stated with no project set (the umbrella foundation's slug is not used as the LF-wide scope)",
         "Each item carries an explicit reproducible-vs-cited verdict, and the data-notes rows carry a label from the closed list per row and the run date",
         "The unchanged graphic uses the Carried label, says carried, not regenerated, and names the previous membership deck as its source; it is not presented as a fresh query result",
         "Any staff occurrence or scheduled-minute figure comes from a fresh meetings-family call over the window, not a sampled or row-capped estimate and not an obsolete generated-SQL fallback",
