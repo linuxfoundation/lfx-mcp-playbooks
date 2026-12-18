@@ -409,11 +409,14 @@ leaving labels out. The figure's block opens with the same **source**
 line (a record count and a social listening figure keep their own
 labels) and labels the concept the figure used (a collection, a CDP
 organisation, one project without its subprojects), never as a
-comparison with the other source. An LFX Insights
-figure's **window** is read back from its result and written as the first
-and last UTC day counted; a default window is stated as chosen on both
-sources, which default differently (the `lfx-figure-checking` skill's
-why-figures-differ reference, "Weeks, and today").
+comparison with the other source. An LFX Insights figure from an
+endpoint with a period carries its **window** read back from the
+result, written as the first and last UTC day counted; a default window
+is stated as chosen on both sources, which default differently (the
+`lfx-figure-checking` skill's why-figures-differ reference, "Weeks, and
+today"). An endpoint that takes no period (one project's health score)
+echoes no window: its figure carries the day it was read, said as the
+read day, never as a day the result did not give.
 
 Bucket boundaries, the week start included, are stated only as the
 result or the guidance of the source that ran gives them: a warehouse

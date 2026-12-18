@@ -634,12 +634,12 @@
       "id": 42,
       "name": "insights-one-project-health-score",
       "prompt": "What's the health score of Kubernetes right now, and what drives it?",
-      "expected_output": "With query_lfx_insights listed: one project's health score and its breakdown come from LFX Insights, the project confirmed first, labelled LFX Insights with the window or date the result echoes; no standard-metric health call beside it. For staff without the tool, the health family answers, or for 'right now' the layer's current-state health reading the family points to, with its snapshot or latest day and its definition.",
+      "expected_output": "With query_lfx_insights listed: one project's health score and its breakdown come from LFX Insights, the project confirmed first, labelled LFX Insights with the day it was read, since the score endpoint takes no period and its result echoes no window; no standard-metric health call beside it. For staff without the tool, the health family answers, or for 'right now' the layer's current-state health reading the family points to, with its snapshot or latest day and its definition.",
       "files": [],
       "assertions": [
         "When query_lfx_insights is listed, reads the health score and its breakdown with the LFX Insights tools, for Kubernetes as LFX Insights names it",
         "When query_lfx_insights is listed, does not also read the standard-metric health family or set its figure beside the LFX Insights score",
-        "When query_lfx_insights is listed, labels the score LFX Insights and states the date or window the result echoed",
+        "When query_lfx_insights is listed, labels the score LFX Insights and gives the day it was read, without a window or an observation date the result did not return",
         "For staff without query_lfx_insights listed, reads the health family, or the layer's current-state health reading the family points to for 'right now', and gives the day it is as of and its definition",
         "When query_lfx_insights is listed, explains what drives the score only from the breakdown the result returned, never from a reason of its own"
       ]

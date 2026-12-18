@@ -83,9 +83,12 @@ deck's argument. The data is what the reader is waiting for.
    be unavailable. An LFX
    Insights slide names its project or
    collection and its organisation grain (CDP organisations), states its
-   window as dates like every other slide, and is labelled LFX Insights;
-   with both sources listed, every slide's caption and appendix row name
-   the source, the LFX warehouse or LFX Insights, in the reader's words.
+   window as dates like every other slide (a reading with no period, one
+   project's health score, states the day it was read instead), and is
+   labelled LFX Insights; with both sources listed, every warehouse and
+   every LFX Insights slide's caption and appendix row names its source,
+   the LFX warehouse or LFX Insights, in the reader's words, and the
+   other source kinds keep their own labels and citations.
 6. **The caption carries the grain, not only the appendix.** The board
    reads the slide, not the notes: "memberships" (project-account pairs)
    is never captioned "organisations", "list-price value" is never
