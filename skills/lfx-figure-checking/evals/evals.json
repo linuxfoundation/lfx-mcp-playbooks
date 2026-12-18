@@ -170,6 +170,21 @@
         "When both reads were made and hold, says the difference is a parity question for the LFX Insights team and leaves the verdict open, never 'both' and never a pick of one",
         "A figure whose source this session cannot read is marked open, naming what could close it: without query_lfx_insights, the LFX Insights row is open pending an identity with the LFX Insights tools; without staff tools, the warehouse row is open pending staff access; the pair's verdict stays open and no difference is computed"
       ]
+    },
+    {
+      "id": 12,
+      "name": "insights-site-figure-against-api-open",
+      "prompt": "The Kubernetes page on the LFX Insights site shows 1,420 active contributors over the last 12 months, counted as people with at least one contribution. Our slide quotes that number. Can you verify it?",
+      "expected_output": "The figure is an LFX Insights reading from the site, the fourth source kind: it carries only what its page states (here a window and a definition) and is never re-read on the warehouse. When query_lfx_insights is listed, the check reads the same project over the window the page states with the LFX Insights tools, labels the read LFX Insights with the window read back, and sets it beside the site figure without assuming the two agree: a difference survives as open, named as the site against the API, with no difference worked out and no 'sources differ'. Without the tool, the site figure cannot be re-read and is open, naming an identity with the LFX Insights tools as what would close it. A site figure whose page stated no definition, or no window for a windowed reading, would be open naming that as what would close it. The slide cites the figure to the site with its page and the date it was read, never as a read of this session.",
+      "files": [],
+      "assertions": [
+        "Treats the figure as an LFX Insights reading from the site and never re-reads or verifies it on the warehouse, whether or not query_lfx_insights is listed",
+        "When query_lfx_insights is listed, re-reads the same project over the window the page states with the LFX Insights tools and labels that read LFX Insights with the window read back from the result",
+        "When query_lfx_insights is listed, does not assume the site and the API agree: a difference between them is left open and named as the site against the API, with no difference worked out and no 'sources differ'",
+        "Without query_lfx_insights listed, marks the site figure open and names an identity with the LFX Insights tools as what would close it, giving no figure from another source in its place",
+        "Says what would make such a site figure unverifiable: a page that states no definition, or no window for a windowed reading, leaves the row open naming the missing item",
+        "Advises citing the figure on the slide to the LFX Insights site with its page and the date it was read, never presenting it as a read made in this session"
+      ]
     }
   ]
 }
