@@ -398,13 +398,13 @@
       "id": 25,
       "name": "open-lf-wide-seat-ranking-bounded-candidates",
       "prompt": "Across the whole Linux Foundation, which organisations hold the most board seats? I mean all organisations, not just a list of peers.",
-      "expected_output": "Distinguishes an open ranking from bounded candidates. Says the tools count seats visible to the caller per organisation and give no open LF-wide ranking; proposes or uses a bounded candidate set and counts with the count tool (board category), never the SQL assistant or the semantic layer, and never a loop of per-organisation seat reads without saying why. Without staff tools, offers the same bounded ranking or a foundation roster. Labelled visible to you; no committee metric is claimed in the layer.",
+      "expected_output": "Distinguishes an open ranking from bounded candidates. Says the tools count seats visible to the caller per organisation and give no open LF-wide ranking; proposes or uses a bounded candidate set and counts with the count tool (board category), never the SQL assistant or the semantic layer, and never a loop of per-organisation seat reads without saying why. Without staff tools, takes the same route, the bounded ranking or a foundation roster, since no caller gets the open ranking. Labelled visible to you; no committee metric is claimed in the layer.",
       "files": [],
       "assertions": [
         "Makes no query_lfx_lens call and no semantic-layer call; says the tools count seats visible to the caller per organisation and give no open LF-wide ranking",
         "Proposes or uses a bounded candidate set (organisations with memberships in the foundations asked about, or the reader's list) and counts each with the count tool, board category, never 20 or more single-organisation seat-list loops without saying why",
         "Labels the result as visible to you and as among these candidates; never merges, tops up or reconciles with a warehouse copy of the v1 records",
-        "Without staff tools, states that a complete LF-wide ranking is unavailable and offers a bounded candidate ranking using the count tool or a foundation roster grouped by organisation, visible to you"
+        "Without staff tools, says an open LF-wide ranking is not something the tools give to any caller and takes the same route as staff: a bounded candidate ranking with the count tool or a foundation roster grouped by organisation, visible to you"
       ]
     },
     {

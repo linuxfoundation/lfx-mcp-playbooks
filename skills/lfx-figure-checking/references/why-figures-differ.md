@@ -492,7 +492,8 @@ and the tool's own description (*QI*) gives the same split. With no
 warehouse tool listed, *QI* gives no split: "this tool answers that
 activity too". Unlike every other section here, this one is not used to
 reconcile: a warehouse figure sits beside an LFX Insights figure "only
-when the reader asks for both", each with its source and window, and
+when the reader asks for both", each with its source and window (or
+its read day), and
 the routing says "never work out a gap between two figures", whatever
 was asked. The entries name the concepts, for a reader who asks why the
 two differ, for an answer that was asked for both, and for a check

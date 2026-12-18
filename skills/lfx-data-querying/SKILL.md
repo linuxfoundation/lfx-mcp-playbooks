@@ -24,7 +24,10 @@ total is not available. A figure that is not available is reported as
 not available and the answer stops there: it does not list the other
 tools or areas the caller can read in its place, because a tour of what
 is readable is read as an offer of a substitute, and no record count or
-visible subset stands in for the figure asked.
+visible subset stands in for the figure asked. A question whose route is
+a bounded reading for every caller, seats among candidates (section 2),
+is answered by that route: the bound is the question's, not a
+substitute.
 
 When the session also lists `query_lfx_insights`, the LFX Insights tools
 are a second data source and the rules below that name them apply: for
@@ -132,7 +135,7 @@ labelled "LFX Insights".
 | A company's seats across the LF, split by board and project | organisation seats tool | one call, under the organisation gate, with the membership contacts of record and a per-project representation pairing beside the seats when asked | visible to you |
 | Which of a foundation's projects have committees onboarded, and where the gaps are | coverage audit tool | when a roster comes back empty, read over its foundation before the empty result is interpreted: per project, the committees indexed with their visible member counts, and a gap where a project with active memberships has no committee, no board committee or an empty board; a zero can be an access effect or a roster not yet onboarded | visible to you |
 | How many meetings, committees or members a project or a committee has in LFX v2 | count tool | one kind a call, filters on the record's own fields, complete flag read; the same visibility as LFX Self Serve | visible to you |
-| Which organisations hold the most seats | count tool, one call per candidate organisation (its identifier, board category when asked), over a candidate set bound first: the organisations with memberships in the foundations asked about, or the reader's list | the committee tools are the only source for seats, and the guidance says never to route a seats question to the layer or the SQL assistant; the answer says "among these candidates, seats visible to you" and that an open LF-wide ranking is not something the tools give; the same bounded ranking or a foundation roster for community callers | visible to you |
+| Which organisations hold the most seats | count tool, one call per candidate organisation (its identifier, board category when asked), over a candidate set bound first: the organisations with memberships in the foundations asked about, or the reader's list | the committee tools are the only source for seats, and the guidance says never to route a seats question to the layer or the SQL assistant; the answer says "among these candidates, seats visible to you" and that an open LF-wide ranking is not something the tools give; the same route for community callers, who ask the same question: the bound is the question's, not a stand-in for an open ranking no caller gets | visible to you |
 | Whether a stated figure holds, why two figures differ, a slide or report checked against LFX — and every answer's own figures before they are reported | the `lfx-figure-checking` skill | the fresh reads come from here; the mechanism, verdict and written check come from there; loaded once per session, before the first answer is written | as the fresh read |
 | Which meetings a project or committee held, who was invited, who attended, what was discussed | meeting tools, for staff and community alike | occurrence records with participants and summaries | visible to you |
 | How many meetings were held, how many scheduled minutes, how many people attended, over a period, LF-wide or by foundation, project or meeting type | standard metrics: the two meeting families (the meetings family takes no organisation) | governed, one call, by foundation or meeting type; without staff tools, an LF-wide total is not available and the answer stops there; a project's or committee's meetings and people, when that is what was asked, are the count tool and the participants listing (the rows above) | governed; visible to you |
@@ -464,7 +467,8 @@ When `query_lfx_insights` is listed, each question has one source
 (section 2), so the paragraph above works inside the warehouse only. A
 warehouse figure sits beside an LFX Insights figure "only when the
 reader asks for both" (the routing's words): then each carries its
-source and window, the difference in concept is named (the
+source and window (a reading with no period, its read day, section
+4.3), the difference in concept is named (the
 `lfx-figure-checking` skill's why-figures-differ reference, "Warehouse
 and LFX Insights"), and, "whatever was asked", no gap between the two is
 worked out, because each answers its own concept. Asked why the two
@@ -622,5 +626,6 @@ Symptom, cause, check and guidance section for each: the
   source line say which; an answer the source could not give says so
   with no figure from the other; a warehouse figure sits beside an LFX
   Insights one only because the reader asked for both, each with its
-  source and window, and no gap between them was worked out.
+  source and window (or read day), and no gap between them was worked
+  out.
 - Re-run rather than remember.

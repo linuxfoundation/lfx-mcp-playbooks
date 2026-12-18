@@ -153,7 +153,8 @@ Most differences are decided here, not in the tools.
    whether or not the LFX Insights figure can be re-read, so the pair is
    "both" even when its LFX Insights row is open (step 2). The routing
    allows the two figures side by side "only when the reader asks for
-   both", each with its source and window, and a check the reader asked
+   both", each with its source and window (a reading with no period,
+   its read day, step 2), and a check the reader asked
    for is that case; "whatever was asked", no gap between them is worked
    out. A gap where the two share the
    concept goes through step 5 first, then the why-figures-differ entry

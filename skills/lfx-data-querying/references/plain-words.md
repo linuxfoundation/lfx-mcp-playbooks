@@ -507,7 +507,8 @@ session, with no foundation figure in its place (the SKILL.md opening).
   and no warehouse lane stands in for it: the committee tools are the only
   source for seats, the layer has no committee metric, and the guidance
   routes a seats question to neither it nor the SQL assistant. Without
-  staff tools, offer a bounded ranking or a foundation roster.
+  staff tools the route is the same, the bounded ranking or a foundation
+  roster, because no caller gets the open ranking.
 - **Offer it as:** "the governing board's roster as visible to you, N
   active seats".
 
