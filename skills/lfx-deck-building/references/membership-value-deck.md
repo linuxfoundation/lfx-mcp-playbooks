@@ -128,11 +128,13 @@ A foundation's project *population* is the layer's project metrics over
 the authoritative project directory, never a count of the projects indexed
 in LFX v2.
 
-**Without staff tools.** Use the count tool for past meetings and the
-participants search for people and company slices at a project or committee;
-follow the `lfx-data-querying` skill's service-tools "Meetings" entry.
-Label: visible to you; an LF-wide or company-wide period total is unavailable,
-and the slide says so. Never reconcile this reading with the layer's.
+**Without staff tools.** The LF-wide or company-wide period total is not
+available, the slide says so, and no scoped read stands in its place. A
+project's or a committee's meetings and people are a slide of their own
+when the reader asks for one: the count tool for past meetings and the
+participants search for people, following the `lfx-data-querying` skill's
+service-tools "Meetings" entry, labelled visible to you, never reconciled
+with the layer's reading.
 
 ## Section 3 — The developer community
 

@@ -249,11 +249,12 @@ name, invitee role) is the semantic layer, label ad hoc. Distinct meetings
 the company's people attended, and the scheduled minutes those meetings ran:
 the SQL assistant over the attendance data, summed over distinct occurrences,
 because no named metric counts occurrences by company; label generated SQL,
-also a platform floor. Without staff tools, use the participants search for
-the company's meeting slice at a project or committee, following the
-`lfx-data-querying` skill's service-tools "Meetings" entry. Label: visible to
-you, never an LF-wide or company-wide period total. State that the wider total
-is unavailable and never reconcile this reading with the governed one.
+also a platform floor. Without staff tools, the company-wide period total
+is not available, the slide says so, and no scoped read stands in its
+place; the company's meeting slice at one project or committee is a slide
+of its own when the reader asks for one, through the participants search,
+following the `lfx-data-querying` skill's service-tools "Meetings" entry,
+labelled visible to you and never reconciled with the governed one.
 
 ## Section 6 — Peers and comparisons
 
