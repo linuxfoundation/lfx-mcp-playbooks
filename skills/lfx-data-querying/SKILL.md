@@ -18,8 +18,29 @@ question, in what order, how the same figure differs across tools and why,
 and how an answer is worded and sourced. It never restates a parameter.
 Answer from fresh calls only. Community callers have neither these guidance
 tools nor the standard metrics, layer or SQL assistant: follow the service-tool
-routes below, label every reading "visible to you", and say when the requested
-LF-wide or company-wide total is not available.
+routes below, label every reading "visible to you" (LFX Insights reads
+excepted, below), and say when the requested LF-wide or company-wide
+total is not available. A figure that is not available is reported as
+not available and the answer stops there: it does not list the other
+tools or areas the caller can read in its place, because a tour of what
+is readable is read as an offer of a substitute, and no record count or
+visible subset stands in for the figure asked. A question whose route is
+a bounded reading for every caller, seats among candidates (section 2),
+is answered by that route: the bound is the question's, not a
+substitute.
+
+When the session also lists `query_lfx_insights`, the LFX Insights tools
+are a second data source and the rules below that name them apply: for
+staff, both guidance documents open with a routing section, "Warehouse or
+LFX Insights", that gives each question one source by topic; for callers
+without staff tools, the tool "answers that activity too", read as section
+2's non-staff row says, labelled "LFX Insights", not "visible to you".
+Without `query_lfx_insights` those rules do not apply, with two
+exceptions: a figure asked of LFX Insights by name, or a collection's
+figure, gets "LFX Insights is not available in this session" and no
+warehouse figure, which would answer another concept; and a figure the
+reader brings from LFX Insights is checked by the `lfx-figure-checking`
+skill (gotcha 15).
 
 ## 1. The tools, by the job they do
 
@@ -78,12 +99,28 @@ for counts, trends and rankings, `search_social_listening_mentions` for the
 posts themselves. Their own lane, not a service-tool count: nothing here is
 "visible to you".
 
+**LFX Insights** (only when `query_lfx_insights` is listed) —
+`explore_lfx_insights`, then `query_lfx_insights`: the LFX Insights API,
+read as the signed-in user, for the topics section 2 gives it. Explore
+finds the endpoint and its parameters; query runs it and echoes the
+endpoint, its definition, the project or collection and the window,
+which the answer states (section 4.3). Its concepts (one project without
+its subprojects, curated collections, CDP organisations) are in the
+plain-words reference and the `lfx-figure-checking` skill's
+why-figures-differ reference, "Warehouse and LFX Insights". Answers are
+labelled "LFX Insights".
+
 ## 2. Which tool for which question
 
 | The question asks for | Tool | Why this one | Label |
 |---|---|---|---|
 | A count, value, share, ranking or series in a family the inventory lists (members, dues, new and churned memberships, contributors, contributions, participants, maintainers, health, software value, registrations, sponsorships, speakers, training, certifications, meeting totals and attendance, including the attendance rate) | standard metrics | fixed definition, whole tree and all subsidiaries, `applied` block, repeatable | governed |
 | A company's figure "including subsidiaries", or a foundation's "and its projects" | standard metrics | governed hierarchy readings for the families it covers | governed |
+| Health: the average over a foundation's projects | standard metrics, the health family | the routing keeps "the average health of a foundation's projects" on the warehouse | governed |
+| Health: one project's health score and its breakdown, when `query_lfx_insights` is listed | the LFX Insights tools | the routing sends one project's score to LFX Insights; without the tool, the health family answers it, or for "current" the layer's current-state reading the family points to (the plain-words reference, Health) | LFX Insights |
+| A collection's figures, or a foundation as LFX Insights shows it, when `query_lfx_insights` is listed | the LFX Insights tools, on the foundation's curated collection, never the project of the same name | a collection is a group of projects curated in LFX Insights, not the LF project tree; the project of the foundation's name holds "only the foundation's own repositories" and "does not represent the foundation" (the routing's words); for staff, a foundation asked about without naming LFX Insights stays on the warehouse | LFX Insights |
+| Badges, security and vulnerabilities, packages, stars and forks, search queries; development (pull requests, issues, code reviews, merge and review times, active days); contributor retention; the OSS Index, leaderboards, a project outside the LF; anything asked of LFX Insights by name — when `query_lfx_insights` is listed | the LFX Insights tools | the topics the routing gives LFX Insights; the warehouse keeps activity on LF projects and foundations (contributors, contributions, organisations, participants, maintainers, their trends, by country or region), memberships, revenue, accounts, events, training, meetings, committees and any figure for an LF report | LFX Insights |
+| Contributors, activity or contributing organisations for a project or a foundation, from a caller without staff tools who has the LFX Insights tools | the LFX Insights tools, the only data lane for them; a foundation on its curated collection | the tool's "Which source" paragraph: with no warehouse tool listed, it "answers that activity too", and "For a foundation, use its curated collection"; the answer names the collection, never the foundation, and organisations are CDP organisations, said so, never member companies | LFX Insights |
 | Social mentions, reach, sentiment, posts, who is talking about a project (staff) | the social listening tools: the analytics tool for counts, trends and rankings, the mentions tool for the posts | the dedicated lane the guidance routes to; never the standard metrics, never the SQL assistant; without staff tools, social listening is not available: say so, and use no other lane | social listening tool |
 | How many projects a foundation or a parent has | the semantic layer's project-directory count, the one count for projects (the plain-words reference, "How many projects does X have"); never the project search or the count tool, which count only projects onboarded into LFX v2 | the guidance routes it to the layer; the plain-words entry gives the reading | ad hoc |
 | Everything a company does with the LF, a company profile or dossier, or a question that lists several of its activities (memberships, seats, contributions, meetings, events, training) | the one-round brief ([references/one-round-briefs.md](references/one-round-briefs.md), company dossier) | one resolve step, then every governed question in one parallel round, with one provenance block | as each row is |
@@ -98,13 +135,13 @@ posts themselves. Their own lane, not a service-tool count: nothing here is
 | A company's seats across the LF, split by board and project | organisation seats tool | one call, under the organisation gate, with the membership contacts of record and a per-project representation pairing beside the seats when asked | visible to you |
 | Which of a foundation's projects have committees onboarded, and where the gaps are | coverage audit tool | when a roster comes back empty, read over its foundation before the empty result is interpreted: per project, the committees indexed with their visible member counts, and a gap where a project with active memberships has no committee, no board committee or an empty board; a zero can be an access effect or a roster not yet onboarded | visible to you |
 | How many meetings, committees or members a project or a committee has in LFX v2 | count tool | one kind a call, filters on the record's own fields, complete flag read; the same visibility as LFX Self Serve | visible to you |
-| Which organisations hold the most seats | count tool, one call per candidate organisation (its identifier, board category when asked), over a candidate set bound first: the organisations with memberships in the foundations asked about, or the reader's list | the committee tools are the only source for seats, and the guidance says never to route a seats question to the layer or the SQL assistant; the answer says "among these candidates, seats visible to you" and that an open LF-wide ranking is not something the tools give; the same bounded ranking or a foundation roster for community callers | visible to you |
+| Which organisations hold the most seats | count tool, one call per candidate organisation (its identifier, board category when asked), over a candidate set bound first: the organisations with memberships in the foundations asked about, or the reader's list | the committee tools are the only source for seats, and the guidance says never to route a seats question to the layer or the SQL assistant; the answer says "among these candidates, seats visible to you" and that an open LF-wide ranking is not something the tools give; the same route for community callers, who ask the same question: the bound is the question's, not a stand-in for an open ranking no caller gets | visible to you |
 | Whether a stated figure holds, why two figures differ, a slide or report checked against LFX — and every answer's own figures before they are reported | the `lfx-figure-checking` skill | the fresh reads come from here; the mechanism, verdict and written check come from there; loaded once per session, before the first answer is written | as the fresh read |
 | Which meetings a project or committee held, who was invited, who attended, what was discussed | meeting tools, for staff and community alike | occurrence records with participants and summaries | visible to you |
-| How many meetings were held, how many scheduled minutes, how many people attended, over a period, LF-wide or by foundation, project or meeting type | standard metrics: the two meeting families (the meetings family takes no organisation) | governed, one call, by foundation or meeting type; without staff tools, the count tool over past meetings gives meetings visible to you, the participants listing gives people per project or committee; an LF-wide total is not available to community callers | governed; visible to you |
-| Attendances or people over a period, by company | standard metrics: the attendance family with the company | the company's attendances and unique people, at the chosen grain (the account alone by default, the company with its subsidiaries when that is the reading), the unattributed row said and the figure a floor; the attendance share is the family's own rate column, never a division of two columns; without staff tools, the participants search for the company slice per project or committee, visible to you, never a company-wide total | governed, a floor; visible to you |
-| Attendances or people over a period, by committee, meeting name, invitee role or voting status, a project subtree below foundation level | the semantic layer, for staff | the slices the two families do not group by (committee name or type, meeting name, invitee role or voting status, has_attendance, a subtree below foundation level, a two-way split they lack); its meeting recipe names the dimensions; a share on these slices is the layer's own rate for them if the recipe has one, never a division of two columns, and with none no share is given and the answer says so; without staff tools, the participants listing per project or committee, visible to you, and no LF-wide slice | ad hoc; visible to you |
-| How many distinct meetings a company's people attended over a period | SQL assistant (staff), because no named metric counts distinct occurrences by company | distinct occurrences with an attendee from the company; never attendances, never attendances divided by people (the company's attendances and people are the attendance family, above); without staff tools, distinct occurrences on the attended participants listing per project or committee, visible to you, never a company-wide total (the `lfx-deck-building` skill's org-briefing reference, Section 5) | generated SQL; visible to you |
+| How many meetings were held, how many scheduled minutes, how many people attended, over a period, LF-wide or by foundation, project or meeting type | standard metrics: the two meeting families (the meetings family takes no organisation) | governed, one call, by foundation or meeting type; without staff tools, an LF-wide total is not available and the answer stops there; a project's or committee's meetings and people, when that is what was asked, are the count tool and the participants listing (the rows above) | governed; visible to you |
+| Attendances or people over a period, by company | standard metrics: the attendance family with the company | the company's attendances and unique people, at the chosen grain (the account alone by default, the company with its subsidiaries when that is the reading), the unattributed row said and the figure a floor; the attendance share is the family's own rate column, never a division of two columns; without staff tools, a company-wide total is not available and the answer stops there; the company's slice at one project or committee, when that is what was asked, is the participants search, visible to you | governed, a floor; visible to you |
+| Attendances or people over a period, by committee, meeting name, invitee role or voting status, a project subtree below foundation level | the semantic layer, for staff | the slices the two families do not group by (committee name or type, meeting name, invitee role or voting status, has_attendance, a subtree below foundation level, a two-way split they lack); its meeting recipe names the dimensions; a share on these slices is the layer's own rate for them if the recipe has one, never a division of two columns, and with none no share is given and the answer says so; without staff tools, an LF-wide slice is not available and the answer stops there; the slice at one project or committee, when that is what was asked, is the participants listing, visible to you | ad hoc; visible to you |
+| How many distinct meetings a company's people attended over a period | SQL assistant (staff), because no named metric counts distinct occurrences by company | distinct occurrences with an attendee from the company; never attendances, never attendances divided by people (the company's attendances and people are the attendance family, above); without staff tools, a company-wide total is not available and the answer stops there; at one project or committee, when that is what was asked, distinct occurrences on the attended participants listing, visible to you (the `lfx-deck-building` skill's org-briefing reference, Section 5) | generated SQL; visible to you |
 | A mailing list and its subscriber count | mailing-list tools | list-service records | visible to you |
 | Mailing lists across a foundation or project over a period (subscribers, new subscribers, messages, active lists) | the semantic layer, for staff: recipe 19, MAILING LISTS | the warehouse's Groups.io snapshot, a different source from the list service's record above; the answer names which one it uses and never reconciles one against the other; subscribers do not add across lists or projects (the guidance says so); a project with no Groups.io lists is said so, and the list tools give its live lists, visible to you | ad hoc; visible to you |
 | Polls and votes: how many polls, votes cast, abstentions, voters, the participation rate, by committee kind | the semantic layer, for staff: recipe 20, POLL VOTES | no family covers it; the layer's poll metrics carry the participation rate itself, never a division of two columns | ad hoc |
@@ -117,7 +154,14 @@ Decide in this order; stop at the first row that fits:
 
 1. **Read the guidance** for the lane, once per session, if available.
    Without staff tools, use the community routes in the table; do not
-   try the unavailable lanes below.
+   try the unavailable lanes below. When `query_lfx_insights` is listed,
+   the source is chosen first, by topic (the routing section, the LFX
+   Insights rows above); an LFX Insights question goes to explore, then
+   query, and skips the steps below. **One source per question, with no
+   fallback**: when the chosen source cannot answer, the answer says so
+   and stops, with no list of what else could be read, because the other
+   source's figure answers a different concept (a collection for a
+   foundation, a CDP organisation for an account).
 2. **A record or a roster?** Names, membership records, seats, meetings,
    lists: the service tools, which read LFX v2. Neither the layer nor the
    SQL assistant answers a seats question: the committee tools are the only
@@ -133,7 +177,8 @@ Decide in this order; stop at the first row that fits:
    dimension the question needs, then query. If a family covers the same
    ground at a coarser grain, run it too and reconcile by mechanism
    (the `lfx-figure-checking` skill's why-figures-differ reference, one
-   section per domain).
+   section per domain). Both readings are the warehouse's: an LFX
+   Insights figure is never one side of a reconciliation (section 4.5).
 5. **The layer cannot express it?** The SQL assistant: concrete dates
    written into the question, the project scope list set explicitly (or
    deliberately omitted for LF-wide, and said so), the answer labelled as
@@ -345,18 +390,52 @@ you; unattributed rows, distinct counts, partial last period, future-dated
 end); **SQL** produced on request only (every query lane returns it) — say
 it was kept only if you kept it. The **label** is written only when the
 figure is not a governed family — ad hoc, generated SQL, visible to you,
-published — because that is when it changes how far the figure
+published, LFX Insights — because that is when it changes how far the figure
 can be trusted; "governed" is said only next to a figure that is not.
 The label is written in the sentence that carries the figure, not only
 in the block — "visible to you" on a record count; "ad hoc, a floor
 bounded by platform onboarding" on company attendances and people — because the
-reader keeps the sentence. No lane stamps a data refresh time today:
+reader keeps the sentence. So is the vocabulary of an organisation
+ranking from a family: its rows are accounts as the CRM records them,
+said in that sentence ("ranked by account, as the CRM records it"),
+never "organisation" or "employer" alone, because the word does not tell
+the reader which vocabulary counted (the plain-words reference,
+Organisations). No lane stamps a data refresh time today:
 the run date stands for freshness.
+
+When `query_lfx_insights` is listed, the source is named in the
+sentence that carries every warehouse or LFX Insights figure, governed
+ones included, in the reader's words: "the LFX warehouse" or "LFX
+Insights". The routing makes it "the one note on how a figure was made
+that every answer carries", whatever the paragraph above says about
+leaving labels out. The figure's block opens with the same **source**
+line (a record count and a social listening figure keep their own
+labels) and labels the concept the figure used (a collection, a CDP
+organisation, one project without its subprojects), never as a
+comparison with the other source. An LFX Insights figure from an
+endpoint with a period carries its **window** read back from the
+result, written as the first and last UTC day counted; a default window
+is stated as chosen on both sources, which default differently (the
+`lfx-figure-checking` skill's why-figures-differ reference, "Weeks, and
+today"). An endpoint that takes no period (one project's health score)
+echoes no window: its figure carries the day it was read, said as the
+read day, never as a day the result did not give.
+
+Bucket boundaries, the week start included, are stated only as the
+result or the guidance of the source that ran gives them: a warehouse
+series carries the week the standard-metrics guidance defines, an LFX
+Insights series the week its result states. Neither is taken from this
+playbook, from a reference entry or from the other source's description,
+because a week start that was not read is a figure that was not read.
 
 ### 4.4 When the tool pushes back
 
 - **`truncated` is true**: the answer is "the top N", never "all". Say so,
-  with M beside it where section 4.2 gives one ("the top N of M").
+  with M beside it where section 4.2 gives one ("the top N of M"). On an
+  LFX Insights result the same word means something else: the response
+  was cut mid-document, as the result's note says, so it holds no figure
+  and no ranking, not even a top N. Narrow the read as the note says and
+  read again; never take a row or a total from the partial data.
 - **An unknown slug is rejected** (with candidates — "Errors" in the
   standard-metrics guidance): pick one or go back to `search_projects`.
   Never present a candidate as the asker's choice; never retry the everyday
@@ -382,6 +461,19 @@ reading wins for a headline. A difference no mechanism explains is a
 discovery failure, not a disagreement between sources; "sources differ"
 never goes in an answer. Where the applied block and a guidance sentence
 disagree on a definition, the applied block ran.
+
+**The warehouse and LFX Insights are not two readings of one answer.**
+When `query_lfx_insights` is listed, each question has one source
+(section 2), so the paragraph above works inside the warehouse only. A
+warehouse figure sits beside an LFX Insights figure "only when the
+reader asks for both" (the routing's words): then each carries its
+source and window (a reading with no period, its read day, section
+4.3), the difference in concept is named (the
+`lfx-figure-checking` skill's why-figures-differ reference, "Warehouse
+and LFX Insights"), and, "whatever was asked", no gap between the two is
+worked out, because each answers its own concept. Asked why the two
+differ, the answer names the concepts and stops; a figure the reader
+brings from either source is a check (gotcha 15), that skill's step 6.
 
 Load that skill once the reads are in and before the answer is
 written, if this session has not: it holds the traps that return a
@@ -478,7 +570,9 @@ Symptom, cause, check and guidance section for each: the
     population and refresh. A stated figure the reader brings is checked
     (the `lfx-figure-checking` skill names the mechanism and gives a
     verdict); a figure from another product is not: say what this figure
-    covers and stop.
+    covers and stop. LFX Insights is not another product, whether or not
+    this session lists its tools: a figure the reader brings from it is a
+    stated figure, checked by the `lfx-figure-checking` skill.
 16. Per-project maintainer figures carry the family's caveats (inherited
     kernel-tree rosters, MAINTAINERS-file reviewers, a person counted
     once per project), said with every per-project figure; a figure
@@ -508,18 +602,18 @@ Symptom, cause, check and guidance section for each: the
   now; the check is part of the answer, not an extra.
 - Every literal came from this session's output; zero rows had spelling
   and scope checked before "none".
-- Magnitude cross-framed against a second reading (one scope level up, a
-  related figure it must sit inside); the unattributed row is not an
-  organisation.
+- Magnitude cross-framed against a second reading from the same source
+  (one scope level up, a related figure it must sit inside); the
+  unattributed row is not an organisation.
 - Scope, window, population in the reader's words, the basis sentences
   kept; the label where the figure is not governed; `truncated`, defaults
   and coverage read from the `applied` block, not from the request you
   think you sent.
-- A second figure for the same question was reconciled by mechanism, not
-  averaged (the `lfx-figure-checking` skill when the mechanism is not
-  obvious); every check sum was computed from all the rows and quoted exactly (on a
-  truncated list it is stated as not run), and a cut breakdown gave a
-  floor and said so.
+- A second figure from the same source for the same question was
+  reconciled by mechanism, not averaged (the `lfx-figure-checking` skill
+  when the mechanism is not obvious); every check sum was computed from
+  all the rows and quoted exactly (on a truncated list it is stated as not
+  run), and a cut breakdown gave a floor and said so.
 - Every comparative aside ("would rank just behind", "the next two would
   be") was checked against the rows it describes, or left out.
 - A dimension chosen because its name matched the question had its own
@@ -527,4 +621,11 @@ Symptom, cause, check and guidance section for each: the
   people, or organisations).
 - Every count from records is "visible to you" and was counted by the count
   tool with its complete flag read, or read from rows paginated to the end.
+- When `query_lfx_insights` is listed: every figure came from the one
+  source the routing names, and the sentence that carries it and its
+  source line say which; an answer the source could not give says so
+  with no figure from the other; a warehouse figure sits beside an LFX
+  Insights one only because the reader asked for both, each with its
+  source and window (or read day), and no gap between them was worked
+  out.
 - Re-run rather than remember.

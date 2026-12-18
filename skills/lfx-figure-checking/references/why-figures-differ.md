@@ -8,7 +8,9 @@ two different numbers, and both are right. This reference is the catalogue
 of the mechanisms behind that, so that a difference is explained in the
 reader's words instead of averaged, hidden, or "fixed" by picking the
 larger one. No parameters here (the guidance owns them: *SM* =
-`read_lfx_standard_metrics_guidance`, *SL* = `read_lfx_semantic_layer_guidance`)
+`read_lfx_standard_metrics_guidance`, *SL* = `read_lfx_semantic_layer_guidance`;
+*IR* = the routing section both open with when `query_lfx_insights` is
+listed, *QI* = that tool's description)
 and no figures: a difference is described by its mechanism and its rough
 size, never measured into this file.
 
@@ -25,10 +27,14 @@ size, never measured into this file.
    or dropped.
 4. **If no mechanism explains it**, it is a discovery failure (a wrong
    literal, a wrong slug, a shell account) and the answer is not ready.
-   Never present the two side by side as "sources disagree".
+   Never present the two side by side as "sources disagree". The one
+   exception, after the reads are fixed, is "Same concept, still a gap"
+   below.
 5. **Other dashboards and published pages are not a reconciliation
    surface.** They differ by repository registration, member cleaning and
    curated lists; say what the figure covers and stop (*SL* "Scope").
+   LFX Insights is not one of them, and it is not reconciled either: its
+   concepts are named ("Warehouse and LFX Insights" below).
 
 ## Memberships and organisations
 
@@ -476,6 +482,68 @@ meeting slices. Read rosters from the committee tools, "visible to you",
 and read the figure the reader brought as a mechanism for the gap. Say
 which source was read; never merge, reconcile or top up one with the
 other. *SL* "Routing".
+
+## Warehouse and LFX Insights
+
+When `query_lfx_insights` is listed beside a warehouse tool, both
+guidance documents open with a routing section ("Warehouse or LFX
+Insights", *IR* below) that gives each question one source by topic,
+and the tool's own description (*QI*) gives the same split. With no
+warehouse tool listed, *QI* gives no split: "this tool answers that
+activity too". Unlike every other section here, this one is not used to
+reconcile: a warehouse figure sits beside an LFX Insights figure "only
+when the reader asks for both", each with its source and window (or
+its read day), and
+the routing says "never work out a gap between two figures", whatever
+was asked. The entries name the concepts, for a reader who asks why the
+two differ, for an answer that was asked for both, and for a check
+whose verdict is "both"; a gap is never measured into the explanation.
+The last entry is the one same-concept case, a question for the LFX
+Insights team, never a verdict on either figure.
+
+**A project, with or without its subprojects.** On the warehouse a
+project includes its subprojects unless asked otherwise, and a foundation
+is its whole LF project tree; in LFX Insights a project is that one
+project (*IR* gives PyTorch on the warehouse including ExecuTorch). *IR*.
+
+**A foundation vs a collection.** A foundation is the LF project tree. A
+collection is a group of projects curated in LFX Insights, "even when it
+carries a foundation's name", and the two "need not list the same
+projects". The LFX Insights project that carries a foundation's name is
+neither: it holds only the foundation's own repositories, a small part
+of its activity, and "does not represent the foundation". *IR*; *QI*.
+
+**A CRM account vs a CDP organisation.** An organisation in LFX Insights
+is a CDP organisation, resolved from contributors' affiliations; an
+account on the warehouse is a Salesforce account, the one that holds
+memberships. An LFX Insights organisation is never called a member
+company. This applies where the warehouse side groups by account, as
+every family's organisation grouping does. The contributing-organisations
+count uses the enrichment vocabulary instead ("CRM vocabulary vs
+enrichment vocabulary", above), and how that vocabulary relates to CDP
+organisations has not been checked: such a pair names the warehouse's
+enrichment employers and LFX Insights' CDP organisations, and claims
+neither that they match nor that they differ by a known rule. *IR*;
+*QI*.
+
+**Weeks, and today.** LFX Insights weeks run Sunday to Saturday, the
+standard metrics' Monday to Sunday, so weekly figures never match bucket
+for bucket. Without dates the standard metrics end today and LFX
+Insights leaves today out, because "today's data is still arriving"; its
+periods are whole UTC days, the end date "the day after the last day
+counted" (*QI*'s words). Each answer states the window it used. *IR*;
+*QI*.
+
+**Same concept, still a gap.** Where both sides read the same concept on
+data both hold — one project without its subprojects, the same window
+and the same weeks — none of the entries above explains a difference.
+It is not "sources differ" and it is not worked out by hand. Each read
+is checked first for a wrong slug, window or key, as for any unexplained
+difference, because LFX Insights' metric endpoints "answer an unknown
+slug with zeros or nulls, not an error" (*QI*'s words). If both reads
+hold, the check gives the two reads with their provenance, computes no
+difference, tells the reader it is a parity question for the LFX
+Insights team, and leaves the verdict open.
 
 ## Time
 

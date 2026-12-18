@@ -14,8 +14,9 @@ Built from scratch each time, two packets are not comparable: one row's
 "rest of the LF" figure is read directly and another's by subtraction; a
 seat count covers one account while its header says subsidiaries are
 folded in; the template's tier assumption goes unchecked; a row is filled
-from a population the reader will misread; figures from a public web page
-nearly land in cells reserved for "Not in LFX". This playbook is one
+from a population the reader will misread; LFX Insights figures, which
+count CDP organisations rather than the account the applicant is read
+as, nearly land in the grid's cells. This playbook is one
 recipe for the packet: for every measure, which tool, which family or
 metric, which scope, which window, what counts as one, which label and
 footnote, and which checks run before a cell is filled.
@@ -241,11 +242,15 @@ from it that shape every cell:
 - **A population is named where it would be misread.** The participants
   cell carries its population beside the figure so it is not read as
   contributors; the maintainers cell says roster, not activity.
-- **Nothing from outside LFX enters a cell.** If the reader asks for the
-  public Insights site's figures, they go in a note outside the grid,
-  labelled with the site's own window and company grouping, never as LFX
-  MCP data and never reconciled with the grid (deck-building skill,
-  section 6).
+- **Only the grid's own reads enter a cell.** LFX Insights, its public
+  site or its tools, is an LFX source and covers projects outside the
+  LF too, but its organisations are CDP organisations resolved from
+  contributors' affiliations, not the CRM account the applicant is read
+  as, so its figures never fill a cell. If the reader wants them, they
+  go in a note after the grid, labelled LFX Insights with their own
+  window and company grouping (the window a tool read echoes, or the one
+  the site states, and a site figure said to be as the site shows it,
+  not read this session), and are never reconciled with the grid.
 
 The appendix has one row per filled cell in the data-notes format, "Slide"
 read as part · measure · circle, with the conventions block once at the

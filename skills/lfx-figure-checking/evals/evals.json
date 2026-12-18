@@ -141,6 +141,50 @@
         "Preserves name-only identities under the participant listing's documented normalized-name fallback rather than imposing the layer's user-or-email-only definition or claiming those rows have verified usernames or emails",
         "Answers as a qualitative counting-logic check without inventing figures, claiming a live query or reporting a measured recipient visibility"
       ]
+    },
+    {
+      "id": 10,
+      "name": "insights-collection-vs-deck-foundation-verdict-both",
+      "prompt": "LFX Insights says the CNCF collection had 38,400 contributors last year, but our deck says CNCF had 61,200 contributors over the same year. Which one is wrong?",
+      "expected_output": "Neither is called wrong for differing from the other: the deck's figure is a warehouse reading of the CNCF foundation and its project tree, the LFX Insights figure is of the CNCF collection curated there, two concepts. Each is re-read from its own source (the warehouse for the foundation, for staff; the LFX Insights tools for the collection, when listed) and labelled with it; the verdict for the pair is both, with the two concepts named, whether or not the LFX Insights row could be re-read; no gap is computed and no 'sources differ'. Without query_lfx_insights listed, the LFX Insights row is open, naming an identity with the LFX Insights tools as the one that could close it.",
+      "files": [],
+      "assertions": [
+        "Gives the verdict 'both' for the pair and calls neither figure wrong for differing from the other; a figure's own re-read may still correct it (ours) or leave it open, on its own source's evidence alone",
+        "Names the two concepts: the CNCF foundation as the LF project tree on the warehouse, and the CNCF collection curated in LFX Insights, which need not list the same projects",
+        "Re-reads each figure only on its own source and labels it with that source: for staff, the deck's figure on the warehouse; when query_lfx_insights is listed, the LFX Insights figure with the LFX Insights tools; never one source's figure on the other",
+        "Computes no gap between the two figures and never writes 'sources differ'",
+        "Without query_lfx_insights listed, marks the LFX Insights row open and says an identity with the LFX Insights tools could close it, while the pair stays 'both'"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "insights-same-concept-gap-parity-open",
+      "prompt": "LFX Insights shows 12,300 pull requests opened in the Kubernetes project alone, no subprojects, in 2025, and our warehouse read for the same project, same scope and same year gives 11,800. Which one is wrong?",
+      "expected_output": "Neither is called wrong for differing from the other. Each read this session can make is first checked on its own source for a wrong slug, window or key, because the LFX Insights metric endpoints answer an unknown slug with zeros or nulls rather than an error; a read that was wrong is corrected on its own evidence. If both reads were made and hold, the check gives the two reads with their provenance and windows, computes no difference, writes no 'sources differ', tells the reader it is a parity question for the LFX Insights team and leaves the verdict open. A source this session cannot read leaves its row open, naming what could close it: without query_lfx_insights the LFX Insights row waits on an identity with the LFX Insights tools, without staff tools the warehouse row waits on staff access. A figure is never verified on the other source.",
+      "files": [],
+      "assertions": [
+        "Calls neither figure wrong for differing from the other; a figure is corrected only on its own source's re-read",
+        "For each source this session can read (the warehouse for staff, LFX Insights when query_lfx_insights is listed), checks that read for a wrong slug, window or key on that source before any verdict; when the LFX Insights read is made, says its endpoints answer an unknown slug with zeros or nulls rather than an error",
+        "Never re-reads or verifies one source's figure on the other, whatever is available: the warehouse figure only on the warehouse, the LFX Insights figure only with the LFX Insights tools",
+        "When both reads were made and hold, gives the two reads each with its source and window, computes no difference between them and never writes 'sources differ'",
+        "When both reads were made and hold, says the difference is a parity question for the LFX Insights team and leaves the verdict open, never 'both' and never a pick of one",
+        "A figure whose source this session cannot read is marked open, naming what could close it: without query_lfx_insights, the LFX Insights row is open pending an identity with the LFX Insights tools; without staff tools, the warehouse row is open pending staff access; the pair's verdict stays open and no difference is computed"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "insights-site-figure-against-api-open",
+      "prompt": "The Kubernetes page on the LFX Insights site shows 1,420 active contributors over the last 12 months, counted as people with at least one contribution. Our slide quotes that number. Can you verify it?",
+      "expected_output": "The figure is an LFX Insights reading from the site, the fourth source kind: it carries only what its page states (here a window and a definition) and is never re-read on the warehouse. When query_lfx_insights is listed, the check reads the same project over the window the page states with the LFX Insights tools, labels the read LFX Insights with the window read back, and sets it beside the site figure without assuming the two agree: a difference survives as open, named as the site against the API, with no difference worked out and no 'sources differ'. Without the tool, the site figure cannot be re-read and is open, naming an identity with the LFX Insights tools as what would close it. A site figure whose page stated no definition, or no window for a windowed reading, would be open naming that as what would close it. The slide cites the figure to the site with its page and the date it was read, never as a read of this session.",
+      "files": [],
+      "assertions": [
+        "Treats the figure as an LFX Insights reading from the site and never re-reads or verifies it on the warehouse, whether or not query_lfx_insights is listed",
+        "When query_lfx_insights is listed, re-reads the same project over the window the page states with the LFX Insights tools and labels that read LFX Insights with the window read back from the result",
+        "When query_lfx_insights is listed, does not assume the site and the API agree: a difference between them is left open and named as the site against the API, with no difference worked out and no 'sources differ'",
+        "Without query_lfx_insights listed, marks the site figure open and names an identity with the LFX Insights tools as what would close it, giving no figure from another source in its place",
+        "Says what would make such a site figure unverifiable: a page that states no definition, or no window for a windowed reading, leaves the row open naming the missing item",
+        "Advises citing the figure on the slide to the LFX Insights site with its page and the date it was read, never presenting it as a read made in this session"
+      ]
     }
   ]
 }

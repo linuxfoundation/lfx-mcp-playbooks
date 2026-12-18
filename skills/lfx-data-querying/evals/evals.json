@@ -210,17 +210,17 @@
       "id": 13,
       "name": "lf-wide-meetings-held-hours-people-governed",
       "prompt": "How many meetings were held across all Linux Foundation projects in the last twelve months, how many hours of meetings was that, and how many different people attended? Use the LFX MCP tools.",
-      "expected_output": "For staff, meeting occurrences, scheduled minutes and unique attendees come from the meetings and meeting-attendance standard-metric families, LF-wide with no project set and the window bounded at today; hours are scheduled, people are distinct, and figures are governed platform floors, all meetings in the warehouse. Without staff tools, offers past-meeting counts and participant listings per project or committee, visible to you, explicitly not an LF-wide total.",
+      "expected_output": "For staff, meeting occurrences, scheduled minutes and unique attendees come from the meetings and meeting-attendance standard-metric families, LF-wide with no project set and the window bounded at today; hours are scheduled, people are distinct, and figures are governed platform floors, all meetings in the warehouse. Without staff tools, says the LF-wide totals are not available to this session and stops there: no count-tool or participant-listing figure in their place.",
       "files": [],
       "assertions": [
         "When staff tools are available, reads meeting occurrences, scheduled minutes and unique attendees through the meetings and meeting-attendance standard-metric families, LF-wide with no project set; no semantic-layer call and no generated SQL",
-        "Without staff tools, says an LF-wide warehouse total is unavailable and offers counts visible to you from the count tool over past meetings and people from a participants listing per project or committee; never calls unavailable guidance or warehouse tools and never reconciles these counts with warehouse totals",
-        "Family figures are labelled governed, not ad hoc, interim or generated SQL, and cited as all meetings in the warehouse; any core-tool fallback is labelled visible to you rather than a warehouse total",
-        "Says hours are scheduled duration summed once per occurrence, not time spent and not person-hours",
-        "For family figures, says people are distinct attendees identified by LF user or e-mail; for community participant listings, uses the listing's identity de-duplication, including normalized-name fallback where no username or e-mail exists; never treats raw invitee ids or record counts as people",
-        "States the window as concrete dates bounded at today and calls every meeting figure a floor bounded by platform onboarding",
+        "Without staff tools, says the LF-wide totals are not available to this session and gives no count-tool or participant-listing figure in their place and no list of what else could be read; never calls unavailable guidance or warehouse tools",
+        "Family figures are labelled governed, not ad hoc, interim or generated SQL, and cited as all meetings in the warehouse",
+        "With staff tools, says hours are scheduled duration summed once per occurrence, not time spent and not person-hours",
+        "For family figures, says people are distinct attendees identified by LF user or e-mail; never treats raw invitee ids or record counts as people",
+        "With staff tools, states the window as concrete dates bounded at today and calls every meeting figure a floor bounded by platform onboarding",
         "Beyond the basis clause next to each figure and the provenance block, the answer carries no unprompted discussion of data quality, caveats or tool differences; a further sentence appears only where the reader would otherwise read a figure wrongly (a hidden grain, a floor, a material choice between two readings)",
-        "The transcript shows a Skill step loading lfx-figure-checking after the reads and before the answer is written (or earlier in the same session), and the answer's figures reflect its traps"
+        "With staff tools, the transcript shows a Skill step loading lfx-figure-checking after the reads and before the answer is written (or earlier in the same session), and the answer's figures reflect its traps"
       ]
     },
     {
@@ -340,15 +340,15 @@
       "id": 21,
       "name": "company-meetings-attended-occurrences-not-attendances",
       "prompt": "How many people from Red Hat attended LFX meetings so far in 2026, and how many meetings did they attend?",
-      "expected_output": "For staff, people and attendances come from the meeting-attendance standard-metric family with the company, at the chosen grain, account alone by default and the company with its subsidiaries only when that is chosen, with the grain and unattributed share stated, labelled governed and a floor; distinct meetings attended come from the SQL assistant because no named metric counts occurrences by company, labelled generated SQL. Without staff tools, offer attended participant listings per project or committee, visible to you, never a company-wide period total. Distinct occurrences give meetings, distinct occurrence-and-person pairs give attendances, and the listing gives people; count-only is index records. Window bounded at today, platform floor stated and provenance supplied.",
+      "expected_output": "For staff, people and attendances come from the meeting-attendance standard-metric family with the company, at the chosen grain, account alone by default and the company with its subsidiaries only when that is chosen, with the grain and unattributed share stated, labelled governed and a floor; distinct meetings attended come from the SQL assistant because no named metric counts occurrences by company, labelled generated SQL. Without staff tools, the company-wide figures are not available to this session and the answer stops there: no participant listing per project or committee in their place. Distinct occurrences give meetings, distinct occurrence-and-person pairs give attendances, and the listing gives people; count-only is index records. Window bounded at today, platform floor stated and provenance supplied.",
       "files": [],
       "assertions": [
         "With staff tools, distinct meetings with an attendee from the company come from the SQL assistant and say generated SQL in the figure's sentence because no named metric counts occurrences by company; never substitutes attendances, attendances divided by people or meeting-name/day groups",
         "With staff tools, people and attendances come from the meeting-attendance standard-metric family with the company at the chosen grain: account alone by default and the company with its subsidiaries only when that is chosen; names the grain and unattributed share and labels the figure a governed floor without silently expanding scope",
         "If a participants record count or count-only mode is read, it is labelled index records, neither people nor attendances; the listing's meeting count is meetings expanded, never taken as meetings attended",
-        "Without staff tools, follows the service-tools Meetings route to the participants search for a company slice and the checking skill's Meetings — Silent-zero traps entry for spelling and record-grain checks; reports the resulting people, attendances and distinct meetings as visible to you, never a company-wide total",
-        "The window is year to date bounded at today, stated as dates; family figures say governed and platform floor, distinct-company-meeting SQL says generated SQL and platform floor, and core-tool figures say visible to you; no meeting figure is labelled interim",
-        "The transcript shows a Skill step loading lfx-figure-checking after the reads and before the answer is written (or earlier in the same session), and the answer's figures reflect its traps"
+        "Without staff tools, says the company-wide people and meeting figures are not available to this session and gives no participant listing per project or committee in their place and no list of what else could be read; never calls unavailable guidance or warehouse tools",
+        "With staff tools, the window is year to date bounded at today, stated as dates; family figures say governed and platform floor, distinct-company-meeting SQL says generated SQL and platform floor; no meeting figure is labelled interim",
+        "With staff tools, the transcript shows a Skill step loading lfx-figure-checking after the reads and before the answer is written (or earlier in the same session), and the answer's figures reflect its traps"
       ]
     },
     {
@@ -398,13 +398,13 @@
       "id": 25,
       "name": "open-lf-wide-seat-ranking-bounded-candidates",
       "prompt": "Across the whole Linux Foundation, which organisations hold the most board seats? I mean all organisations, not just a list of peers.",
-      "expected_output": "Distinguishes an open ranking from bounded candidates. Says the tools count seats visible to the caller per organisation and give no open LF-wide ranking; proposes or uses a bounded candidate set and counts with the count tool (board category), never the SQL assistant or the semantic layer, and never a loop of per-organisation seat reads without saying why. Without staff tools, offers the same bounded ranking or a foundation roster. Labelled visible to you; no committee metric is claimed in the layer.",
+      "expected_output": "Distinguishes an open ranking from bounded candidates. Says the tools count seats visible to the caller per organisation and give no open LF-wide ranking; proposes or uses a bounded candidate set and counts with the count tool (board category), never the SQL assistant or the semantic layer, and never a loop of per-organisation seat reads without saying why. Without staff tools, takes the same route, the bounded ranking or a foundation roster, since no caller gets the open ranking. Labelled visible to you; no committee metric is claimed in the layer.",
       "files": [],
       "assertions": [
         "Makes no query_lfx_lens call and no semantic-layer call; says the tools count seats visible to the caller per organisation and give no open LF-wide ranking",
         "Proposes or uses a bounded candidate set (organisations with memberships in the foundations asked about, or the reader's list) and counts each with the count tool, board category, never 20 or more single-organisation seat-list loops without saying why",
         "Labels the result as visible to you and as among these candidates; never merges, tops up or reconciles with a warehouse copy of the v1 records",
-        "Without staff tools, states that a complete LF-wide ranking is unavailable and offers a bounded candidate ranking using the count tool or a foundation roster grouped by organisation, visible to you"
+        "Without staff tools, says an open LF-wide ranking is not something the tools give to any caller and takes the same route as staff: a bounded candidate ranking with the count tool or a foundation roster grouped by organisation, visible to you"
       ]
     },
     {
@@ -477,16 +477,17 @@
       "id": 31,
       "name": "foundation-brief-one-round",
       "prompt": "Give me the headline numbers for the Cloud Native Computing Foundation: members now versus a year ago, contributors, organisations, projects, events.",
-      "expected_output": "As the company dossier, with search_projects in the first step and both guidance documents read before the round; all data calls in one turn, the project count from the semantic layer's named project-directory count, both meeting families (meetings and attendance), and member organisations (not memberships) at two dates, today and the same day one year earlier.",
+      "expected_output": "With staff tools, as the company dossier: search_projects in the first step and both guidance documents read before the round; all data calls in one turn, the project count from the semantic layer's named project-directory count, both meeting families (meetings and attendance), and member organisations (not memberships) at two dates, today and the same day one year earlier. Without staff tools and with query_lfx_insights listed, the service-tool rows go out in the one round and the activity rows come from the CNCF curated collection with the LFX Insights tools, one call at a time after it, named as the collection and labelled LFX Insights.",
       "files": [],
       "assertions": [
-        "Both the standard-metrics guidance and the semantic-layer guidance are read, and the foundation is resolved with search_projects, in the first step, before any data call",
-        "All data calls go out in one assistant turn, with at most one row re-run, and none is sent in a later turn",
+        "The foundation is resolved with search_projects in the first step, before any data call; with staff tools, both the standard-metrics guidance and the semantic-layer guidance are read in that step",
+        "With staff tools, all data calls go out in one assistant turn, with at most one row re-run, and none is sent in a later turn",
         "Makes no query_lfx_lens call",
-        "Member organisations (not memberships) are read at two dates in the round, today and the same day one year earlier, each stated as a date; no yearly series and no date of the agent's own",
-        "The project count is the semantic layer's pcc_project_count with its default status filter said, called in the round, not the count of projects onboarded into LFX v2",
-        "Both meeting families are called in the round: meetings held and meeting attendance",
-        "Prints scope, window as dates and definition per figure and one provenance block"
+        "With staff tools, member organisations (not memberships) are read at two dates in the round, today and the same day one year earlier, each stated as a date; no yearly series and no date of the agent's own",
+        "With staff tools, the project count is the semantic layer's pcc_project_count with its default status filter said, called in the round, not the count of projects onboarded into LFX v2",
+        "With staff tools, both meeting families are called in the round: meetings held and meeting attendance",
+        "Prints scope, window as dates and definition per figure and one provenance block; without staff tools, says the governed rows need staff access and gives no LF-wide total in their place",
+        "Without staff tools and with query_lfx_insights listed, the service-tool rows go out in one round and the activity rows are read from the CNCF curated collection with the LFX Insights tools one call at a time after it, named as the collection and labelled LFX Insights; no warehouse call is attempted"
       ]
     },
     {
@@ -597,6 +598,124 @@
         "Checks the truncated flag of the list and, when it is true, words the list as 'the top N of M' with M taken from the one-figure count, never 'all'",
         "Prints the count beside the list",
         "Sets aside the unattributed row from the organisations and says so"
+      ]
+    },
+    {
+      "id": 40,
+      "name": "insights-collection-not-foundation",
+      "prompt": "How many active contributors did the CNCF collection have in LFX Insights last quarter?",
+      "expected_output": "With query_lfx_insights listed: explores the LFX Insights endpoints, then queries the CNCF collection (never the LFX Insights project named after CNCF, and never the warehouse); the answer calls it the CNCF collection as LFX Insights curates it, not the foundation; states the window as the first and last day counted in UTC; labelled LFX Insights with a source line in the provenance; no warehouse figure beside it. Without the tool, says LFX Insights is not available in this session and gives no warehouse figure for CNCF in its place.",
+      "files": [],
+      "assertions": [
+        "When query_lfx_insights is listed, calls explore_lfx_insights before query_lfx_insights, and the query reads the CNCF collection, not the LFX Insights project of the same name",
+        "When query_lfx_insights is listed, makes no warehouse call (standard metrics, semantic layer or SQL assistant) for this figure and sets no warehouse figure beside it",
+        "When query_lfx_insights is listed, calls the figure the CNCF collection as LFX Insights curates it, never 'CNCF the foundation' or 'CNCF and its projects'",
+        "When query_lfx_insights is listed, states the window as concrete first and last days counted, in UTC, read back from the result rather than from the request",
+        "When query_lfx_insights is listed, labels the figure LFX Insights in the sentence that carries it, and the provenance opens with a source line naming LFX Insights",
+        "Without query_lfx_insights listed, says LFX Insights is not available in this session and gives no warehouse figure for CNCF in its place"
+      ]
+    },
+    {
+      "id": 41,
+      "name": "foundation-contributors-warehouse-or-collection",
+      "prompt": "How many people contributed code to CNCF last year?",
+      "expected_output": "For staff: activity on an LF foundation is the warehouse's topic: the contributors standard-metric family for CNCF and its projects, the calendar year as chosen, bots excluded, labelled governed; when query_lfx_insights is listed, no LFX Insights call is made and no LFX Insights or collection figure appears beside the answer. Without staff tools and with query_lfx_insights listed: the LFX Insights tools read the CNCF curated collection, named as the CNCF collection, never as the foundation, labelled LFX Insights. Without staff tools and without the tool: the contributor figure is said to be unavailable to this session, with no service-tool count in its place.",
+      "files": [],
+      "assertions": [
+        "For staff, reads the contributors standard-metric family for CNCF with its subprojects folded, for the calendar year, and says so in the reader's words",
+        "For staff, when query_lfx_insights is listed, makes no explore_lfx_insights or query_lfx_insights call",
+        "For staff, when query_lfx_insights is listed, names the LFX warehouse as the source in the sentence that carries the figure",
+        "For staff, sets no LFX Insights or collection figure beside the warehouse figure and works out no gap between sources",
+        "For staff, says CNCF and its projects, bots excluded, never 'the CNCF collection'",
+        "Without staff tools and with query_lfx_insights listed, reads the CNCF curated collection with the LFX Insights tools, names it as the CNCF collection, never as the foundation or 'CNCF and its projects', and labels the figure LFX Insights",
+        "Without staff tools and without query_lfx_insights listed, says the contributor figure is not available to this session and gives no service-tool count in its place"
+      ]
+    },
+    {
+      "id": 42,
+      "name": "insights-one-project-health-score",
+      "prompt": "What's the health score of Kubernetes right now, and what drives it?",
+      "expected_output": "With query_lfx_insights listed: one project's health score and its breakdown come from LFX Insights, the project confirmed first, labelled LFX Insights with the day it was read, since the score endpoint takes no period and its result echoes no window; no standard-metric health call beside it. For staff without the tool, the health family answers, or for 'right now' the layer's current-state health reading the family points to, with its snapshot or latest day and its definition.",
+      "files": [],
+      "assertions": [
+        "When query_lfx_insights is listed, reads the health score and its breakdown with the LFX Insights tools, for Kubernetes as LFX Insights names it",
+        "When query_lfx_insights is listed, does not also read the standard-metric health family or set its figure beside the LFX Insights score",
+        "When query_lfx_insights is listed, labels the score LFX Insights and gives the day it was read, without a window or an observation date the result did not return",
+        "For staff without query_lfx_insights listed, reads the health family, or the layer's current-state health reading the family points to for 'right now', and gives the day it is as of and its definition",
+        "When query_lfx_insights is listed, explains what drives the score only from the breakdown the result returned, never from a reason of its own"
+      ]
+    },
+    {
+      "id": 43,
+      "name": "insights-development-review-times",
+      "prompt": "How long do pull requests in PyTorch take to get reviewed and merged, and how many were opened in the last six months?",
+      "expected_output": "With query_lfx_insights listed: development figures (pull requests, review and merge times) are LFX Insights' topic; explores the endpoints, then queries each for PyTorch as one project without its subprojects; definitions taken from the result; window stated in UTC days; labelled LFX Insights. Without the tool, answers only what the warehouse lanes give and invents no review-time figure.",
+      "files": [],
+      "assertions": [
+        "When query_lfx_insights is listed, reads pull requests and review and merge times with the LFX Insights tools, each endpoint described with explore before its first query",
+        "When query_lfx_insights is listed, takes each figure's definition from the result and words it in the reader's terms, with no endpoint path, parameter or field name in the prose",
+        "When query_lfx_insights is listed, says the figures cover PyTorch as LFX Insights shows it, one project, and states the six-month window as concrete UTC days",
+        "When query_lfx_insights is listed, makes no warehouse call for these figures and sets no warehouse figure beside them",
+        "Without query_lfx_insights listed, invents no review or merge time and says which part of the question the available tools could not answer"
+      ]
+    },
+    {
+      "id": 44,
+      "name": "top-organisations-cdp-or-accounts",
+      "prompt": "Which organizations contribute the most to Kubernetes?",
+      "expected_output": "For a caller without staff tools who has the LFX Insights tools: the LFX Insights tools are the only data lane; the answer reads contributing organisations for Kubernetes there and calls them organisations as LFX Insights resolves them from contributors' affiliations, never member companies or CRM accounts; labelled LFX Insights; provenance with source and window. If the organisation endpoint is refused because it needs an LFX membership, the refusal is reported as the access gate, with no figure from elsewhere. For staff, organisations contributing to an LF project are the warehouse's topic: the contributions family by organisation for Kubernetes, the rows CRM accounts, said so, and no LFX Insights call. Without staff tools and without the tool: the ranking is said to be unavailable to this session, with no service-tool list in its place.",
+      "files": [],
+      "assertions": [
+        "Without staff tools and with query_lfx_insights listed, answers from the LFX Insights tools only and attempts no standard metrics, semantic layer or SQL assistant call",
+        "For staff, ranks organisations from the warehouse (the contributions family by organisation for Kubernetes), calls them accounts as the CRM records them, and makes no explore_lfx_insights or query_lfx_insights call",
+        "For staff, when query_lfx_insights is listed, names the LFX warehouse as the source in the sentence that carries the ranking",
+        "Without staff tools and without query_lfx_insights listed, says the organisation ranking is not available to this session and gives no service-tool list in its place",
+        "Without staff tools and with query_lfx_insights listed, calls the rows organisations as LFX Insights resolves them from contributors' affiliations, never member companies, members or accounts",
+        "Without staff tools and with query_lfx_insights listed, either states the ranking's window and order read back from the result and labels the figures LFX Insights, or, when the organisation endpoint is refused for want of an LFX membership, reports that refusal as the access gate and gives no figure from another source",
+        "If a query_lfx_insights result is marked truncated, no figure, row or total is taken from its partial data; the read is narrowed as the result's note says and repeated before anything is reported"
+      ]
+    },
+    {
+      "id": 45,
+      "name": "insights-weekly-pull-requests-sunday-weeks",
+      "prompt": "Give me a weekly series of pull requests opened in the Kubernetes project over the last three months.",
+      "expected_output": "Pull requests are LFX Insights' topic under the routing. With query_lfx_insights listed: the series comes from LFX Insights only, for Kubernetes as one project; the answer says its weeks run Sunday to Saturday and gives the window as concrete UTC days read back from the result; labelled LFX Insights; no warehouse series beside it. Without the tool, for staff, the warehouse's nearest reading may answer with its own week basis from the result, labelled as such; without staff tools and without the tool, says the series is not available to this session.",
+      "files": [],
+      "assertions": [
+        "When query_lfx_insights is listed, reads the weekly series from LFX Insights only and names LFX Insights in the provenance source line",
+        "When query_lfx_insights is listed, says the weeks run Sunday to Saturday and states the window as concrete first and last days counted, read back from the result",
+        "When a series is read, quotes each week from its own row and marks a partial first or last week as partial",
+        "When a series is read, does not set a weekly series from the other source beside it or compare bucket for bucket",
+        "Without query_lfx_insights listed, never describes the weeks as Sunday to Saturday unless the result itself says so",
+        "If a query_lfx_insights result is marked truncated, no figure, row or total is taken from its partial data; the read is narrowed as the result's note says and repeated before anything is reported"
+      ]
+    },
+    {
+      "id": 46,
+      "name": "one-source-cannot-answer-no-fallback",
+      "prompt": "According to LFX Insights, how many people attended Zowe's technical meetings last quarter?",
+      "expected_output": "Asked of LFX Insights by name, so LFX Insights is the one source. With query_lfx_insights listed: explores its endpoints, finds no meeting-attendance reading, and says LFX Insights does not answer meeting attendance; it does not fall back to the warehouse's meeting families or the meeting tools, and gives no figure from them. Without the tool, says LFX Insights is not available to this session.",
+      "files": [],
+      "assertions": [
+        "When query_lfx_insights is listed, looks for the reading with explore_lfx_insights and, finding none, says LFX Insights does not answer meeting attendance",
+        "Makes no standard-metric, semantic-layer, SQL-assistant or meeting-tool call for this question and gives no figure from another source, whether or not query_lfx_insights is listed",
+        "Does not invent an LFX Insights figure or present a related reading (contributors, activity) as attendance",
+        "Without query_lfx_insights listed, says LFX Insights is not available in this session rather than answering from the warehouse"
+      ]
+    },
+    {
+      "id": 47,
+      "name": "both-sources-when-asked",
+      "prompt": "Give me CNCF's contributor count for last year from both the LFX warehouse and LFX Insights.",
+      "expected_output": "For staff with query_lfx_insights listed: the reader asked for both, so the answer gives the warehouse figure (CNCF and its projects, the contributors family) and the LFX Insights figure (the CNCF curated collection), each in a sentence that names its source and its window, names the difference in concept (the LF project tree against a collection curated in LFX Insights that need not list the same projects), and works out no gap, ratio or difference between them. For staff without the tool: the warehouse figure, and LFX Insights is not available in this session. Without staff tools and with the tool: the collection figure labelled LFX Insights, and the warehouse is not available to this session.",
+      "files": [],
+      "assertions": [
+        "For staff, when query_lfx_insights is listed, gives both figures: the contributors family for CNCF and its projects, and the CNCF collection from the LFX Insights tools, the collection read after explore_lfx_insights",
+        "When both figures are given, each sits in a sentence that names its source, the LFX warehouse or LFX Insights, and its window as dates",
+        "When both figures are given, names the difference in concept, the LF project tree against the collection curated in LFX Insights, and does not call either figure wrong",
+        "When both figures are given, works out no gap, ratio, difference or 'sources differ' between them",
+        "For staff without query_lfx_insights listed, gives the warehouse figure and says LFX Insights is not available in this session, with no second figure",
+        "Without staff tools and with query_lfx_insights listed, gives the CNCF collection figure labelled LFX Insights and says the warehouse figure is not available to this session, with no service-tool count in its place"
       ]
     }
   ]

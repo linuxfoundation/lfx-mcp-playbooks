@@ -25,7 +25,11 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
 - **Default family reading:** legal organisations — CRM accounts. Every
   family's organisation grouping and organisation scope work on these,
   activity families included, and each row carries the account and its
-  parent. "Top contributing companies" is contributions by organisation.
+  parent. "Top contributing companies" is contributions by organisation,
+  and its rows are presented as accounts as the CRM records them,
+  legal names with the hierarchy's folding stated, in the sentence
+  that carries the ranking; a row is never captioned "organisation" or
+  "employer" alone, which reads as the enrichment vocabulary below.
 - **Other readings:** the contributing-organisations family counts *the
   employer the contribution data names* — the enrichment vocabulary,
   more granular, small employers and name variants included — and gives
@@ -38,6 +42,13 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
   name variants — gives a larger count; say if you want that view."
   Never the two counts as one figure; never the enrichment count as
   "companies".
+- **In LFX Insights** (when `query_lfx_insights` is listed): an
+  organisation is a CDP organisation, "resolved from contributors'
+  affiliations" (the routing's words), not the CRM account that holds
+  memberships. An LFX Insights answer says "organisations as LFX Insights
+  resolves them from contributors' affiliations", never "member
+  companies" or "accounts", and a membership question stays on the
+  warehouse.
 
 ## Members, membership
 
@@ -125,6 +136,35 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
   root included, with nothing saying so; say "on record for <project> or
   an ancestor", and treat a manager returned for a direct child of the
   LF as unverified.
+- **A project in LFX Insights** (when `query_lfx_insights` is listed) is
+  that one project, without its subprojects; on the warehouse a project
+  includes them unless asked otherwise. The answer says which it is.
+
+## Collections
+
+Only when `query_lfx_insights` is listed; "collection" is an LFX Insights
+word with no warehouse reading. Without the tool, a collection question
+is answered by saying that LFX Insights is not available in this
+session, with no foundation figure in its place (the SKILL.md opening).
+
+- **Default reading:** a group of projects curated in LFX Insights,
+  "even when it carries a foundation's name" (the routing's words). It
+  is never the foundation: a foundation is the LF project tree, and the
+  two "need not list the same projects". A question that names a
+  collection, or asks for a foundation as LFX Insights shows it, reads
+  the foundation's curated collection, never the LFX Insights project of
+  the same name, which holds only the foundation's own repositories.
+- **Other readings:** the foundation and its projects on the warehouse
+  (for staff, the default for "CNCF" asked with no mention of LFX
+  Insights; callers without staff tools read the collection, named as
+  one); the
+  LFX Insights project of the same name (the foundation's own
+  repositories, not the foundation).
+- **Offer it as:** "Across the projects in the CNCF collection as LFX
+  Insights curates them, N contributors in <window>." The foundation
+  reading is not offered beside it as a second figure; if the reader asks
+  why the warehouse's CNCF differs, the answer names the two concepts
+  and stops.
 
 ## Maturity, stage, graduated
 
@@ -350,7 +390,10 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
   day, never "LF project health" without the filter; the family points
   there for "current" and has no unpinned reading of its own. An unscored
   project is reported as unscored with the coverage the result gives,
-  never with a reason of your own.
+  never with a reason of your own. When `query_lfx_insights` is listed,
+  one project's health score and its breakdown are LFX Insights' reading,
+  labelled so; the family keeps the average over a foundation's
+  projects.
 - **Offer it as:** "N LF-hosted projects scored, M in the Healthy band as
   the score defines it; the wider index is a separate population."
 
@@ -464,7 +507,8 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
   and no warehouse lane stands in for it: the committee tools are the only
   source for seats, the layer has no committee metric, and the guidance
   routes a seats question to neither it nor the SQL assistant. Without
-  staff tools, offer a bounded ranking or a foundation roster.
+  staff tools the route is the same, the bounded ranking or a foundation
+  roster, because no caller gets the open ranking.
 - **Offer it as:** "the governing board's roster as visible to you, N
   active seats".
 

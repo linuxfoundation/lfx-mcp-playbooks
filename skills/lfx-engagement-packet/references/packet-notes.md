@@ -108,26 +108,32 @@ cells.
 **Beyond the LF.** Qualifies the maintainers floor in the third circle
 and every beyond-LF cell left as the template has it.
 
-> LFX holds contribution activity for LF-hosted projects only.
-> Contribution activity outside the Linux Foundation and participation
-> in open standards bodies are not in LFX; those cells are left as the
-> template has them. The one beyond-LF figure given, maintainers of
-> projects outside the LF, is a floor from the maintainer roster the
-> platform tracks.
+> The LFX data in this packet's cells holds contribution activity for
+> LF-hosted projects only. Contribution activity outside the Linux
+> Foundation and participation in open standards bodies are not in it;
+> those cells are left as the template has them. The one beyond-LF
+> figure given, maintainers of projects outside the LF, is a floor from
+> the maintainer roster the platform tracks.
 
-### If the reader asks for the public Insights site's figures
+### If the reader asks for LFX Insights figures
 
-They never go in a cell. The deck-building skill's section 6 governs
-published figures: a platform query is never presented as if it
-reproduced a published headline, and a published figure is never
-reconciled against a warehouse figure. So the site's figures, if the
-reader wants them in the packet, go in a note outside the grid, labelled
-with the site's own window as the site states it and the site's own
-company grouping, never described as LFX MCP data and never reconciled
-with the grid. The beyond-LF cells still stay as the template has them:
-the site and the packet count different populations under different
-groupings, and a figure from either in the other's cell would be read as
-the other's.
+LFX Insights, its public site or its tools when the session lists
+`query_lfx_insights`, is an LFX source, and it covers projects outside the
+LF. Its figures still never go in a cell: it counts CDP organisations
+resolved from contributors' affiliations, not the CRM account the packet
+reads the applicant as, so beside a warehouse figure it would read as the
+same answer while counting another concept. If the reader wants them in
+the packet, they go in a note after the grid, labelled LFX Insights with
+their own window and company grouping: the window a tool read echoes, or,
+for a figure taken from the site, the window the site states and the words
+"as the LFX Insights site shows it, not read this session". The note is
+never reconciled with the grid, and no grid figure is derived from it or
+quoted inside it. The beyond-LF cells still stay as the template has them:
+a figure from either side in the other's cell would be read as the
+other's. The template's "Not in LFX" wording stays as it is and means not
+in the data behind the grid; a note that carries beyond-LF figures from
+LFX Insights opens by saying they are LFX Insights figures from outside
+the data behind the grid.
 
 ## The provenance appendix
 
