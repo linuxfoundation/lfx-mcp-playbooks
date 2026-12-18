@@ -477,16 +477,16 @@
       "id": 31,
       "name": "foundation-brief-one-round",
       "prompt": "Give me the headline numbers for the Cloud Native Computing Foundation: members now versus a year ago, contributors, organisations, projects, events.",
-      "expected_output": "As the company dossier, with search_projects in the first step and both guidance documents read before the round; all data calls in one turn, the project count from the semantic layer's named project-directory count, both meeting families (meetings and attendance), and member organisations (not memberships) at two dates, today and the same day one year earlier. Without staff tools and with query_lfx_insights listed, the service-tool rows go out in the one round and the activity rows come from the CNCF curated collection with the LFX Insights tools, one call at a time after it, named as the collection and labelled LFX Insights.",
+      "expected_output": "With staff tools, as the company dossier: search_projects in the first step and both guidance documents read before the round; all data calls in one turn, the project count from the semantic layer's named project-directory count, both meeting families (meetings and attendance), and member organisations (not memberships) at two dates, today and the same day one year earlier. Without staff tools and with query_lfx_insights listed, the service-tool rows go out in the one round and the activity rows come from the CNCF curated collection with the LFX Insights tools, one call at a time after it, named as the collection and labelled LFX Insights.",
       "files": [],
       "assertions": [
-        "Both the standard-metrics guidance and the semantic-layer guidance are read, and the foundation is resolved with search_projects, in the first step, before any data call",
+        "The foundation is resolved with search_projects in the first step, before any data call; with staff tools, both the standard-metrics guidance and the semantic-layer guidance are read in that step",
         "With staff tools, all data calls go out in one assistant turn, with at most one row re-run, and none is sent in a later turn",
         "Makes no query_lfx_lens call",
-        "Member organisations (not memberships) are read at two dates in the round, today and the same day one year earlier, each stated as a date; no yearly series and no date of the agent's own",
-        "The project count is the semantic layer's pcc_project_count with its default status filter said, called in the round, not the count of projects onboarded into LFX v2",
-        "Both meeting families are called in the round: meetings held and meeting attendance",
-        "Prints scope, window as dates and definition per figure and one provenance block",
+        "With staff tools, member organisations (not memberships) are read at two dates in the round, today and the same day one year earlier, each stated as a date; no yearly series and no date of the agent's own",
+        "With staff tools, the project count is the semantic layer's pcc_project_count with its default status filter said, called in the round, not the count of projects onboarded into LFX v2",
+        "With staff tools, both meeting families are called in the round: meetings held and meeting attendance",
+        "Prints scope, window as dates and definition per figure and one provenance block; without staff tools, says the governed rows need staff access and gives no LF-wide total in their place",
         "Without staff tools and with query_lfx_insights listed, the service-tool rows go out in one round and the activity rows are read from the CNCF curated collection with the LFX Insights tools one call at a time after it, named as the collection and labelled LFX Insights; no warehouse call is attempted"
       ]
     },
