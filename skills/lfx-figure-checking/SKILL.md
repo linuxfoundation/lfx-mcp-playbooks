@@ -93,11 +93,12 @@ Most differences are decided here, not in the tools.
    figure that carried an earlier read day is two readings of a live
    score, the verdict giving the score as of the check's day with both
    days named, never a gap between the two. A site figure whose page
-   does not state its window and
-   definition, or any LFX Insights figure when this session does not
+   does not state its definition, or its window where the reading has
+   a period, or any LFX Insights figure when this session does not
    list `query_lfx_insights`, cannot be re-read: its verdict is
-   **open**, naming what would close it (the page's window, or an
-   identity with the LFX Insights tools). A warehouse figure is re-read
+   **open**, naming what would close it (the page's window or
+   definition, or an identity with the LFX Insights tools). A
+   warehouse figure is re-read
    on the warehouse, never on LFX Insights, and the other way round: a
    read from the other source never closes a stated figure, even where
    the two share a concept; step 6 says when the two reads are set side
