@@ -262,8 +262,10 @@ and the discipline that keeps a count of records honest.
   count index records, and more than one record can exist for one person
   at one occurrence, so a record count is neither attendances nor people.
   In the warehouse readings, attendances count one person at one occurrence
-  and unique attendees count people. For a company's caller-visible slice, use the
-  participants search at the relevant project or committee, "visible to you".
+  and unique attendees count people. A company's slice at one project or
+  committee, when that is what was asked, is the participants search
+  there, "visible to you"; a company-wide total is not available without
+  staff tools, and the answer says so and stops.
   The listing's meeting count is meetings expanded, not meetings attended.
   For the record-grain and spelling checks, read the `lfx-figure-checking`
   skill's "Meetings — Silent-zero traps" entry; the tool descriptions own
