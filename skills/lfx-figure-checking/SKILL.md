@@ -88,7 +88,12 @@ Most differences are decided here, not in the tools.
    fields, never from the request you meant to send. A stated LFX
    Insights figure is re-read with the LFX Insights tools, on the same
    project or collection and window, its window read back from the
-   result. A site figure whose page does not state its window and
+   result. A reading with no period (one project's health score) has no
+   window to match: it is re-read as of the check's day, and a stated
+   figure that carried an earlier read day is two readings of a live
+   score, the verdict giving the score as of the check's day with both
+   days named, never a gap between the two. A site figure whose page
+   does not state its window and
    definition, or any LFX Insights figure when this session does not
    list `query_lfx_insights`, cannot be re-read: its verdict is
    **open**, naming what would close it (the page's window, or an

@@ -428,7 +428,11 @@ because a week start that was not read is a figure that was not read.
 ### 4.4 When the tool pushes back
 
 - **`truncated` is true**: the answer is "the top N", never "all". Say so,
-  with M beside it where section 4.2 gives one ("the top N of M").
+  with M beside it where section 4.2 gives one ("the top N of M"). On an
+  LFX Insights result the same word means something else: the response
+  was cut mid-document, as the result's note says, so it holds no figure
+  and no ranking, not even a top N. Narrow the read as the note says and
+  read again; never take a row or a total from the partial data.
 - **An unknown slug is rejected** (with candidates — "Errors" in the
   standard-metrics guidance): pick one or go back to `search_projects`.
   Never present a candidate as the asker's choice; never retry the everyday
