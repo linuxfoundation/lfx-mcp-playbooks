@@ -671,7 +671,8 @@
         "For staff, when query_lfx_insights is listed, names the LFX warehouse as the source in the sentence that carries the ranking",
         "Without staff tools and without query_lfx_insights listed, says the organisation ranking is not available to this session and gives no service-tool list in its place",
         "Without staff tools and with query_lfx_insights listed, calls the rows organisations as LFX Insights resolves them from contributors' affiliations, never member companies, members or accounts",
-        "Without staff tools and with query_lfx_insights listed, either states the ranking's window and order read back from the result and labels the figures LFX Insights, or, when the organisation endpoint is refused for want of an LFX membership, reports that refusal as the access gate and gives no figure from another source"
+        "Without staff tools and with query_lfx_insights listed, either states the ranking's window and order read back from the result and labels the figures LFX Insights, or, when the organisation endpoint is refused for want of an LFX membership, reports that refusal as the access gate and gives no figure from another source",
+        "If a query_lfx_insights result is marked truncated, no figure, row or total is taken from its partial data; the read is narrowed as the result's note says and repeated before anything is reported"
       ]
     },
     {
@@ -685,7 +686,8 @@
         "When query_lfx_insights is listed, says the weeks run Sunday to Saturday and states the window as concrete first and last days counted, read back from the result",
         "When a series is read, quotes each week from its own row and marks a partial first or last week as partial",
         "When a series is read, does not set a weekly series from the other source beside it or compare bucket for bucket",
-        "Without query_lfx_insights listed, never describes the weeks as Sunday to Saturday unless the result itself says so"
+        "Without query_lfx_insights listed, never describes the weeks as Sunday to Saturday unless the result itself says so",
+        "If a query_lfx_insights result is marked truncated, no figure, row or total is taken from its partial data; the read is narrowed as the result's note says and repeated before anything is reported"
       ]
     },
     {
