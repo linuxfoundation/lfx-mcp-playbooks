@@ -388,7 +388,12 @@ can be trusted; "governed" is said only next to a figure that is not.
 The label is written in the sentence that carries the figure, not only
 in the block — "visible to you" on a record count; "ad hoc, a floor
 bounded by platform onboarding" on company attendances and people — because the
-reader keeps the sentence. No lane stamps a data refresh time today:
+reader keeps the sentence. So is the vocabulary of an organisation
+ranking from a family: its rows are accounts as the CRM records them,
+said in that sentence ("ranked by account, as the CRM records it"),
+never "organisation" or "employer" alone, because the word does not tell
+the reader which vocabulary counted (the plain-words reference,
+Organisations). No lane stamps a data refresh time today:
 the run date stands for freshness.
 
 When `query_lfx_insights` is listed, the block of a warehouse or an LFX
@@ -397,10 +402,16 @@ listening figure keep their own labels) and labels the concept the figure
 used (a collection, a CDP organisation, one project without its
 subprojects), never as a comparison with the other source. An LFX Insights
 figure's **window** is read back from its result and written as the first
-and last UTC day counted, weekly buckets said to "run Sunday to Saturday"
-(the tool's words); a default window is stated as chosen on both sources,
-which default differently (the `lfx-figure-checking` skill's
+and last UTC day counted; a default window is stated as chosen on both
+sources, which default differently (the `lfx-figure-checking` skill's
 why-figures-differ reference, "Weeks, and today").
+
+Bucket boundaries, the week start included, are stated only as the
+result or the guidance of the source that ran gives them: a warehouse
+series carries the week the standard-metrics guidance defines, an LFX
+Insights series the week its result states. Neither is taken from this
+playbook, from a reference entry or from the other source's description,
+because a week start that was not read is a figure that was not read.
 
 ### 4.4 When the tool pushes back
 

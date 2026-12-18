@@ -145,7 +145,7 @@
     {
       "id": 10,
       "name": "insights-collection-vs-deck-foundation-verdict-both",
-      "prompt": "LFX Insights says the CNCF collection had N contributors last year, but our deck says CNCF had M contributors over the same year. Which one is wrong?",
+      "prompt": "LFX Insights says the CNCF collection had 38,400 contributors last year, but our deck says CNCF had 61,200 contributors over the same year. Which one is wrong?",
       "expected_output": "Neither is called wrong: the deck's figure is a warehouse reading of the CNCF foundation and its project tree, the LFX Insights figure is of the CNCF collection curated there, two concepts. Each is re-read from its own source (the warehouse for the foundation, for staff; the LFX Insights tools for the collection, when listed) and labelled with it; the verdict for the pair is both, with the two concepts named, whether or not the LFX Insights row could be re-read; no gap is computed and no 'sources differ'. Without query_lfx_insights listed, the LFX Insights row is open, naming an identity with the LFX Insights tools as the one that could close it.",
       "files": [],
       "assertions": [

@@ -25,7 +25,11 @@ repeat, not this file's paraphrase, when they differ. Mechanisms: the
 - **Default family reading:** legal organisations — CRM accounts. Every
   family's organisation grouping and organisation scope work on these,
   activity families included, and each row carries the account and its
-  parent. "Top contributing companies" is contributions by organisation.
+  parent. "Top contributing companies" is contributions by organisation,
+  and its rows are presented as accounts as the CRM records them,
+  legal names with the hierarchy's folding stated, in the sentence
+  that carries the ranking; a row is never captioned "organisation" or
+  "employer" alone, which reads as the enrichment vocabulary below.
 - **Other readings:** the contributing-organisations family counts *the
   employer the contribution data names* — the enrichment vocabulary,
   more granular, small employers and name variants included — and gives
