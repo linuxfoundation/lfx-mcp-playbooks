@@ -67,7 +67,9 @@ Every row says what the figure does and does not cover. At minimum:
   `query_lfx_insights`; a figure from its site that this session did not
   read is cited as the site shows it, its page and read date named);
   *Published* (a cited external figure, no LFX lane); *Carried*
-  (copied from an earlier deck, source named).
+  (copied from an earlier deck, source named). When the session lists
+  `query_lfx_insights`, every warehouse row also names its source, "the
+  LFX warehouse", beside its label.
 - **Unattributed share**, whenever the figure is an organisation share or
   an organisation ranking: "computed on the org-attributed base;
   unattributed share stated in the header".

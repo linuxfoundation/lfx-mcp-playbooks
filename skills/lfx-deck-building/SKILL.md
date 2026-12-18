@@ -72,12 +72,10 @@ deck's argument. The data is what the reader is waiting for.
    comes from the source the routing gives its topic (the querying
    playbook, section 2). For staff, an LF-wide figure, and any figure
    for an LF report, stays on the warehouse ("Any figure for an LF
-   report"); development figures go to LFX Insights only for one
-   project or collection in a deck that is not an LF report (a
-   foundation's development slide stays on the warehouse unless the
-   reader asks for its LFX Insights collection), and when the reader
-   has not said whether the deck is one, ask before the first
-   development read. A caller without staff tools has no warehouse and
+   report"); development figures go to LFX Insights in a deck that is
+   not an LF report, a foundation read as its curated collection, and
+   when the reader has not said whether the deck is one, ask before the
+   first development read. A caller without staff tools has no warehouse and
    follows the querying playbook's non-staff row: a foundation's
    activity figures come from its LFX Insights collection, named as the
    collection, its membership and roster figures from the service
@@ -85,7 +83,9 @@ deck's argument. The data is what the reader is waiting for.
    be unavailable. An LFX
    Insights slide names its project or
    collection and its organisation grain (CDP organisations), states its
-   window as dates like every other slide, and is labelled LFX Insights.
+   window as dates like every other slide, and is labelled LFX Insights;
+   with both sources listed, every slide's caption and appendix row name
+   the source, the LFX warehouse or LFX Insights, in the reader's words.
 6. **The caption carries the grain, not only the appendix.** The board
    reads the slide, not the notes: "memberships" (project-account pairs)
    is never captioned "organisations", "list-price value" is never

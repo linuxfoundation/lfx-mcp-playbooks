@@ -114,7 +114,7 @@ labelled "LFX Insights".
 | A count, value, share, ranking or series in a family the inventory lists (members, dues, new and churned memberships, contributors, contributions, participants, maintainers, health, software value, registrations, sponsorships, speakers, training, certifications, meeting totals and attendance, including the attendance rate) | standard metrics | fixed definition, whole tree and all subsidiaries, `applied` block, repeatable | governed |
 | A company's figure "including subsidiaries", or a foundation's "and its projects" | standard metrics | governed hierarchy readings for the families it covers | governed |
 | Health: the average over a foundation's projects | standard metrics, the health family | the routing keeps "the average health of a foundation's projects" on the warehouse | governed |
-| Health: one project's health score and its breakdown, when `query_lfx_insights` is listed | the LFX Insights tools | the routing sends one project's score to LFX Insights; without the tool, the health family in the first row answers it | LFX Insights |
+| Health: one project's health score and its breakdown, when `query_lfx_insights` is listed | the LFX Insights tools | the routing sends one project's score to LFX Insights; without the tool, the health family answers it, or for "current" the layer's current-state reading the family points to (the plain-words reference, Health) | LFX Insights |
 | A collection's figures, or a foundation as LFX Insights shows it, when `query_lfx_insights` is listed | the LFX Insights tools, on the foundation's curated collection, never the project of the same name | a collection is a group of projects curated in LFX Insights, not the LF project tree; the project of the foundation's name holds "only the foundation's own repositories" and "does not represent the foundation" (the routing's words); for staff, a foundation asked about without naming LFX Insights stays on the warehouse | LFX Insights |
 | Badges, security and vulnerabilities, packages, stars and forks, search queries; development (pull requests, issues, code reviews, merge and review times, active days); contributor retention; the OSS Index, leaderboards, a project outside the LF; anything asked of LFX Insights by name — when `query_lfx_insights` is listed | the LFX Insights tools | the topics the routing gives LFX Insights; the warehouse keeps activity on LF projects and foundations (contributors, contributions, organisations, participants, maintainers, their trends, by country or region), memberships, revenue, accounts, events, training, meetings, committees and any figure for an LF report | LFX Insights |
 | Contributors, activity or contributing organisations for a project or a foundation, from a caller without staff tools who has the LFX Insights tools | the LFX Insights tools, the only data lane for them; a foundation on its curated collection | the tool's "Which source" paragraph: with no warehouse tool listed, it "answers that activity too", and "For a foundation, use its curated collection"; the answer names the collection, never the foundation, and organisations are CDP organisations, said so, never member companies | LFX Insights |
@@ -400,11 +400,16 @@ the reader which vocabulary counted (the plain-words reference,
 Organisations). No lane stamps a data refresh time today:
 the run date stands for freshness.
 
-When `query_lfx_insights` is listed, the block of a warehouse or an LFX
-Insights figure opens with a **source** line (a record count and a social
-listening figure keep their own labels) and labels the concept the figure
-used (a collection, a CDP organisation, one project without its
-subprojects), never as a comparison with the other source. An LFX Insights
+When `query_lfx_insights` is listed, the source is named in the
+sentence that carries every warehouse or LFX Insights figure, governed
+ones included, in the reader's words: "the LFX warehouse" or "LFX
+Insights". The routing makes it "the one note on how a figure was made
+that every answer carries", whatever the paragraph above says about
+leaving labels out. The figure's block opens with the same **source**
+line (a record count and a social listening figure keep their own
+labels) and labels the concept the figure used (a collection, a CDP
+organisation, one project without its subprojects), never as a
+comparison with the other source. An LFX Insights
 figure's **window** is read back from its result and written as the first
 and last UTC day counted; a default window is stated as chosen on both
 sources, which default differently (the `lfx-figure-checking` skill's
@@ -447,16 +452,17 @@ discovery failure, not a disagreement between sources; "sources differ"
 never goes in an answer. Where the applied block and a guidance sentence
 disagree on a definition, the applied block ran.
 
-**The warehouse and LFX Insights are never two readings of one answer.**
+**The warehouse and LFX Insights are not two readings of one answer.**
 When `query_lfx_insights` is listed, each question has one source
-(section 2), so the paragraph above works inside the warehouse only: no
-warehouse figure is set beside an LFX Insights figure for the same
-question and no gap between them is worked out, because each answers its
-own concept. Asked in general why the two differ, the answer names the
-concepts and stops (the `lfx-figure-checking` skill's why-figures-differ
-reference, "Warehouse and LFX Insights"); once the reader brings a
-figure from either source, or asks for the two to be checked, it is a
-check (gotcha 15), that skill's step 6.
+(section 2), so the paragraph above works inside the warehouse only. A
+warehouse figure sits beside an LFX Insights figure "only when the
+reader asks for both" (the routing's words): then each carries its
+source and window, the difference in concept is named (the
+`lfx-figure-checking` skill's why-figures-differ reference, "Warehouse
+and LFX Insights"), and, "whatever was asked", no gap between the two is
+worked out, because each answers its own concept. Asked why the two
+differ, the answer names the concepts and stops; a figure the reader
+brings from either source is a check (gotcha 15), that skill's step 6.
 
 Load that skill once the reads are in and before the answer is
 written, if this session has not: it holds the traps that return a
@@ -605,7 +611,9 @@ Symptom, cause, check and guidance section for each: the
 - Every count from records is "visible to you" and was counted by the count
   tool with its complete flag read, or read from rows paginated to the end.
 - When `query_lfx_insights` is listed: every figure came from the one
-  source the routing names, its source line and label say which, an
-  answer the source could not give says so with no figure from the
-  other, and no warehouse figure sits beside an LFX Insights one.
+  source the routing names, and the sentence that carries it and its
+  source line say which; an answer the source could not give says so
+  with no figure from the other; a warehouse figure sits beside an LFX
+  Insights one only because the reader asked for both, each with its
+  source and window, and no gap between them was worked out.
 - Re-run rather than remember.

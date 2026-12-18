@@ -491,13 +491,14 @@ Insights", *IR* below) that gives each question one source by topic,
 and the tool's own description (*QI*) gives the same split. With no
 warehouse tool listed, *QI* gives no split: "this tool answers that
 activity too". Unlike every other section here, this one is not used to
-reconcile: the routing says never to set a warehouse figure beside an
-LFX Insights figure for the same question and never to work out a gap
-between them. The entries name the concepts, for a reader who asks why
-the two differ and for a check whose verdict is "both"; a gap is never
-measured into the explanation. The last entry is the one place a check
-compares the two reads, and only as a question for the LFX
-Insights team, never as a verdict on either figure.
+reconcile: a warehouse figure sits beside an LFX Insights figure "only
+when the reader asks for both", each with its source and window, and
+the routing says "never work out a gap between two figures", whatever
+was asked. The entries name the concepts, for a reader who asks why the
+two differ, for an answer that was asked for both, and for a check
+whose verdict is "both"; a gap is never measured into the explanation.
+The last entry is the one same-concept case, a question for the LFX
+Insights team, never a verdict on either figure.
 
 **A project, with or without its subprojects.** On the warehouse a
 project includes its subprojects unless asked otherwise, and a foundation
