@@ -19,8 +19,12 @@ and how an answer is worded and sourced. It never restates a parameter.
 Answer from fresh calls only. Community callers have neither these guidance
 tools nor the standard metrics, layer or SQL assistant: follow the service-tool
 routes below, label every reading "visible to you" (LFX Insights reads
-excepted, below), and say when the requested
-LF-wide or company-wide total is not available.
+excepted, below), and say when the requested LF-wide or company-wide
+total is not available. A figure that is not available is reported as
+not available and the answer stops there: it does not list the other
+tools or areas the caller can read in its place, because a tour of what
+is readable is read as an offer of a substitute, and no record count or
+visible subset stands in for the figure asked.
 
 When the session also lists `query_lfx_insights`, the LFX Insights tools
 are a second data source and the rules below that name them apply: for
@@ -152,9 +156,9 @@ Decide in this order; stop at the first row that fits:
    Insights rows above); an LFX Insights question goes to explore, then
    query, and skips the steps below. **One source per question, with no
    fallback**: when the chosen source cannot answer, the answer says so
-   and stops, because the other source's figure answers a different
-   concept (a collection for a foundation, a CDP organisation for an
-   account).
+   and stops, with no list of what else could be read, because the other
+   source's figure answers a different concept (a collection for a
+   foundation, a CDP organisation for an account).
 2. **A record or a roster?** Names, membership records, seats, meetings,
    lists: the service tools, which read LFX v2. Neither the layer nor the
    SQL assistant answers a seats question: the committee tools are the only
